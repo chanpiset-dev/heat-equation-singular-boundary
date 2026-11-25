@@ -1,0 +1,174 @@
+\chapter{Probabilistic interpretation}\label{app:probability}
+The analytical argument studies a competition between bulk diffusion and amplification at a singular moving boundary point. There is another way to visualize the same competition: a diffusing particle reflects from the boundary, and the boundary potential assigns a weight to the time it spends interacting with that boundary. This appendix makes the correspondence precise for \emph{bounded} Robin coefficients and then explains what changes when the coefficient becomes singular. The probabilistic representation is an interpretation of the PDE, not an independent proof of the sharp threshold theorem.
+
+\section{Probability prerequisites}
+A standard Brownian motion $B$ has continuous paths, independent increments and $B_t-B_s\sim\mathcal N(0,t-s)$ for $t>s$. A martingale $M$ satisfies $\mathbb E[|M_t|]<\infty$ and $\mathbb E[M_t\mid\mathcal F_s]=M_s$ for $s\le t$. A local martingale becomes a martingale after suitable increasing stopping times. The stochastic integral of a square-integrable adapted integrand has mean zero. The standard It\^o formula for $dX=\sqrt2\,dW+dK$ with continuous finite-variation $K$ is
+\[df(X_t)=\sqrt2\nabla f(X_t)\cdot dW_t+\Delta f(X_t)dt+\nabla f(X_t)\cdot dK_t.\]
+The second derivative term follows from the quadratic variation $d[W_i,W_j]_t=\delta_{ij}dt$. The It\^o formula, strong Markov property, reflection principle and martingale maximal inequality are used as stochastic calculus inputs \cite{LeGall}. They explain the generator and the boundary term in the following sections.
+
+
+\noindent\textbf{Scaling and generator.}\quad
+For $a>0$, $a^{-1/2}W_{as}$ is again standard Brownian motion, because it has continuous paths and the same independent centered Gaussian increments. For $x+\sqrt2 W_s$, a second-order Taylor expansion of a smooth compactly supported $f$ gives $s^{-1}(\mathbb E f(x+\sqrt2 W_s)-f(x))\to\Delta f(x)$. The linear term has mean zero and the covariance is $2s I$. This infinitesimal expectation defines the generator on these test functions. The reflected process has the same interior generator and reflection restricts its Neumann tests to functions with zero normal derivative.
+
+\section{Why reflection corresponds to a Neumann boundary condition}
+Let $\Omega=\R^N_+=\{x_N>0\}$. Take independent standard one-dimensional Brownian motions $B^1,\ldots,B^N$. Starting at $x=(x',x_N)\in\overline\Omega$, define
+\begin{equation}\label{eq:RBM}
+X_s'=x'+\sqrt2\,(B_s^1,\ldots,B_s^{N-1}),\qquad
+X_s^N=\bigl|x_N+\sqrt2 B_s^N\bigr|.
+\end{equation}
+Thus $X_s$ is Brownian motion reflected normally at the plane $x_N=0$. The factor $\sqrt2$ is important: its generator is $\Delta$, not $\frac12\Delta$. In particular, for a smooth function $f$ with $\partial_{x_N}f=0$ on the boundary, the process
+\[
+f(X_s)-f(X_0)-\int_0^s\Delta f(X_r)\,dr
+\]
+is a local martingale. Taking expectations (under the usual boundedness conditions) gives the free Neumann heat semigroup $P_s^N f(x)=\mathbb E_x[f(X_s)]$, whose kernel is precisely the method-of-images kernel $G$ from \eqref{eq:kernel}.
+
+\section{Boundary local time and its normalization}
+To describe boundary interactions we use the \emph{regulator} $L_s$, normalized by the Skorokhod decomposition
+\begin{equation}\label{eq:skorokhod}
+X_s=x+\sqrt2\,W_s+\mathbf e_N L_s,\qquad
+L_0=0,\quad L_s\text{ nondecreasing},\quad
+\int_0^s\mathbf1_{\{X_r^N>0\}}\,dL_r=0.
+\end{equation}
+Here $W$ is an $N$-dimensional Brownian motion (not necessarily the same $B$ used in \eqref{eq:RBM}); $\mathbf e_N$ is the \emph{inward} normal. The last condition means that $L$ increases only when the reflected path touches the boundary. One explicit realization in the normal coordinate is
+\[
+L_s=\max\bigl\{0,-\inf_{0\le r\le s}(x_N+\sqrt2 W_r^N)\bigr\},\qquad
+X_s^N=x_N+\sqrt2 W_s^N+L_s.
+\]
+Different books normalize ``boundary local time'' differently, sometimes by a factor of two. Throughout this appendix, $L$ \emph{means the regulator in} \eqref{eq:skorokhod}; this convention fixes the coefficient in the Feynman--Kac exponent.
+
+For $f\in C^{2}$, It\^o's formula with reflection is
+\begin{equation}\label{eq:ito-reflected}
+ df(X_s)=\sqrt2\,\nabla f(X_s)\cdot dW_s
+ +\Delta f(X_s)\,ds+\partial_{x_N}f(X_s)\,dL_s.
+\end{equation}
+The last term is the probabilistic signature of the boundary. Since $\partial_\nu=-\partial_{x_N}$, a Robin condition $\partial_\nu u=Vu$ becomes $\partial_{x_N}u=-Vu$ on the boundary.
+
+
+
+Figure~\ref{fig:probability-reflection} illustrates where the regulator can increase.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\fill[SoftBlue!5] (0,0) rectangle (11,3.35);
+\fill[DeepTeal!13] (0,0) rectangle (11,.20);
+\draw[DeepTeal,very thick] (0,.2)--(11,.2);
+\draw[SoftBlue,very thick,rounded corners=1pt] (1.0,2.45)--(1.7,2.0)--(2.25,2.65)--(2.9,1.35)--(3.55,.2)--(4.2,1.15)--(4.65,2.2)--(5.35,1.6)--(6.05,.2)--(6.6,1.0)--(7.25,2.35)--(8.05,1.75)--(8.65,.2)--(9.25,1.4)--(10.0,2.55);
+\fill[SoftBlue] (3.55,.2) circle (2.8pt);
+\fill[SoftBlue] (6.05,.2) circle (2.8pt);
+\fill[SoftBlue] (8.65,.2) circle (2.8pt);
+\draw[WarmAmber,thick,->] (6.05,.35)--(6.05,.92);
+\node[font=\footnotesize,fill=white,rounded corners,inner sep=3pt] at (5.8,3.0) {Diffusion in the interior};
+\node[font=\footnotesize,anchor=west] at (.2,-.18) {Reflecting boundary $x_N=0$};
+\node[font=\footnotesize,align=center,anchor=west] at (6.45,.58) {$L_s$ grows at\\boundary contacts};
+\end{tikzpicture}
+\caption{\textbf{Schematic of reflection and boundary local time.} The jagged path is only an illustration, not a literal Brownian sample path. The process remains in the half-space; the regulator $L$ increases at boundary contacts, while the potential determines how strongly those contacts are weighted.}\label{fig:probability-reflection}
+\end{figure}
+
+\begin{workedexample}{Reflection of a continuous driving path}
+For a deterministic illustration of the Skorokhod map, take $z(s)=1-2s$ on $[0,1]$. Then $L_s=(2s-1)_+$ and $X_s=z(s)+L_s=(1-2s)_+$. The regulator is zero before $s=1/2$ and increases thereafter, only while $X_s=0$. This is not a Brownian sample path; it illustrates the same pathwise reflection map.
+\end{workedexample}
+
+\section{Bounded Robin representation}
+First consider a bounded, nonnegative coefficient $V(y,r)$ on $\partial\Omega\times[0,T]$, continuous in space and time, with sufficiently regular bounded initial data $u_0$. Suppose $u$ is a bounded classical solution of
+\begin{equation}\label{eq:probability-regular-PDE}
+\partial_tu=\Delta u\quad\text{in }\Omega,\qquad
+\partial_\nu u(y,t)=V(y,t)u(y,t)\quad\text{on }\partial\Omega,\qquad
+u(\cdot,0)=u_0.
+\end{equation}
+Fix a terminal time $t>0$ and a starting point $x$. The \emph{backward time} $t-s$ is essential: the stochastic path moves forward in $s$ while the PDE solution is evaluated backward from $t$ to its initial time. Define
+\[
+A_s=\int_0^s V(X_r,t-r)\,dL_r,\qquad
+M_s=e^{A_s}u(X_s,t-s),\qquad 0\le s\le t.
+\]
+Applying the time-dependent version of \eqref{eq:ito-reflected} and the product rule yields
+\begin{align}\label{eq:probability-product}
+dM_s={}&e^{A_s}\sqrt2\,\nabla u(X_s,t-s)\cdot dW_s\\
+&+e^{A_s}(\Delta u-\partial_tu)(X_s,t-s)\,ds\notag\\
+&+e^{A_s}\bigl[\partial_{x_N}u+Vu\bigr](X_s,t-s)\,dL_s.\notag
+\end{align}
+The $ds$ term vanishes by the heat equation. The $dL_s$ term vanishes by $\partial_{x_N}u=-Vu$. Thus $M_s$ is a local martingale. At every stopping time bounded by $t$, $|M_s|\le\|u\|_\infty e^{\|V\|_\infty L_t}$. The regulator is bounded by $\sqrt2\sup_{r\le t}|W_r^N|$, which has Gaussian tails by the reflection principle. This integrable bound permits passage to the limit from the stopped martingales. At $s=0$ and $s=t$ this gives
+\begin{equation}\label{eq:probability-FK}
+\boxed{\quad u(x,t)=\mathbb E_x\!\left[u_0(X_t)\exp\!\left(\int_0^t V(X_s,t-s)\,dL_s\right)\right].\quad}
+\end{equation}
+The formula shows why the Robin sign matters. With the convention $\partial_\nu u=+Vu$ and $V\ge0$, the exponential is \emph{amplifying}, not killing. For $V=0$ it reduces to the Neumann heat semigroup. The expectation is over reflected paths started at $x$.
+
+\begin{insightbox}{Why does the moving potential appear at $t-s$?}
+The solution $u(x,t)$ is evaluated by following a reflected path forward from $x$ for a duration $t$. During the derivation, the PDE time argument is $t-s$, so the path at stochastic time $s$ sees the boundary potential at physical time $t-s$. For a time-independent potential, this distinction disappears; for a moving singularity it cannot be omitted.
+\end{insightbox}
+
+\section{How the stochastic formula recovers the boundary integral equation}
+The same normalization of $L$ also fixes the relationship with the Neumann kernel. For a suitable nonnegative boundary function $h$, the boundary occupation identity reads
+\begin{equation}\label{eq:localtime-kernel}
+\mathbb E_x\!\left[\int_0^t h(X_s,s)\,dL_s\right]
+=\int_0^t\int_{\partial\Omega}G(x,y,s)h(y,s)\,d\sigma(y)\,ds.
+\end{equation}
+To see the factor, take $h\equiv1$ in one normal dimension. From the Skorokhod decomposition started at the boundary, $\mathbb E[L_t]=2\sqrt{t/\pi}$, while the reflected heat kernel at the boundary is $2(4\pi s)^{-1/2}=1/\sqrt{\pi s}$; integrating from $0$ to $t$ gives the same $2\sqrt{t/\pi}$. Tangential integration does not change this normalization.
+For the general identity, let $F_\epsilon(0)=0$ and $F_\epsilon'(r)=\min(r/\epsilon,1)$ for $r\ge0$. It\^o's formula, by smooth approximation of the Lipschitz derivative, gives
+\[
+L_t^\epsilon:=\epsilon^{-1}\int_0^t\mathbf1_{\{0<X_s^N<\epsilon\}}ds
+=F_\epsilon(X_t^N)-F_\epsilon(x_N)-\sqrt2\int_0^t F_\epsilon'(X_s^N)dW_s^N.
+\]
+There is no regulator term because $F_\epsilon'(0)=0$. The process spends zero Lebesgue time at each fixed height, by its transition density and Tonelli. Since $|F_\epsilon(r)-r|\le\epsilon/2$, subtraction of the Skorokhod decomposition and the martingale maximal inequality give convergence of $L^\epsilon$ to $L$ uniformly on compact time intervals in mean square. Indeed the quadratic-variation error has expectation at most $2\int_0^t\mathbb P_x(X_s^N<\epsilon)ds\le C\epsilon\sqrt t$, using the normal Gaussian bound. For bounded continuous $h$, uniform convergence of the increasing integrators in probability gives convergence of the weighted Stieltjes integrals in probability (approximate the continuous pathwise weight by step functions). Their absolute values are bounded by $\|h\|_\infty L_t^\epsilon$, which are uniformly integrable. By the transition density the expectation before taking the limit equals
+\[
+\int_0^t\int_{\R^{N-1}}\epsilon^{-1}\int_0^\epsilon G(x,(z,r),s)\,dr\,h(z,s)\,dz\,ds.
+\]
+The tangential integral of the kernel is bounded by $(\pi s)^{-1/2}$ uniformly in $r$. First use dominated convergence in $z$ for each fixed $s>0$, then the integrable time bound. Equality of the resulting finite measures gives \eqref{eq:localtime-kernel} for every nonnegative measurable weight.
+
+The representation also holds for the bounded integral solution with continuous $V$ and bounded nonnegative continuous $u_0$, with no classical regularity assumption. Denote the expectation in \eqref{eq:probability-FK} by $F(x,t)$. To check measurability, use one canonical continuous Brownian driver and the explicit Skorokhod formula for $L_s$ and $X_s$. The running infimum can be taken over rational times together with the endpoint, making these maps jointly Borel in the driver, $x$ and $s$. Evaluate $V$ at $(X_s',0)$ in the regulator integral, which agrees with the boundary evaluation on the support of $dL_s$. For a fixed continuous driver and fixed $(x,t)$, the integrand is continuous on $[0,t]$ and the regulator is continuous and increasing. The uniform partition sums on that interval converge to the Stieltjes integral. They are Borel in $(x,t)$ and the driver, as are the exponential and terminal datum. Taking the nonnegative expectation therefore makes $F$ jointly Borel, as required for the occupation identity. The Gaussian tail bound for $L_t$ makes $F$ bounded uniformly in $x$ and $t\le T$. As $A$ is continuous of finite variation,
+\[
+e^{A_t}=1+\int_0^t e^{A_t-A_s}V(X_s,t-s)\,dL_s.
+\]
+To condition the integral, change variables to regulator level $\ell$ using $\tau_\ell=\inf\{s:L_s>\ell\}$, a stopping time. On $\tau_\ell<t$, the strong Markov property and the restart of the Skorokhod regulator give conditional expectation $F(X_{\tau_\ell},t-\tau_\ell)$ for $u_0(X_t)e^{A_t-A_{\tau_\ell}}$. Tonelli permits integrating in $\ell$. Changing back to $s$ and applying \eqref{eq:localtime-kernel} yields
+\begin{equation}\label{eq:probability-duhamel}
+F(x,t)=P_t^Nu_0(x)+\int_0^t\int_{\partial\Omega}
+G(x,y,t-s)V(y,s)F(y,s)\,d\sigma(y)\,ds.
+\end{equation}
+Here the integration time has been reversed. The bounded Volterra uniqueness argument identifies $F$ with the regularized kernel solution. The use of stopping times justifies conditioning with respect to the random measure $dL_s$.
+
+\begin{workedexample}{Constant boundary coefficient}
+For $V=b\ge0$ constant, the bounded-coefficient representation reduces to $u(x,t)=\mathbb E_x[u_0(X_t)e^{bL_t}]$. At $b=0$ this is $P_t^Nu_0$. For $u_0\equiv1$, the exponential is integrable: $L_t\le\sqrt2\sup_{s\le t}|W_s^N|$, whose Gaussian tail follows from the Brownian reflection principle. This example uses bounded initial data, not the compact-support hypothesis of the main theorem.
+\end{workedexample}
+
+
+\begin{workedexample}{Constant Robin coefficient at a boundary start}
+Take $u_0\equiv1$ and $V=b\ge0$. At $x_N=0$ the reflection principle gives the regulator at time $t$ the distribution of $|Z|$, where $Z\sim\mathcal N(0,2t)$. Hence
+\[
+ \mathbb E e^{bL_t}=\frac1{\sqrt{\pi t}}\int_0^\infty e^{b\ell-\ell^2/(4t)}\,d\ell
+ =2e^{b^2t}\Phi(b\sqrt{2t}),
+\]
+where $\Phi$ is the standard normal distribution function. The last step completes the square about $\ell=2bt$. At $b=0$ the result is one, and its derivative there is $2\sqrt{t/\pi}$, agreeing with the boundary occupation calculation.
+\end{workedexample}
+
+\section{Approaching the moving singular coefficient}
+For the model studied in the main text, the boundary coefficient is
+\[
+V(y,r)=\frac{\lambda}{|y-\xi(r)|},\qquad y\in\partial\Omega.
+\]
+It is unbounded at the moving point, so the preceding classical derivation cannot simply be applied with $V$ in place of a bounded coefficient. A useful monotone approximation is
+\begin{equation}\label{eq:probability-truncation}
+V_m(y,r)=\min\left\{m,\frac{\lambda}{|y-\xi(r)|}\right\},\qquad m\ge1,
+\end{equation}
+where the value at $y=\xi(r)$ is defined as $m$. Each $V_m$ is bounded, and $V_m\uparrow V$ away from the singular point. For bounded continuous nonnegative $u_0$, the regularized Feynman--Kac solutions satisfy
+\[
+u_m(x,t)=\mathbb E_x\!\left[u_0(X_t)
+\exp\!\left(\int_0^t V_m(X_s,t-s)\,dL_s\right)\right],\qquad
+0\le u_m(x,t)\le u_{m+1}(x,t).
+\]
+By monotone convergence (allowing $+\infty$),
+\begin{equation}\label{eq:probability-singular-limit}
+\lim_{m\to\infty}u_m(x,t)
+=\mathbb E_x\!\left[u_0(X_t)
+\exp\!\left(\int_0^t\frac{\lambda}{|X_s-\xi(t-s)|}\,dL_s\right)\right]
+\in[0,+\infty].
+\end{equation}
+The local-time integral is understood as the increasing limit of the truncated integrals. On $u_0(X_t)=0$, the product in the expectation is defined by the increasing limit and equals zero. The expectation may be infinite. This construction alone does \emph{not} establish that the limit is finite, continuous away from the moving singularity, or a solution in the precise integral-solution class of Section~\ref{sec:prelim}. Those properties require estimates of the kind developed in the main body. Likewise, the stochastic representation by itself does not prove supercritical nonexistence.
+
+\section{Interpreting the critical constant without overclaiming}
+The sharp boundary Kato inequality controls the boundary term in the quadratic form by the interior Dirichlet energy. In probabilistic language, the Robin coefficient rewards paths that accumulate boundary local time near the moving singularity. The strength $\lambda$ governs how large that reward can become. These are complementary views of the same competition between diffusion and boundary amplification.
+
+The approximation result in Chapter~\ref{ch:extensions} identifies \eqref{eq:probability-singular-limit} with the minimal integral solution off the graph when $0<\lambda\le\lambda_N$ under the hypotheses of the main theorem. The graph itself has zero expected regulator occupation by \eqref{eq:localtime-kernel} and Tonelli. This identification concerns the expectation weighted by the specified datum $u_0(X_t)$.
+
+\begin{insightbox}{Three views of one boundary interaction}
+\textbf{PDE:} the Robin condition feeds heat into the domain.\quad
+\textbf{Energy:} the boundary term competes with the bulk Dirichlet energy.\quad
+\textbf{Probability:} reflected paths receive an exponential weight accumulated through boundary local time. The sharp threshold is proved by the analytical arguments, not by the schematic path picture.
+\end{insightbox}

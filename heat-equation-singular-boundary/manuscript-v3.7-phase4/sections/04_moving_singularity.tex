@@ -1,0 +1,45 @@
+
+\chapter{Moving singularities and main results}\label{sec:moving}
+At each fixed time $t$, tangential translation of the Kato inequality gives
+\[
+\lambda_N\int_{\bd}\frac{|\varphi(x)|^2}{|x-\xi(t)|}\dd\sigma(x)
+\leq\int_{\Hp}|\nabla\varphi(x)|^2\dd x.
+\]
+This elementary invariance motivates the time-dependent quadratic form
+\[
+\mathcal Q_{\lambda,t}[\varphi]
+=\int_{\Hp}|\nabla\varphi|^2\dd x
+-\lambda\int_{\bd}\frac{|\varphi|^2}{|x-\xi(t)|}\dd\sigma.
+\]
+Its nonnegativity for $\lambda\leq\lambda_N$ is an energy statement, \emph{not by itself} a positive integral-solution existence theorem.
+
+Chapter~\ref{ch:energy} establishes existence including equality. The following comparisons supply quantitative estimates and the supercritical obstruction.
+\section{Why moving coordinates are useful}
+If $\xi$ is differentiable and $U(x,t)=u(x+\xi(t),t)$, the chain rule gives $U_t=\Delta U+\dot\xi(t)\cdot\nabla U$. The singularity is now fixed, but a drift appears. For a merely H\"older trajectory the derivative need not exist, so this differential formulation is not the basis of our proof. Translating the integral equation instead introduces only increments $\xi(t)-\xi(s)$. Their size relative to $\sqrt{t-s}$ is the key quantity.
+\section{The two comparison strategies}
+An upper kernel estimate is needed for construction: a finite supersolution bounds increasing positive iterates. A lower kernel estimate is needed for contradiction: a finite moving solution would bound stationary supercritical iterates. In both cases the strict gap from the critical constant absorbs the small comparison losses. At equality this argument has no such margin.
+
+\begin{workedexample}{Constant velocity}
+For $\xi(t)=vt e_1$, the normalized displacement is $|v|\sqrt{t-s}$. In the Gaussian comparison on $[0,\tau]$ one may use $\omega(\tau)^2=v^2\tau$. Inserting it in the upper bound of Chapter~\ref{sec:subcritical} gives
+\[
+\begin{aligned}
+ D_+&=(1-\delta)^{-1},\\
+ c_+&=D_+^{N/2}\exp\!\big((1-\delta)v^2\tau/(4\delta)\big),\\
+ \frac{c_+\lambda}{D_+}
+ &=\lambda D_+^{N/2-1}\exp\!\big((1-\delta)v^2\tau/(4\delta)\big).
+\end{aligned}
+\]
+For $v\ne0$, once $\delta$ makes the stationary factor less than $\lambda_N$, the effective upper coupling stays below $\lambda_N$ if
+$\tau<4\delta\log(\lambda_N/(\lambda D_+^{N/2-1}))/[(1-\delta)v^2]$.
+For a stationary path the exponential is one. More generally, for any Lipschitz path of constant $L$, the ratio is bounded by $L\sqrt h$, using every pair of times, even when the derivative does not exist.
+\end{workedexample}
+
+\section{Loss of the critical margin}
+The energy estimate \eqref{eq:criticalenergy} controls the global gradient only when $\lambda<\lambda_N$. At equality the localization argument in Chapter~\ref{ch:energy} replaces this missing estimate. Gaussian comparison still loses its strict margin, so the weighted singularity estimates below do not extend automatically to equality.
+
+
+A bound relative to a single starting time does not determine the two-time modulus. For example, near zero $\xi(t)=t\sin(t^{-2})e_1$ has $|\xi(t)-\xi(0)|/\sqrt t\le\sqrt t$. Consecutive opposite peaks at times tending to zero have a time gap of order $t^3$ and spatial separation of order $t$. Their normalized displacement is of order $t^{-1/2}$. The Gaussian comparison uses all pairs in the window. The power trajectories in Chapter~\ref{sec:prelim} illustrate the three different Hölder regimes.
+
+\section{From scale separation to proof design}
+The stationary kernel is translation invariant in tangential coordinates, but a moving-frame kernel involves two different translations at times $s$ and $t$. Its exponent therefore contains a cross term between the spatial separation and $\xi(t)-\xi(s)$. The inequality in \eqref{eq:holder} controls the square of the increment divided by $t-s$ by $C_\xi^2(t-s)^{2\gamma-1}$. Young's inequality trades the cross term for a small change in diffusion time and a bounded multiplicative loss. The upper comparison supplies a finite majorant; the lower comparison transfers a stationary obstruction. At $\gamma=1/2$ the error bound need not shrink with time, and at $\lambda=\lambda_N$ even arbitrarily small comparison losses may cross the threshold. These are different obstacles, not proofs of failure at either endpoint.
+

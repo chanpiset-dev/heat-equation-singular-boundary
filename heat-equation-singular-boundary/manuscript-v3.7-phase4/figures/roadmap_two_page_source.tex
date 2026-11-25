@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{xcolor,hyperref}
+\definecolor{navy}{HTML}{19334F}\definecolor{teal}{HTML}{087C70}\definecolor{redx}{HTML}{B54B43}\definecolor{pale}{HTML}{EDF3F7}
+\hypersetup{colorlinks=true,linkcolor=navy}
+\pagestyle{empty}
+\newcommand{\heading}[2]{\begin{center}{\LARGE\bfseries\color{navy}#1}\\[4pt]{\small\color{navy}#2}\end{center}}
+\begin{document}
+\heading{Proof roadmap I: The big picture}{What are we proving, and why is there a critical threshold?}
+\vspace{3mm}
+\begin{center}
+\begin{tikzpicture}[>=Latex, node distance=8mm, every node/.style={align=center},
+ main/.style={draw=navy,fill=pale,rounded corners=3pt,text width=14.8cm,inner sep=10pt},
+ green/.style={draw=teal,fill=teal!7,rounded corners=3pt,text width=6.8cm,minimum height=35mm,inner sep=9pt},
+ reddish/.style={draw=redx,fill=redx!7,rounded corners=3pt,text width=6.8cm,minimum height=35mm,inner sep=9pt}]
+\node[main] (problem) {\textbf{The mathematical problem}\\[4pt]
+Heat evolves in the upper half-space, while a singular interaction moves along its boundary.\\[4pt]
+$u_t=\Delta u,\qquad \partial_\nu u=\dfrac{\lambda}{|x-\xi(t)|}\,u.$};
+\node[main,below=of problem] (question) {\textbf{Central question}\\[3pt]
+How strong can the boundary interaction be before a finite positive solution ceases to exist?};
+\node[main,below=of question] (threshold) {\textbf{Find the critical strength using the sharp boundary Kato inequality}\\[4pt]
+$\displaystyle\lambda_N=\frac{2\Gamma(N/4)^2}{\Gamma((N-2)/4)^2}.$\\[3pt]
+This constant separates the two regimes considered in the main theorem.};
+\node[green,below left=10mm and -0.0cm of threshold.south] (yes) {\textbf{Subcritical: $\lambda<\lambda_N$}\\[6pt]
+The interaction is weak enough to construct a finite positive local solution.\\[7pt]
+\textbf{Goal: existence}};
+\node[reddish,below right=10mm and -0.0cm of threshold.south] (no) {\textbf{Supercritical: $\lambda>\lambda_N$}\\[6pt]
+The interaction is too strong for a finite positive local solution.\\[7pt]
+\textbf{Goal: nonexistence}};
+\draw[->,thick,navy] (problem)--(question);
+\draw[->,thick,navy] (question)--(threshold);
+\draw[->,thick,teal] (threshold.south) -- ++(0,-5mm) -| (yes.north);
+\draw[->,thick,redx] (threshold.south) -- ++(0,-5mm) -| (no.north);
+\node[draw=navy!50,fill=white,rounded corners=2pt,text width=14.8cm,inner sep=8pt,below=13mm of threshold.south,yshift=-48mm] (critical) {\textbf{Critical case $\lambda=\lambda_N$:} the moving-singularity case is not settled by these arguments.};
+\end{tikzpicture}
+\end{center}
+\vfill
+\noindent\textbf{How to read this page.} The theorem has two complementary conclusions. The sharp inequality identifies the threshold; the next page explains how the moving problem is compared with stationary ones to prove each conclusion.\newpage
+\heading{Proof roadmap II: How the argument works}{Each step answers a specific question in the proof.}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=6mm,every node/.style={align=center},
+ wide/.style={draw=navy,fill=pale,rounded corners=3pt,text width=15.4cm,inner sep=7pt},
+ leftbox/.style={draw=teal,fill=teal!6,rounded corners=2pt,text width=7.05cm,minimum height=17mm,inner sep=6pt},
+ rightbox/.style={draw=redx,fill=redx!6,rounded corners=2pt,text width=7.05cm,minimum height=17mm,inner sep=6pt}]
+\node[wide] (difficulty) {\textbf{Difficulty: the singularity moves.}\\[2pt]
+Stationary problems are better understood, but here the center $\xi(t)$ changes with time. How can we compare them?};
+\node[wide,below=of difficulty] (holder) {\textbf{Step 1: Control how fast the center moves.}\\[2pt]
+$|\xi(t)-\xi(s)|\le L|t-s|^\gamma$, with $\gamma>\frac12$.\\[2pt]
+For short time differences, the displacement is small relative to the diffusion length $\sqrt{|t-s|}$.};
+\node[wide,below=of holder] (gauss) {\textbf{Step 2: Compare Gaussian heat kernels.}\\[2pt]
+The motion can be absorbed into upper and lower kernel bounds on sufficiently short intervals.\\[2pt]
+\emph{Why?} This transfers information from fixed-singularity models to the moving problem.};
+\node[leftbox,below left=10mm and -0.1cm of gauss.south] (upper) {\textbf{Existence: upper comparison}\\[2pt]
+Bound the moving integral operator from above by a manageable one.};
+\node[rightbox,below right=10mm and -0.1cm of gauss.south] (lower) {\textbf{Nonexistence: lower comparison}\\[2pt]
+Bound the moving integral operator from below by a supercritical stationary one.};
+\node[leftbox,below=6mm of upper] (barrier) {\textbf{Construct a positive harmonic barrier}\\[2pt]
+An explicit function gives a finite upper bound for the desired solution.};
+\node[rightbox,below=6mm of lower] (known) {\textbf{Invoke stationary nonexistence}\\[2pt]
+A published supercritical result rules out finite positive stationary solutions.};
+\node[leftbox,below=6mm of barrier] (iterate) {\textbf{Monotone iteration and regularity}\\[2pt]
+Build increasing approximations below the barrier; justify the limit.};
+\node[rightbox,below=6mm of known] (contradict) {\textbf{Comparison and contradiction}\\[2pt]
+A finite moving solution would bound a stationary iteration that cannot stay finite.};
+\node[leftbox,below=6mm of iterate,fill=teal!15] (endleft) {\textbf{Conclusion: finite positive local solution exists}};
+\node[rightbox,below=6mm of contradict,fill=redx!15] (endright) {\textbf{Conclusion: no finite positive local solution exists}};
+\draw[->,thick,navy] (difficulty)--(holder);\draw[->,thick,navy] (holder)--(gauss);
+\draw[->,thick,teal] (gauss.south)--++(0,-5mm)-|(upper.north);
+\draw[->,thick,redx] (gauss.south)--++(0,-5mm)-|(lower.north);
+\foreach \a/\b in {upper/barrier,barrier/iterate,iterate/endleft}{\draw[->,thick,teal] (\a)--(\b);}
+\foreach \a/\b in {lower/known,known/contradict,contradict/endright}{\draw[->,thick,redx] (\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+\noindent\textbf{Key distinction.} An \emph{upper} comparison helps construct a bounded solution; a \emph{lower} comparison helps transfer an obstruction to existence. The supercritical branch uses an external stationary theorem. The diagrams describe the proof strategy, not a substitute for checking every analytic assumption.
+\end{document}

@@ -1,0 +1,70 @@
+\chapter{Further solvability}\label{ch:extensions}
+\section{Characteristic roots}
+Write $m=N-2$ and $F(a)=\log\Gamma((a+1)/2)-\log\Gamma(a/2)$ for $a>0$. Then $\log C(N-1,a)=\log2+F(a)+F(m-a)$. The digamma function is $\psi=(\log\Gamma)^{\prime}$ and its derivative $\psi^{\prime}$ is the trigamma function. The trigamma series $\psi'(x)=\sum_{j\ge0}(x+j)^{-2}$ follows by twice differentiating the Euler product for Gamma (see \cite{NIST}); it is strictly decreasing. Consequently $F''(a)=[\psi'((a+1)/2)-\psi'(a/2)]/4<0$. The logarithmic coefficient is strictly concave and symmetric, so its derivative is positive before $m/2$ and negative afterward. The Gamma pole at zero gives zero endpoint limits. Thus each subcritical coupling has exactly two roots $\alpha_-<m/2<\alpha_+$, with sum $m$; the maximum is $\lambda_N$. This is the boundary analogue of the Hardy quadratic in \cite{ChernEtAl}.
+Figure~\ref{fig:characteristic} compares the shape of the normalized coefficient in three dimensions.
+\begin{figure}[H]
+\centering\includegraphics[width=.75\textwidth]{figures/characteristic.pdf}
+\caption{Computed characteristic curves for $N=3,4,6$. The axes are $\alpha/(N-2)$ and $C(N-1,\alpha)/\lambda_N$. Both roots for a fixed normalized subcritical coupling are intersections with a horizontal line.}\label{fig:characteristic}
+\end{figure}
+\begin{workedexample}{Two roots in dimension four}
+For $N=4$ and $\alpha=1/2$, the Gamma recurrence gives $C(3,1/2)=2\Gamma(5/4)\Gamma(3/4)/(\Gamma(1/4)\Gamma(3/4))=1/2$. Symmetry gives $C(3,3/2)=1/2$. Thus at $\lambda=1/2$ the two roots are exactly $1/2$ and $3/2$.
+\end{workedexample}
+
+
+A power trace with exponent $\alpha$ induces outward flux $C(d,\alpha)|z|^{-1}$ times that trace. The smaller root marks the left endpoint of the exponents for which the harmonic coefficient can exceed a given $\lambda$. The contraction below chooses an exponent strictly inside this range to leave room for the Gaussian comparison. Selecting such a barrier gives an upper bound on the solution and does not identify its exact singular asymptotic.
+
+\section{Weighted contraction}
+For $0<\lambda<\lambda_N$ and $\omega(h)\to0$, choose $\alpha\in(\alpha_-(\lambda),\alpha_*)$ and let $\mu=C(N-1,\alpha)>\lambda$. Write $H=H_\alpha$. On the moving closed half-space off zero and a fixed time window, use the norm $\|U\|_H=\sup|U|/H$ on Borel functions. Division by the positive continuous $H$ identifies this with bounded Borel functions in the ordinary sup norm, a complete space by uniform convergence. The norm controls both the allowed growth at the pole and the decay at infinity. For a short window let $c,D$ be the upper comparison constants of Chapter~\ref{sec:subcritical}. The exact harmonic identity \eqref{eq:hidentity}, now with coefficient $\mu$, gives for the moving boundary operator $A$,
+\[
+ AH\le \frac{c\lambda}{D\mu}(H-P_{Dt}H)\le qH,\qquad q=\frac{c\lambda}{D\mu}<1.
+\]
+Here $P_t$ denotes Neumann heat convolution. Choose the window so that $q<1$, possible since $c,D$ tend to one in the successive small-parameter limits. For a window starting at time $a$ with laboratory-frame datum $g$, set $f_a(y)=g(y+\xi(a))$. If $0\le f_a\le MH$, the moving free term $\int_H K_\xi(x,y;t,a)f_a(y)\,dy$ is at most $cMH$, by $P_{D(t-a)}H\le H$. Therefore the geometric series of positive iterates is bounded by $cMH/(1-q)$. The weighted class consists of continuous nonnegative integral solutions for which $\sup_{x\ne0,\,t} U(x,t)/H(x)<\infty$, with the supremum taken in the closed half-space off zero and over the window. For solutions in this class, the continuity estimate in the next section extends the identity to all nonsingular boundary and terminal points by taking interior limits. The difference of two fixed points in the weighted bounded class satisfies $|U_1-U_2|\le A|U_1-U_2|$; taking the supremum of the ratio to $H$ gives uniqueness in this class. This establishes uniqueness within the weighted class. The positive geometric series is the convergent inverse of $I-A$ there, since the remainder after $k$ iterations has norm bounded by $q^k$ times the original norm.
+
+\begin{workedexample}{Testing a weight}
+In a fixed window the stationary function $H_\alpha$ has norm one and the constant function $1$ has infinite norm because $H_\alpha(x)\asymp |x|^{-\alpha}$ at infinity. Let $\chi$ be zero outside $|x|\le2$ and one for $|x|\le1$. Then $\chi H_\beta/H_\alpha\asymp |x|^{\alpha-\beta}$ near zero. The quotient is bounded when $\beta\le\alpha$ and unbounded when $\beta>\alpha$. The cutoff removes the far-field restriction so this calculation isolates the condition at the pole.
+\end{workedexample}
+
+\section{Continuity lemma}
+Let $\xi$ be continuous on $[0,T]$. Suppose the absolute value of a measurable boundary density in moving coordinates is bounded by $C|z|^{-\alpha-1}$ with $0<\alpha<N-2$. Its moving heat potential is continuous away from zero, including at time zero.
+
+Fix a compact observation set $K$ at distance $4r>0$ from zero. Uniform continuity of $\xi$ gives $\eta_0>0$ such that $|\xi(t)-\xi(s)|<r$ for $h=t-s<\eta_0$. For $|z|<r$ the distance from the shifted observation to the source is at least $2r$. The boundary kernel is therefore bounded by $C_N h^{-N/2}e^{-r^2/h}$ there. Integrating the density on this region costs only a finite constant, because $\int_0^r v^{N-3-\alpha}\,dv<\infty$. On $|z|\ge r$ the density is bounded. Integrating the translated boundary kernel over the whole plane gives at most $(\pi h)^{-1/2}$, independently of the tangential shift. Both time bounds have integrals over $(0,\eta)$ tending to zero uniformly on $K$ as $\eta\downarrow0$.
+
+For $h\ge\eta>0$, put $R_*=\sup_{x\in K}|x|+2\sup_{0\le s\le T}|\xi(s)|$. An integrable spatial majorant is
+\[
+ C_\eta |z|^{-\alpha-1}\exp\!\left(-\frac{(|z|-R_*)_+^2}{4T}\right).
+\]
+Continuity of the kernel and dominated convergence, with the time indicator, give joint continuity of the time-separated term. Combining the two time regions proves the claim. For a datum continuous off zero and bounded in absolute value by $M H_\alpha$, the free term is continuous at positive times by the same separated-time domination in volume, now with $|z|^{-\alpha}$. At the initial time the volume kernel has mass one and concentrates at the observation point because the displacement tends to zero. The singular part on $|z|<r$ has the same Gaussian separation with integrable density $|z|^{-\alpha}$. On the remaining region the datum is bounded, so Gaussian concentration and local uniform continuity give the initial trace, uniformly on $K$.
+\section{Global continuation}
+On a prescribed compact interval divide the time axis into finitely many comparison windows of uniformly admissible length. At each new window use the terminal value in laboratory coordinates as datum $g$. Its translated value $f_a$ is continuous off zero and bounded by a multiple of $H_\alpha$. The bound grows at most by the factor $c/(1-q)$ on each window.
+
+Define the full-interval laboratory-frame operator by
+\[
+(A_\xi v)(x,t)=\int_0^t\int_{\bd}G(x,y,t-s)
+ \frac{\lambda v(y,s)}{|y-\xi(s)|}\,d\sigma(y)\,ds .
+\]
+For a restart at $a$, substitute the full identity at $a$ into $P_{t-a}g$. Tonelli and Lemma~\ref{lem:neumanncomposition}, including for source points on the plane, turn this into $P_tu_0$ plus the part of $A_\xi v$ over $s<a$. Adding the new window term gives the full identity. Thus the concatenation is a fixed point off the graph, including at window endpoints.
+
+The full positive series $S=\sum_{k\ge0}A_\xi^k(P_\cdot u_0)$ is bounded above by the concatenation and is a fixed point by monotone convergence. It has the same weight bound. The continuity estimate on each window, using Tonelli for its restart at $a$, identifies the continuous representative and the initial trace on the first window. Window contraction identifies $S$ with the concatenation: on the first window they have the same free term, and equality through each endpoint gives the same free term on the next window. This argument also proves uniqueness for any solution in the stated weighted class, since its kernel equation extends to the endpoints by the continuity estimate. For an arbitrary nonnegative integral competitor, Lemma~\ref{lem:endpoint} gives the full supersolution inequality. Iteration then bounds the competitor below by $S$.
+
+\section{Upper singularity bound}
+Return to compact continuous nonnegative data, with $0<\lambda<\lambda_N$ and $\omega(h)\to0$. The initial translate is dominated by each $H_\alpha$ used below, by its positive lower bound on the support and its growth near zero. For every $\varepsilon>0$ choose $\alpha\in(\alpha_-,\min(\alpha_* ,\alpha_-+\varepsilon))$. By minimality, the constructions for different admissible exponents give the same minimal solution. Global continuation gives $U\le C_T H_\alpha\le C'_T|x|^{-\alpha}$. For $0<|x|\le1$ this implies $U\le C'_T|x|^{-\alpha_--\varepsilon}$. The exponent is an upper estimate, not a two-sided asymptotic. A matching lower bound requires additional weighted heat-kernel analysis.
+\section{Trajectory modulus}
+Define $\omega(h)=\sup_{0<t-s\le h}|\xi(t)-\xi(s)|/\sqrt{t-s}$ on the prescribed interval. The lower comparison already uses this modulus. In the upper comparison the same proof replaces $L^2\tau^{2\gamma-1}$ by $\omega(\tau)^2$. Hence the weighted comparison results and supercritical nonexistence hold when $\omega(h)\to0$. Existence itself needs only continuity by Chapter~\ref{ch:energy}. For a uniformly half-H\"older trajectory with constant $L$, weighted existence and contraction hold whenever some $0<\delta<1$ satisfies
+\[
+\lambda(1-\delta)^{1-N/2}e^{(1-\delta)L^2/(4\delta)}<\lambda_N.
+\]
+Indeed choose $\mu$ strictly between the left side and $\lambda_N$ and apply weighted contraction and continuation. Likewise supercritical nonexistence holds if $\lambda(1+\delta)^{1-N/2}e^{-(1+\delta)L^2/(4\delta)}>\lambda_N$ for some $\delta>0$. These are sufficient conditions, not optimal trajectory thresholds.
+\section{Comparison and open questions}
+\begin{lemma}[Order and approximation]
+Let $u_{f,\lambda}$ denote the minimal solution of Chapter~\ref{ch:energy} for a fixed continuous trajectory. If $0\le f_1\le f_2$ and $0\le\lambda_1\le\lambda_2\le\lambda_N$, then $u_{f_1,\lambda_1}\le u_{f_2,\lambda_2}$. If bounded continuous nonnegative $b_j$ increase a.e. on the boundary space-time to $\lambda/|y-\xi(t)|$ with $0\le\lambda\le\lambda_N$, then their minimal bounded-coefficient solutions increase pointwise off the graph to $u_{f,\lambda}$.
+\end{lemma}
+\begin{proof}
+The order follows termwise in the positive Volterra series and then by passage to the limit. For the approximation claim, write $A_j$ for the corresponding boundary operator and $A$ for the singular operator. For each fixed $k$, $A_j^kP_tf\uparrow A^kP_tf$ by induction and monotone convergence. Therefore
+\[
+\sup_j\sum_{k=0}^\infty A_j^kP_tf=\sum_{k=0}^\infty A^kP_tf.
+\]
+The same identity holds for the particular regularizations of Chapter~\ref{ch:energy}; their limit is $u_{f,\lambda}$. This proves independence of the increasing approximation. The argument is for nonnegative monotone approximations, not arbitrary signed or nonmonotone ones.
+\end{proof}
+A continuous time-dependent coupling with $0\le\lambda(t)\le\lambda_N$ is covered by Chapter~\ref{ch:energy}. If $\lambda(t)\ge\mu>\lambda_N$ on an initial interval and $\omega(h)\to0$, comparison with the constant coupling $\mu$ gives nonexistence on that interval. The weighted stationary substitution $u=Hw$ yields $w_t=H^{-2}\operatorname{div}(H^2\nabla w)$ and $\partial_\nu w=0$ away from zero. It suggests a lower singularity estimate and a larger initial-data class. In particular $\int_{B_1^+}H_{\alpha_-}|x|^{-k}dx$ is finite exactly for $k<N-\alpha_-$ by radial integration and homogeneity. This is an integrability criterion, not a proved solvability threshold. The critical singular profile, sharp lower bounds, general trajectory stability and uniqueness outside the weighted class remain open here.
+
+For the stationary critical case, existence for nonnegative nonzero $C_0$ data is established in \cite[Theorem 1.2(ii)]{IshigeIshiwata}; Chapter~\ref{ch:energy} extends critical existence to continuous moving trajectories for the stated compact continuous data.
