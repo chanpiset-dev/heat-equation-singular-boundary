@@ -1,0 +1,43 @@
+% Requires TikZ and a Times-style serif font (newtxtext in standalone wrapper).
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+\definecolor{ivory}{HTML}{FAF6EB}
+\definecolor{navy}{HTML}{102C42}
+\definecolor{teal}{HTML}{176078}
+\definecolor{gold}{HTML}{A8874B}
+\begin{scope}[shift={(current page.south west)}]
+\fill[ivory] (0,0) rectangle (21,29.7);
+\draw[navy,line width=.9pt] (.65,.65) rectangle (20.35,29.05);
+\draw[navy,line width=.35pt] (.84,.84) rectangle (20.16,28.86);
+\draw[teal,line width=.7pt] (5.4,26.85)--(10.25,26.85) (10.75,26.85)--(15.6,26.85);
+\fill[teal] (10.5,27.08)--(10.66,26.85)--(10.5,26.62)--(10.34,26.85)--cycle;
+\node[align=center,text=navy,font=\bfseries\fontsize{29}{36}\selectfont] at (10.5,22.8) {HEAT EQUATION WITH A\\DYNAMICAL SINGULAR\\POTENTIAL ON THE\\BOUNDARY};
+\draw[teal,line width=.45pt] (4.8,19.5)--(16.2,19.5);
+\node[text=teal,font=\itshape\fontsize{18}{22}\selectfont] at (10.5,18.55) {Analysis, Solvability, and the Kato Inequality};
+% More precisely, in N=4 the Poisson extension of |z|^{-1} is
+% (2/pi)*atan(|z|/y)/|z|. The diagram samples translated slices with a small radial smoothing in the plotting coordinate.
+\begin{scope}[shift={(2.15,7.0)}]
+\clip (0,0) rectangle (16.7,9.7);
+\foreach \i in {24,23,...,0}{
+  \pgfmathsetmacro{\centerx}{4.7+0.28*\i}
+  \pgfmathsetmacro{\heighty}{0.36+0.045*\i}
+  \pgfmathsetmacro{\base}{0.35+0.235*\i}
+  \pgfmathsetmacro{\fade}{85-2*\i}
+  \draw[teal!\fade!ivory,line width=.48pt] plot[domain=0:16.7,samples=180,smooth] (\x,{\base+2.15*(2/3.14159265)*rad(atan(sqrt((\x-\centerx)^2+0.0001)/\heighty))/sqrt((\x-\centerx)^2+0.0001)});
+}
+\foreach \i in {0,8,16,24}{
+  \pgfmathsetmacro{\centerx}{4.7+0.28*\i}
+  \pgfmathsetmacro{\heighty}{0.36+0.045*\i}
+  \pgfmathsetmacro{\base}{0.35+0.235*\i}
+  \draw[gold,line width=.65pt] plot[domain=0:16.7,samples=180,smooth] (\x,{\base+2.15*(2/3.14159265)*rad(atan(sqrt((\x-\centerx)^2+0.0001)/\heighty))/sqrt((\x-\centerx)^2+0.0001)});
+}
+\end{scope}
+\draw[navy,line width=.65pt] (2.15,7)--(18.85,7);
+\foreach \i in {0,8,16,24}{\pgfmathsetmacro{\p}{6.85+.28*\i}\fill[gold!75!navy] (\p,7) circle (1.6pt);}
+\draw[gold,densely dashed,->,line width=.65pt] (6.85,6.6)--(14.5,6.6);
+\draw[teal,line width=.65pt] (6.6,4.65)--(10.25,4.65) (10.75,4.65)--(14.4,4.65);
+\fill[teal] (10.5,4.83)--(10.63,4.65)--(10.5,4.47)--(10.37,4.65)--cycle;
+\node[text=navy,font=\bfseries\fontsize{26}{30}\selectfont] at (10.5,3.65) {Um Chanpiset};
+\node[text=teal,font=\fontsize{12}{15}\selectfont] at (10.5,2.55) {Revised Edition \textperiodcentered\ 2026};
+\end{scope}
+\end{tikzpicture}\null\clearpage

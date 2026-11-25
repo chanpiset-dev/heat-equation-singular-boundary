@@ -1,0 +1,180 @@
+
+\chapter{Introduction}\label{ch:intro}
+\section{Background and formulation}
+Diffusion smooths spatial variations, but a sufficiently strong singular boundary interaction can prevent the existence of a finite positive solution. The distinction between diffusion and boundary amplification is quantified by a sharp inequality, and the location of the singularity may itself vary with time.
+
+The classical interior Hardy potential $|x|^{-2}$ competes with diffusion at the same parabolic scale. Baras and Goldstein \cite{BarasGoldstein} studied the stationary interior problem.
+
+A boundary interaction instead uses $|x'|^{-1}$: the boundary has one fewer dimension and the normal derivative has order one. The stationary boundary result of \cite{IshigeIshiwata} identifies a sharp threshold; a later account \cite{HariyaHasegawa} also describes its stationary solvability dichotomy. The moving interior problem in \cite{ChernEtAl} motivates asking the corresponding boundary question, but does not establish it. The 2022 master's thesis \cite{UmThesis} developed the moving boundary problem for trajectories with H\"older exponent above one half and strict subcritical or supercritical coupling. The energy construction here treats the critical case for continuous trajectories under the stated compact-data hypotheses.
+
+Let $N\geq3$, let $\Hp:=\R^N_+=\{x=(x',x_N)\in\R^N:x_N>0\}$, and let $\xi:[0,T]\to\bd$ be a curve. Define
+\[
+\Sigma_\xi=\{(x,t)\in\bd\times(0,T):x\ne\xi(t)\}.
+\]
+The differential formulation is
+\begin{equation}\label{eq:problem}
+\begin{cases}
+\partial_tu=\Delta u &\text{in }\Hp\times(0,T),\\
+\partial_\nu u=\dfrac{\lambda}{|x-\xi(t)|}u
+&\text{on }\Sigma_\xi,\\
+u(x,0)=u_0(x)\geq0 &\text{in }\Hp,
+\end{cases}
+\end{equation}
+where $\partial_\nu=-\partial_{x_N}$ is the outward normal derivative, $\lambda>0$, and $u_0$ is nontrivial and compactly supported. The principal results use the integral formulation of Section~\ref{sec:integralsolution}.
+
+\begin{questionbox}{Central research question}
+Does the critical solvability threshold for the heat equation with a stationary singular boundary potential remain unchanged when the singularity moves along the boundary?
+\end{questionbox}
+
+\section{Research objectives}
+The analysis identifies the optimal boundary energy constant, establishes the solvability regimes for moving trajectories, and describes the range of the weighted estimates. Chapter~\ref{sec:kato} derives the sharp constant. Chapter~\ref{ch:energy} proves existence through equality, and Chapters~\ref{sec:subcritical} and~\ref{sec:supercritical} develop the complementary kernel comparisons. Chapter~\ref{ch:extensions} treats weighted solutions. Chapter~\ref{app:numerical} and Appendix~\ref{app:probability} examine regularization and reflected diffusion.
+
+\section{Main results}\label{sec:mainresults}
+\statementheading{Common setting.}
+Let $N\ge3$, $T>0$, $\lambda>0$ and $\xi\in C([0,T];\partial \Hp)$, where
+\[
+ \Hp=\{x\in\R^N:x_N>0\},\quad
+ \overline \Hp=\{x\in\R^N:x_N\ge0\},\quad
+ \partial \Hp=\{x\in\R^N:x_N=0\}.
+\]
+Define the singular graph and its complement by
+\[
+ \Gamma_\xi=\{(\xi(t),t):0\le t\le T\},\qquad
+ \mathcal D_\xi=(\overline \Hp\times[0,T])\setminus\Gamma_\xi.
+\]
+Throughout, $u_0\in C(\overline \Hp\setminus\{\xi(0)\})$ and $u_0\ge0$; each theorem specifies any additional data condition. A nonnegative integral solution is a real-valued $u\in C(\mathcal D_\xi)$ such that $u\ge0$, $u(\cdot,0)=u_0$ on $\overline \Hp\setminus\{\xi(0)\}$ and \eqref{eq:integral} holds with finite integrals on $\Hp\times(0,T)$ (Definition~\ref{def:integral}). It is minimal if $u\le v$ on $\mathcal D_\xi$ for every such solution $v$ with the same datum.
+
+The sharp boundary Kato constant (Theorem~\ref{thm:kato}) and the uniform displacement modulus are
+\[
+\lambda_N=2\frac{\Gamma(N/4)^2}{\Gamma((N-2)/4)^2},\qquad
+\omega(h)=\sup_{\substack{0\le s<t\le T\\t-s\le h}}
+   \frac{|\xi(t)-\xi(s)|}{\sqrt{t-s}}.
+\]
+The condition $\omega(h)\to0$ as $h\downarrow0$ is used only in the statements that specify it.
+
+\begin{principaltheorem}{Global existence}{thm:global}
+In the common setting, assume
+\[
+ 0<\lambda\le\lambda_N,\qquad
+ u_0\in C_c(\overline \Hp),\quad u_0\ge0,\quad u_0\not\equiv0 .
+\]
+\statementheading{Conclusions.}
+\begin{assertions}
+\item There exists a minimal nonnegative integral solution $u\in C(\mathcal D_\xi)$ on $[0,T]$. The finite kernel identity \eqref{eq:integral} holds for every nonsingular observation at positive time, and
+\[
+ u(x,t)>0\qquad ((x,t)\in\mathcal D_\xi,\ t>0).
+\]
+\item For every $t\in[0,T]$, $\|u(t)\|_{L^2(\Hp)}\le\|u_0\|_{L^2(\Hp)}$. Moreover,
+\[
+ \lim_{t\downarrow0}\|u(t)-u_0\|_{L^2(\Hp)}=0.
+\]
+\item If $0<\lambda<\lambda_N$, then $u\in L^2(0,T;H^1(\Hp))$ and
+\[
+ \|u(t)\|_{L^2(\Hp)}^2+2(1-\lambda/\lambda_N)\int_0^t\|\nabla u(s)\|_{L^2(\Hp)}^2\,ds
+ \le\|u_0\|_{L^2(\Hp)}^2\qquad(0\le t\le T).
+\]
+\end{assertions}
+\end{principaltheorem}
+
+The translated sharp Kato inequality controls the Robin term in the energy of every bounded truncation. At equality the global estimate controls the volume $L^2$ norm, and local estimates away from the graph give pointwise finiteness, boundary continuity and the initial trace. See Chapter~\ref{ch:energy}, with the conclusion in Section~\ref{sec:limitminimality}.
+
+\begin{principaltheorem}{Supercritical nonexistence}{thm:nonexist}
+In the common setting, assume
+\[
+ \lambda>\lambda_N,\quad \lim_{h\downarrow0}\omega(h)=0,\qquad
+ u_0\in C_c(\overline \Hp),\quad u_0\ge0,\quad u_0\not\equiv0.
+\]
+For every $S\in(0,T]$, the problem admits no finite nonnegative integral solution on $[0,S]$.
+
+In particular, the modulus assumption holds if $\xi\in C^\gamma([0,T];\partial \Hp)$ for some $\gamma\in(1/2,1]$ (Section~\ref{sec:holder}).
+\end{principaltheorem}
+
+The lower Gaussian comparison transfers stationary divergence to the moving problem because a short time window preserves a strictly supercritical effective coupling. The result leaves the general supercritical continuous-path case open. See Chapter~\ref{sec:supercritical}, especially Section~\ref{sec:loweriterates}.
+
+\argumentheading{Characteristic coefficient and roots.}
+For $d=N-1$ and $0<\alpha<d-1$, let $H_\alpha$ be the Poisson extension on $\Hp$ of $|x'|^{-\alpha}$. Its normal trace has Robin coefficient $C(d,\alpha)/|x'|$, where
+\[
+ C(d,\alpha)=2\frac{\Gamma((d-\alpha)/2)\Gamma((\alpha+1)/2)}
+ {\Gamma(\alpha/2)\Gamma((d-\alpha-1)/2)}.
+\]
+The maximum is $\lambda_N$ at $\alpha_*=(N-2)/2$. For $0<\lambda<\lambda_N$, the two roots of $C(d,\alpha)=\lambda$ are $\alpha_-(\lambda)<\alpha_*<\alpha_+(\lambda)$. They delimit the exponents for which the harmonic profile provides a strict Robin margin. See the profile construction in Chapter~\ref{sec:kato}, Appendix~\ref{app:fourier}, and the root analysis in Section~\ref{sec:roots}.
+
+\begin{principaltheorem}{Upper singularity bound}{thm:upper}
+In the common setting, assume
+\[
+ 0<\lambda<\lambda_N,\quad \lim_{h\downarrow0}\omega(h)=0,\qquad
+ u_0\in C_c(\overline \Hp),\quad u_0\ge0,\quad u_0\not\equiv0.
+\]
+Let $u$ be the minimal solution of Theorem~\ref{thm:global}. For every $\varepsilon>0$ there exists $C_\varepsilon>0$ such that
+\[
+ u(x,t)\le C_\varepsilon|x-\xi(t)|^{-\alpha_-(\lambda)-\varepsilon}
+ \qquad
+ \bigl((x,t)\in\mathcal D_\xi,\ 0<|x-\xi(t)|\le1\bigr).
+\]
+Here $C_\varepsilon$ may depend on $T$, $N$, $\lambda$, $\xi$ and $u_0$ in addition to $\varepsilon$.
+\end{principaltheorem}
+
+Harmonic barriers with exponents just above the smaller root bound the minimal solution. The estimate is one-sided and leaves both a matching lower bound and the exact asymptotic profile open. See Section~\ref{sec:upperproof}, supported by Sections~\ref{sec:roots}--\ref{sec:continuation}.
+
+\begin{principaltheorem}{Weighted existence and uniqueness}{thm:weighted}
+In the common setting, assume
+\[
+ 0<\lambda<\lambda_N,\qquad \lim_{h\downarrow0}\omega(h)=0,\qquad
+ \alpha\in(\alpha_-(\lambda),\alpha_*).
+\]
+Suppose the initial datum satisfies
+\[
+ \sup_{x\in\overline \Hp\setminus\{\xi(0)\}}
+ \frac{u_0(x)}{H_\alpha(x-\xi(0))}<\infty.
+\]
+\begin{assertions}
+\item There exists exactly one nonnegative integral solution $u$ on $[0,T]$ satisfying
+\[
+ \sup_{(x,t)\in\mathcal D_\xi}
+     \frac{u(x,t)}{H_\alpha(x-\xi(t))}<\infty .
+\]
+\item This solution is minimal among nonnegative integral solutions with the same datum.
+\end{assertions}
+\end{principaltheorem}
+
+The weight controls both growth at the pole and decay at infinity. Short-window contraction and continuation through the kernel identity prove uniqueness within this class. Unrestricted uniqueness remains open. See Sections~\ref{sec:contraction} and~\ref{sec:continuation}.
+
+\section{Dimensional restriction}\label{sec:dimensiontwo}
+The dimension restriction has mathematical content. In two dimensions the boundary is one-dimensional, and the coefficient $|x-\xi(t)|^{-1}$ is not locally integrable along it. This creates an obstruction to finite positive integral solutions. Rather than invoking a solution concept before defining it, we give the precise statement and proof in Proposition~\ref{prop:dimensiontwo}, immediately after the integral-solution definition in Section~\ref{sec:prelim}. For $N=1$, the displayed boundary coefficient is not defined as a finite function at the sole boundary point, so the same formulation does not directly apply.
+
+The dependence of the threshold on motion is governed by the trajectory assumptions in the comparison arguments.
+
+For a fixed singularity, the boundary Kato inequality determines the optimal coupling constant. The stationary boundary problem was investigated by Ishige and Ishiwata \cite{IshigeIshiwata}; moving \emph{interior} Hardy potentials were investigated by Chern, Hwang, Takahashi and Yanagida \cite{ChernEtAl}. The moving \emph{boundary} setting combines features of both, but their theorems should not be conflated.
+
+Existence requires only continuity of $\xi$. The stronger displacement condition is used for nonexistence and quantitative weighted estimates, not for the energy construction.
+
+\begin{insightbox}{Trajectory displacement and diffusion}
+If $|\xi(t)-\xi(s)|\leq C_\xi|t-s|^\gamma$, the displacement over a time interval of length $h$ is $O(h^\gamma)$, while diffusion has spatial scale $O(h^{1/2})$. Thus $\gamma>1/2$ means that short-time motion is smaller than the diffusion scale. This scale comparison motivates the Gaussian estimates developed below; it is not, by itself, a proof of existence.
+\end{insightbox}
+
+\section{Structure of the main results}\label{sec:roadmap}
+Figure~\ref{fig:classification} summarizes the proved regions. The horizontal axis is coupling; the rows distinguish trajectory classes, not a numerical measure of roughness.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+\fill[DeepTeal!15] (0,0) rectangle (4,4);
+\fill[red!12] (4,2) rectangle (8,4);
+\fill[gray!12] (4,0) rectangle (8,2);
+\draw[thick,DeepTeal] (4,0)--(4,4);
+\draw (0,0) rectangle (8,4);\draw[dashed] (0,2)--(8,2);
+\node[align=center] at (2,3) {Existence\\energy method};
+\node[align=center] at (2,1) {Existence\\energy method};
+\node[align=center] at (6,3) {Nonexistence\\lower comparison};
+\node[align=center] at (6,1) {Not fully classified\\partial criteria known};
+\node[anchor=east,align=right] at (-.15,3) {$\omega(h)\to0$};
+\node[anchor=east,align=right] at (-.15,1) {Other continuous\\trajectories};
+\node[below] at (0,0) {$0$};\node[below,DeepTeal] at (4,0) {$\lambda_N$ (included)};\node[below] at (8,0) {$\lambda$};
+\end{tikzpicture}
+\caption{Solvability for nonnegative nontrivial compact continuous data. The teal line belongs to existence. The lower-right region is not fully classified; the sufficient half-H\"older nonexistence criterion is given in Chapter~\ref{ch:extensions}.}\label{fig:classification}
+\end{figure}
+\begin{insightbox}{Two complementary methods}
+The energy proof preserves the sharp constant and establishes existence at equality. The upper Gaussian comparison gives additional weighted bounds under stronger motion assumptions. The lower Gaussian comparison transfers stationary divergence above the threshold.
+\end{insightbox}
+
+\section{Related work}
+The stationary boundary threshold of Ishige and Ishiwata \cite{IshigeIshiwata} and the moving interior problem of Chern et al. \cite{ChernEtAl} concern different solution concepts and critical constants. Appendix~\ref{app:divergence} gives a spectral argument for regularized stationary divergence.

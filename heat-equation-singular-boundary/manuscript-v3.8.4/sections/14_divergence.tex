@@ -1,0 +1,35 @@
+\chapter{Stationary divergence}\label{app:divergence}
+The original proof in \cite[Sections 2--3]{IshigeIshiwata} uses localized variational estimates and logarithmic testing. Here we give a different proof of the regularized divergence needed in our argument. It uses the spectral theorem for self-adjoint operators (see \cite{Davies,Brezis}).
+\section{Bounded Robin semigroups}
+For bounded nonnegative $V$ on the boundary, the form $q_V=\int|\nabla f|^2-\int V|f|^2$ on $H^1(\Hp)$ is closed and bounded below. Indeed, integrating $-\partial_{x_N}|f|^2$ along vertical rays and applying Cauchy--Schwarz gives $\|f|_{\bd}\|_2^2\le 2\|f\|_2\|\partial_N f\|_2\le \epsilon\|\nabla f\|_2^2+\epsilon^{-1}\|f\|_2^2$. Density extends this estimate to $H^1$. Choosing $\epsilon\|V\|_\infty<1$ proves equivalence of the shifted form norm with the Sobolev norm.
+
+The closed-form representation theorem for densely defined, closed, lower-bounded symmetric forms gives a self-adjoint operator $A_V$. Its domain consists of $f\in H^1(\Hp)$ for which $w\mapsto q_V(f,w)$ is represented by an $L^2$ pairing. Here $q_V(f,w)$ is the polarized form and the representing vector is $A_V f$. For smooth functions, integration by parts identifies $A_V f=-\Delta f$ and the outward Robin condition. The spectral theorem defines $S_V(t)=e^{-tA_V}$ by multiplying each spectral component by $e^{-t\ell}$. This multiplier is bounded for $t\ge0$ because the spectrum is bounded below.
+
+For bounded continuous $V$, the closed-form semigroup satisfies the coercive weak evolution after shifting by a constant. The trace and volume identification in Chapter~\ref{ch:energy} identifies it with the continuous bounded kernel solution for compact continuous data, at every positive time. Positivity and domination of free heat flow follow from the positive integral iteration.
+
+In detail, the boundary mass of $G$ is at most $(\pi t)^{-1/2}$; the $j$-fold time convolution applied to a bounded function is bounded by $\|V\|_\infty^j t^{j/2}/\Gamma(1+j/2)$. This follows by the Beta integral, and the series converges by separating even and odd indices. The same estimate on differences proves uniqueness among bounded solutions. These facts justify using the semigroup for smooth bounded approximations.
+\section{Variational blow-up}
+Fix $\mu>\lambda_N$. By sharpness, choose $\phi\in C_c^\infty(\overline\Hp)$ with $\|\phi\|_2=1$ and $q_{\mu/|z|}[\phi]=-a<0$. We may take its absolute value. The form and norm are unchanged by the Sobolev chain rule for real functions, and the resulting continuous bounded compactly supported function is in the form domain. Set $\phi_\epsilon(x)=\epsilon^{-N/2}\phi(x/\epsilon)$. Changing variables gives $q_{\mu/|z|}[\phi_\epsilon]=-a\epsilon^{-2}$. For $V_m(z)=\mu/(|z|^2+m^{-2})^{1/2}$, monotone convergence gives, for each fixed $\epsilon$, $q_{V_m}[\phi_\epsilon]\le-a/(2\epsilon^2)$ for all sufficiently large $m$.
+
+Let $E_m$ be the spectral projection measure of $A_{V_m}$. For the unit vector $\phi_\epsilon$, put $\rho(B)=\|E_m(B)\phi_\epsilon\|_2^2$. If $A_{V_m}\ge -C_m$, the closed-form theorem identifies the form domain with the domain of $(A_{V_m}+C_m+1)^{1/2}$. Hence $\int(\ell+C_m+1)\,d\rho$ equals the squared norm of that square root applied to the vector. Subtracting the shift gives $\int\ell\,d\rho=q_{V_m}[\phi_\epsilon]$. Thus this calculation requires a form-domain vector, which the cutoff provides. Jensen's inequality for the convex exponential yields
+\[
+\langle\phi_\epsilon,S_{V_m}(h)\phi_\epsilon\rangle
+=\int e^{-h\ell}\,d\rho(\ell)\ge e^{-h q_{V_m}[\phi_\epsilon]}\ge e^{ha/(2\epsilon^2)}.
+\]
+Fix any $t>0$ and set $b=h=t/3$. Free heat flow of the nonzero datum $f$ has a strictly positive minimum $c$ on a fixed closed half-ball containing the supports of all $\phi_\epsilon$ for $0<\epsilon\le1$. Thus $S_{V_m}(b)f\ge c\epsilon^{N/2}\phi_\epsilon/\|\phi\|_\infty$. At any fixed interior point $x$, the free kernel $G(x,y,b)$ has a positive minimum $c_x$ on that same half-ball. Positivity, the semigroup identity and domination of free flow imply
+\begin{align*}
+ S_{V_m}(t)f(x)&\ge \frac{cc_x\epsilon^{N/2}}{\|\phi\|_\infty}\int_{\operatorname{supp}\phi_\epsilon}S_{V_m}(h)\phi_\epsilon(y)\,dy\\
+ &\ge \frac{cc_x\epsilon^N}{\|\phi\|_\infty^2}e^{ha/(2\epsilon^2)}.
+\end{align*}
+The last inequality uses $\phi_\epsilon\le\epsilon^{-N/2}\|\phi\|_\infty$. For each $\epsilon$ the bound holds for all sufficiently large $m$; sending first $m$ and then $\epsilon^{-1}$ to infinity proves complete divergence. Indeed, $N\log\epsilon+ha/(2\epsilon^2)\to+\infty$ as $\epsilon\downarrow0$, since $\epsilon^2|\log\epsilon|\to0$. This proves the full half-space regularized obstruction without a singular-limit regularity assumption.
+
+\begin{workedexample}{Spectral amplification in two components}
+Let a unit vector have equal squared projections on eigenspaces of eigenvalues $-3$ and $1$. Its form energy is $-1$. At time $h$ its semigroup quadratic pairing is $(e^{3h}+e^{-h})/2\ge e^h$ by the arithmetic--geometric mean inequality. Spectral Jensen is this calculation for a general probability distribution of spectral values. The heat propagation on both sides of the middle time interval is a separate step that transfers the amplification to the specified datum and observation.
+\end{workedexample}
+
+\section{Logarithmic testing}
+To explain the original technique, let $v>0$ be a smooth regularized solution and $\phi$ a smooth compactly supported test function. Then $(\log v)_t=\Delta\log v+|\nabla\log v|^2$ and $\partial_\nu\log v=V$. Integration by parts gives
+\[
+\frac{d}{dt}\int\phi^2\log v=-q_V[\phi]+\int|\phi\nabla\log v-\nabla\phi|^2\ge-q_V[\phi].
+\]
+The square is obtained by expanding its cross term. This explains how negative form energy forces logarithmic growth. The original paper develops additional weighted integrability estimates to turn this into divergence; the spectral argument above replaces those steps rather than reproducing them.

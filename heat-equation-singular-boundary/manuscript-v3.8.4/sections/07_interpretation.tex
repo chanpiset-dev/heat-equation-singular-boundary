@@ -1,0 +1,33 @@
+% Archival source. This file is outside the main.tex input graph.
+
+\chapter{From stationary energy to moving evolution}
+\section{Tangential translation preserves the sharp constant}
+For fixed $t$, replace $\varphi(x)$ by $\varphi(x+\xi(t))$ in the stationary inequality. Translation along $\bd$ preserves both the half-space and the Dirichlet energy. Consequently,
+\[
+\lambda_N\int_{\bd}\frac{\varphi(x)^2}{|x-\xi(t)|}\dd\sigma(x)
+\le \int_{\Hp}|\nabla\varphi|^2\dd x.
+\]
+This invariance is exact at each time. What is \emph{not} automatic is that pointwise-in-time form control produces a finite positive solution to the nonautonomous integral equation.
+
+\section{Energy identity for regularized problems}
+Let $V_n(x,t)=\min\{n,\lambda/|x-\xi(t)|\}$. If $u_n$ is sufficiently regular and decays at infinity, integration by parts yields
+\[
+\frac12\frac{d}{dt}\|u_n(t)\|_{L^2(\Hp)}^2
+=-\int_{\Hp}|\nabla u_n|^2dx
++\int_{\bd}V_n(x,t)u_n^2\,d\sigma.
+\]
+Since $V_n\le\lambda/|x-\xi(t)|$, the Kato inequality implies
+\[
+\frac12\frac{d}{dt}\|u_n(t)\|_2^2
+\le-\left(1-\frac{\lambda}{\lambda_N}\right)
+\int_{\Hp}|\nabla u_n|^2dx
+\quad(\lambda\le\lambda_N).
+\]
+This gives a clean, uniform $L^2$ estimate for the regularized dynamics. It does \emph{not} by itself justify the boundary trace in the singular limit or establish the precise integral-solution condition for arbitrary $u_0\in C_0(\Hp)$.
+
+\section{Critical energy control}
+When $\lambda<\lambda_N$, the estimate controls the bulk gradient with a positive coefficient. At $\lambda=\lambda_N$, that coercive margin disappears. The remaining nonnegativity of the form is useful, but additional information is needed to prevent concentration near the moving boundary singularity.
+
+\begin{questionbox}{Localization at critical coupling}
+Can the critical ground-state representation, possibly combined with a moving-frame or nonautonomous-form argument, replace the missing coercive margin and control the singular boundary integral?
+\end{questionbox}
