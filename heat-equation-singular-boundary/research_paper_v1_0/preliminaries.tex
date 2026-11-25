@@ -1,0 +1,33 @@
+\section{Kernel and form preliminaries}
+For prescribed flux $b$, Green's identity against the backward Neumann kernel gives $u=P_tu_0+\int_0^t\int_{\bd}G(x,y,t-s)b(y,s)\,d\sigma(y)ds$ for smooth solutions with sufficient spatial decay. In the singular problem we use \eqref{mild} as the solution identity. Gaussian integration gives $P_t1=1$ and boundary mass $(\pi t)^{-1/2}e^{-x_N^2/(4t)}$.
+
+\begin{lemma}[Neumann composition]\label{lem:neumanncomposition}
+For $a,b>0$, $x,y\in\overline{\Hp}$,
+\[
+ \int_{\Hp}G(x,z,a)G(z,y,b)\,dz=G(x,y,a+b).
+\]
+\end{lemma}
+\begin{proof}
+The second kernel is even in $z_N$. In the first kernel, reflect the integration variable in the image term. The two half-space integrals then form a full-space Gaussian convolution against $g_b(z-y)+g_b(z-y^*)$. Completing the square gives $g_a*g_b=g_{a+b}$. The calculation holds with $y_N=0$, when the two source Gaussians coincide. This endpoint is used when restarting a boundary-source evolution.
+\end{proof}
+
+\begin{lemma}[First Gaussian derivative bound]\label{lem:gaussian-gradient}
+For $h>0$,
+\[
+ |\nabla g_h(z)|\le C_N h^{-(N+1)/2}e^{-|z|^2/(8h)}.
+\] The analogous bound for a derivative of $G$ is the sum of this expression at its direct and reflected displacements.
+\end{lemma}
+\begin{proof}
+Differentiate the explicit formula to obtain $\nabla g_h=-z g_h/(2h)$. With $q=|z|/\sqrt h$, use the boundedness of $q e^{-q^2/8}$ and leave the remaining exponential unchanged. Reflection preserves Euclidean lengths and has derivative of norm one.
+\end{proof}
+
+\begin{lemma}[Boundary and terminal supersolution inequality]\label{lem:endpoint}
+A solution in this class satisfies $u\ge P_tu_0+A_\xi u$ at every point of $\mathcal D_\xi$ with $t>0$, where $A_\xi u$ denotes the boundary term of \eqref{mild}. In particular this term is finite there.
+\end{lemma}
+\begin{proof}
+At a boundary or terminal point take interior observations $(x_j,t_j)\to(x,t)$ with $0<t_j<T$. Write each integral over the full time interval with indicator $\mathbf1_{s<t_j}$. For every $s<t$ the kernels converge pointwise and the integrands are nonnegative. The free term converges by dominated convergence for the compact or harmonic-weighted data considered here. The Gaussian controls the spatial tail uniformly at positive times, and the weighted datum is locally integrable since $\alpha<N-2$. Fatou and continuity of $u$ give the inequality. Interior equality before $T$ is part of the definition.
+\end{proof}
+\begin{lemma}[Kato inequality]\label{kato} For $w\in H^1(\Hp)$ and $a\in\bd$,
+\[\lambda_N\int_{\bd}\frac{|\operatorname{Tr}w(y)|^2}{|y-a|}d\sigma\le\int_\Hp|\nabla w|^2.\]
+The constant is optimal.\end{lemma}
+\begin{proof} The sharp inequality for smooth compactly supported functions at $a=0$ is the Kato inequality used in \cite{IshigeIshiwata}. Translation gives the general center. Density by reflection and mollification, convergence of Sobolev traces in $L^2$ and Fatou's lemma give the extension to $H^1$. Optimality persists because the original test class is included.\end{proof}

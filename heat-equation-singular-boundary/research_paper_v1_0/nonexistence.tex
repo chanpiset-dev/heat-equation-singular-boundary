@@ -1,0 +1,17 @@
+\section{Supercritical nonexistence}\label{sec:nonexistence}
+\subsection{Stationary divergence}
+For $\mu>\lambda_N$ and nonzero nonnegative compact continuous data, the bounded Robin solutions for $V_m(y)=\mu/(|y|^2+m^{-2})^{1/2}$ diverge at every interior observation at positive time. The corresponding stationary divergence theorem of Ishige and Ishiwata \cite[Theorem 1.1(ii)]{IshigeIshiwata} includes the full half-space. Appendix~\ref{app:divergence} supplies the spectral proof for this sequence.
+\subsection{Gaussian comparison}
+In moving coordinates $U(x,t)=u(x+\xi(t),t)$, the kernel is $K_\xi(x,y;t,s)=G(x+\xi(t),y+\xi(s),t-s)$ and the initial datum is $f_0(x)=u_0(x+\xi(0))$. The interior integral identity becomes
+\[U(x,t)=\int_\Hp K_\xi(x,y;t,0)f_0(y)dy+\lambda\int_0^t\int_{\bd}K_\xi(x,y;t,s)|y|^{-1}U(y,s)d\sigma ds.\]
+\begin{lemma}\label{lem:gauss} For $0<t-s\le\tau$, $0<\delta<1$, and finite $M=\omega(\tau)$,
+\[c_-G(x,y,D_-(t-s))\le K_\xi(x,y;t,s)\le c_+G(x,y,D_+(t-s)),\]
+where $D_\pm=(1\mp\delta)^{-1}$ and
+\[c_+=(1-\delta)^{-N/2}e^{(1-\delta)M^2/(4\delta)},\qquad c_-=(1+\delta)^{-N/2}e^{-(1+\delta)M^2/(4\delta)}.\]
+The lower bound also holds for any $\delta>0$.\end{lemma}
+\begin{proof} Put $a=\xi(t)-\xi(s)$, $h=t-s$. Apply $(1-\delta)|z|^2-(1-\delta)|a|^2/\delta\le|z+a|^2\le(1+\delta)|z|^2+(1+\delta)|a|^2/\delta$ to both Gaussian terms, noting that reflection commutes with tangential translation. Divide by $4h$, use $|a|^2/h\le M^2$, and compare the Gaussian normalizations.\end{proof}
+
+\subsection{Effective coupling and monotone comparison}
+\begin{proof}[Proof of Theorem~\ref{thm:non}] Choose $\delta$ and then $\tau$ small so that $\mu=c_-\lambda/D_->\lambda_N$. This is possible by \eqref{modulus}. Suppose $U$ is a solution. Define $B=\int_\Hp K_\xi(x,y;t,0)f_0(y)dy$, $\mathcal A$ the moving boundary operator, and $U_0=B$, $U_{j+1}=B+\mathcal AU_j$. Positivity and the boundary Fatou inequality give $U\ge U_j$. Define $v_0=P_rf_0$ and $v_{j+1}=v_0+\mu\int_0^r\int_{\bd}G(x,y,r-q)|y|^{-1}v_j(y,q)d\sigma dq$. Induction gives $U_j(x,t)\ge c_-v_j(x,D_-t)$: the initial step is the kernel lower bound, and the boundary term at the next step is bounded below by
+\[c_-^2\lambda\int_0^t\int_{\bd}G(x,y,D_-(t-s))|y|^{-1}v_j(y,D_-s)d\sigma ds.\]
+The substitution $q=D_-s$ gives precisely $c_-$ times the stationary boundary term. For any bounded regularization $V_m=\mu/(|y|^2+m^{-2})^{1/2}$, the stationary iterates dominate its bounded-coefficient iterates, whose limit is the regularized solution $w_m$. Thus $U(x,t)\ge c_-w_m(x,D_-t)$ for every $m$. Appendix~\ref{app:divergence} gives $w_m(x,r)\to\infty$ for every interior $x$ and $r>0$, contradicting finiteness.\end{proof}

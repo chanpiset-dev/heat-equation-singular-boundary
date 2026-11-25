@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=34mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,graphicx,tikz,hyperref,microtype}
+\usetikzlibrary{patterns}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hp}{\mathcal{H}}
+\newcommand{\bd}{\partial\Hp}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lamN}{\lambda_N}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}[section]
+\numberwithin{equation}{section}
+\title[Heat equation with a dynamical singular potential]{Heat Equation with a Dynamical Singular Potential on the Boundary}
+\author{Um Chanpiset}
+\subjclass[2020]{35K05, 35K20, 35A01, 35A02}
+\keywords{Heat equation, singular Robin boundary condition, Kato inequality, moving singularity, critical coupling}
+\pdfstringdefDisableCommands{\def\Hp{H}}
+\hypersetup{pdftitle={Heat Equation with a Dynamical Singular Potential on the Boundary},pdfauthor={Um Chanpiset}}
+\newcommand{\argumentheading}[1]{\par\medskip\noindent\textit{#1}\enspace}
+\begin{document}
+\begin{abstract}
+We study the heat equation in a half-space of dimension $N\ge3$ with a Robin coefficient proportional to the inverse distance from a moving boundary point. The sharp boundary Kato constant is $\lambda_N=2\Gamma(N/4)^2/\Gamma((N-2)/4)^2$. For every continuous boundary trajectory and nonnegative, nonzero compactly supported continuous datum, we construct a global minimal integral solution for coupling at or below $\lambda_N$. At critical coupling a translated energy inequality controls the volume norm. Local boundary estimates and a localized heat representation yield continuity off the singular graph, the initial trace, and the finite kernel identity through the terminal time. Above $\lambda_N$, a lower Gaussian comparison transfers stationary divergence when the normalized parabolic displacement vanishes uniformly at short time scales. In the strictly subcritical regime, under the same displacement condition, harmonic profiles give existence and uniqueness for data in a specified weighted class and a one-sided upper singularity estimate for compact continuous data. The proof separates the energy argument for arbitrary continuous motion from the comparisons that require quantitative control of displacement.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{preliminaries}
+\input{existence}
+\input{nonexistence}
+\input{weighted}
+\input{consequences}
+\appendix
+\input{powers}
+\input{spectral}
+\input{bibliography}
+\end{document}

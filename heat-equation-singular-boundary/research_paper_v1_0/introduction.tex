@@ -1,0 +1,93 @@
+\section{Introduction and main results}
+Let $N\ge3$, $T>0$, and $\Hp=\{x=(x',x_N)\in\R^N:x_N>0\}$. For $\xi\in C([0,T];\bd)$ define
+\[
+ \Sigma_\xi=\{(x,t)\in\bd\times(0,T):x\ne\xi(t)\},\qquad
+ \mathcal D_\xi=\{(x,t)\in\overline\Hp\times[0,T]:x\ne\xi(t)\}.
+\]
+With outward normal $\nu=-e_N$ and coupling $\lambda>0$, the differential formulation is
+\begin{equation}\label{P}
+\begin{cases}
+ \partial_t u=\Delta u &\text{in }\Hp\times(0,T),\\
+ \partial_\nu u=\lambda |x-\xi(t)|^{-1}u &\text{on }\Sigma_\xi,\\
+ u(\cdot,0)=u_0 &\text{in }\Hp .
+\end{cases}
+\end{equation}
+The data are continuous and nonnegative on the nonsingular initial slice. Compact support and nontriviality are imposed in Theorems~\ref{thm:exist}--\ref{thm:upper}. The weighted theorem allows singular data at the initial pole.
+
+Ishige and Ishiwata \cite[Theorems 1.1--1.2]{IshigeIshiwata} established the stationary threshold, including existence at equality and divergence of supercritical regularizations. The boundary weight has degree $-1$, as required by the scaling of the normal derivative. Chern, Hwang, Takahashi and Yanagida \cite{ChernEtAl} treat an interior inverse-square potential with critical constant $(N-2)^2/4$, building on the stationary problem of Baras and Goldstein \cite{BarasGoldstein}. Their formulation uses a full-space heat equation, a moving potential and quantitative control of the trajectory. Their Gaussian comparison suggests the moving-coordinate comparison used here. The boundary equation instead uses a Neumann kernel integrated against surface measure, and its critical energy is determined by the boundary trace inequality.
+
+The author's 2022 thesis \cite[Theorem 1.2 and Sections 4--5]{Um} treated the moving boundary problem at strict couplings for H\"older exponent greater than one half. Here the exact translated form estimate and local compactness of the bounded Robin approximations yield critical existence under continuity alone. Lower comparison gives nonexistence under a uniform small-displacement condition. Upper comparison and the harmonic boundary identities yield weighted solvability and quantitative upper bounds.
+Write $g_t(z)=(4\pi t)^{-N/2}\exp(-|z|^2/(4t))$, $y^*=(y',-y_N)$ and
+\begin{equation}G(x,y,t)=g_t(x-y)+g_t(x-y^*),\qquad P_tf(x)=\int_\Hp G(x,y,t)f(y)\,dy.\end{equation}
+
+\begin{definition} A nonnegative integral solution is a finite continuous function $u\ge0$ on $\mathcal D_\xi$ with $u(x,0)=u_0(x)$ on the initial slice, satisfying for $x\in \Hp$, $0<t<T$,
+\begin{equation}\label{mild}u(x,t)=P_tu_0(x)+\lambda\int_0^t\int_{\bd}G(x,y,t-s)\frac{u(y,s)}{|y-\xi(s)|}\,d\sigma(y)ds.\end{equation}
+A solution is minimal if it is pointwise no larger than every other nonnegative integral solution with the same data. Values on the singular graph are immaterial in the integrals.
+\end{definition}
+Here and below spatial $L^2$ norms without a domain are over $\Hp$. Define
+\[
+ \lambda_N=2\frac{\Gamma(N/4)^2}{\Gamma((N-2)/4)^2},\qquad
+ \omega(h)=\sup_{\substack{0\le s<t\le T\\t-s\le h}}
+ \frac{|\xi(t)-\xi(s)|}{\sqrt{t-s}}.
+\]
+The comparison condition is
+\begin{equation}\label{modulus}
+ \lim_{h\downarrow0}\omega(h)=0 .
+\end{equation}
+For $0<\gamma\le1$, $C^\gamma$ denotes the continuous paths with finite seminorm $[\xi]_\gamma=\sup_{s<t}|\xi(t)-\xi(s)|/(t-s)^\gamma$. The endpoint $\gamma=1$ means Lipschitz continuity. For $\gamma>1/2$ one has $\omega(h)\le [\xi]_\gamma h^{\gamma-1/2}$.
+\begin{theorem}[Global existence]\label{thm:exist}
+Assume $0<\lambda\le\lambda_N$ and $0\le u_0\in C_c(\overline\Hp)$ with $u_0\not\equiv0$. For every continuous boundary trajectory there exists a minimal nonnegative integral solution $u\in C(\mathcal D_\xi)$. At every positive-time point of $\mathcal D_\xi$ it is strictly positive and satisfies the finite identity \eqref{mild}, including at nonsingular boundary and terminal observations. Moreover,
+\[
+ \|u(t)\|_2\le\|u_0\|_2\quad (0\le t\le T),
+ \qquad \lim_{t\downarrow0}\|u(t)-u_0\|_2=0 .
+\]
+If $0<\lambda<\lambda_N$, then $u\in L^2(0,T;H^1(\Hp))$ and
+\[
+ \|u(t)\|_2^2+2(1-\lambda/\lambda_N)\int_0^t\|\nabla u(s)\|_2^2\,ds
+ \le\|u_0\|_2^2\quad (0\le t\le T).
+\]
+\end{theorem}
+\begin{theorem}[Supercritical nonexistence]\label{thm:non}
+Assume $\lambda>\lambda_N$, \eqref{modulus}, and $0\le u_0\in C_c(\overline\Hp)$ with $u_0\not\equiv0$. For every $S\in(0,T]$ there is no finite nonnegative integral solution on $[0,S]$. This includes trajectories in $C^\gamma$ with $\gamma>1/2$.
+\end{theorem}
+For $d=N-1$ and $0<\alpha<d-1$ define
+\begin{equation}\label{eq:Cformula}
+ \mathcal C(d,\alpha)=2\frac{\Gamma((d-\alpha)/2)\Gamma((\alpha+1)/2)}
+ {\Gamma(\alpha/2)\Gamma((d-\alpha-1)/2)} .
+\end{equation}
+The Poisson extension of $|x'|^{-\alpha}$ is denoted by $H_\alpha$. For $0<\lambda<\lambda_N$, the two roots of $\mathcal C(d,\alpha)=\lambda$ satisfy
+$\alpha_-(\lambda)<\alpha_*=(N-2)/2<\alpha_+(\lambda)$ (Section~\ref{sec:profiles}).
+\begin{theorem}[Upper singularity bound]\label{thm:upper}
+Assume $0<\lambda<\lambda_N$, \eqref{modulus}, and the datum hypotheses of Theorem~\ref{thm:exist}. For each $\varepsilon>0$, its minimal solution satisfies
+\[
+ u(x,t)\le C_\varepsilon |x-\xi(t)|^{-\alpha_-(\lambda)-\varepsilon}
+ \quad ((x,t)\in\mathcal D_\xi,\ 0<|x-\xi(t)|\le1).
+\]
+The constant may depend on $N,\lambda,T,\xi,u_0$ and $\varepsilon$.
+\end{theorem}
+\begin{theorem}[Weighted existence and uniqueness]\label{thm:unique}
+Assume $0<\lambda<\lambda_N$, \eqref{modulus}, and $\alpha_-(\lambda)<\alpha<\alpha_*$. Let $u_0\ge0$ be continuous on $\overline\Hp\setminus\{\xi(0)\}$ and suppose
+\[
+ \sup_{x\in\overline\Hp\setminus\{\xi(0)\}}
+ \frac{u_0(x)}{H_\alpha(x-\xi(0))}<\infty.
+\]
+There exists exactly one nonnegative integral solution satisfying
+\[
+ \sup_{(x,t)\in\mathcal D_\xi}\frac{u(x,t)}{H_\alpha(x-\xi(t))}<\infty .
+\]
+It is minimal among all nonnegative integral solutions with the same datum.
+\end{theorem}
+\begin{corollary}\label{cor:threshold}
+Under \eqref{modulus} and the compact-data hypotheses of Theorem~\ref{thm:exist}, a nonnegative integral solution exists on $[0,T]$ if and only if $0<\lambda\le\lambda_N$.
+\end{corollary}
+Section~\ref{ch:energy} proves Theorem~\ref{thm:exist} by energy, boundary localization and monotone convergence. Section~\ref{sec:nonexistence} transfers stationary divergence to the moving problem. Section~\ref{ch:extensions} proves Theorems~\ref{thm:upper} and~\ref{thm:unique} using harmonic weights and restarting the kernel identity. Figure~\ref{fig:regimes} displays the resulting classification.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,scale=.88,transform shape]
+\fill[gray!15] (0,0) rectangle (4,3);\fill[pattern=north east lines,pattern color=gray] (4,1.5) rectangle (8,3);
+\draw (0,0) rectangle (8,3);\draw[dashed] (0,1.5)--(8,1.5);\draw[very thick] (4,0)--(4,3);
+\node at (2,2.25){Existence};\node at (2,.75){Existence};\node[fill=white] at (6,2.25){Nonexistence};\node[align=center] at (6,.75){Not fully classified};
+\node[left] at (0,2.25){$\omega(h)\to0$};\node[left,align=right] at (0,.75){Other continuous\\trajectories};\node[below] at (0,0){$0$};\node[below] at (4,0){$\lambda_N$};\node[below] at (8,0){$\lambda$};
+\end{tikzpicture}
+\caption{Solvability regions. The critical line belongs to the existence region. Additional sufficient criteria are given in Section~\ref{sec:trajectorymodulus}.}
+\label{fig:regimes}\end{figure}
