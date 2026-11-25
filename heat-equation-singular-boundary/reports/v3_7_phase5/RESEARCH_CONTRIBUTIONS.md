@@ -1,0 +1,13 @@
+# Research contributions and provenance
+
+| Result | Provenance and scope |
+|---|---|
+| Sharp boundary Kato constant and stationary threshold including equality | Established in Ishige–Ishiwata. The monograph gives a Poisson/Fourier and ground-state derivation of the constant and uses the cited stationary theorem as a comparison route. |
+| Moving boundary formulation, strict subcritical existence and strict supercritical nonexistence for sufficiently regular motion | Based on the 2022 thesis, Theorem 1.2 and §§4–5. Chern et al. studied the related interior model. The two kernels and their singular measures differ. |
+| Global minimal critical and subcritical integral solutions for continuous paths | Extension relative to the thesis in this revision, combining exact translated Kato, bounded forms, local boundary Moser iteration and kernel continuity. It covers the stated compact continuous data and uses no differentiability of the trajectory. Priority in the literature has not been established. |
+| Quantitative small-window comparisons and stationary spectral proof | Comparison adapts the thesis mechanism and uses both time Jacobians explicitly. The spectral Jensen proof in Appendix D is a derivation in the revision using familiar form methods, and gives stationary divergence through bounded truncations. Novelty beyond this project is unverified. |
+| Weighted continuation, upper estimate, weighted uniqueness and half-Hölder sufficient conditions | Revision developments relative to the thesis. They use positive harmonic barriers and contractivity only in the stated weight. Compact data support the entire family of upper exponent losses. The sufficient conditions do not settle the full rough-motion classification. |
+| Approximation independence, continuous time-dependent coupling and probabilistic representation | Applications of the positive Volterra series or translated Kato. Reflected Brownian Feynman–Kac and regulator theory are standard inputs. The revision identifies the datum-weighted limit with the analytical minimal solution under the stated assumptions. |
+| Numerical plots and diagnostics | Reproducible finite-box regularized illustrations. They are separate from the proofs of the singular results. |
+
+AI-assisted work contributed to proof reconstruction, investigation, counterexample checking, drafting and verification in the repository phases. These assessments do not establish independent author verification or expert peer review. No priority claim is made. Critical asymptotics, matching lower bounds, general uniqueness, the sharp singular-data threshold, trajectory stability, critical unweighted exponential behavior and rough supercritical classification remain open in this manuscript.

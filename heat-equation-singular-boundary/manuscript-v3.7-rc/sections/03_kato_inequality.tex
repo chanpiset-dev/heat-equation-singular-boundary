@@ -1,0 +1,266 @@
+
+\chapter{A self-contained derivation of the sharp boundary Kato inequality}\label{sec:kato}
+The energy identity \eqref{eq:formalenergy} led us to a precise question: how much singular boundary amplification can the bulk Dirichlet energy control? The answer is the optimal constant in the boundary Kato inequality. This chapter derives that constant from first principles. Along the way, we explain why the half-space geometry naturally introduces a fractional Laplacian on the boundary, and why the extremal scale produces a sharp threshold.
+
+\section{The boundary Kato inequality: statement and meaning}\label{sec:katostatement}
+Before calculating any gamma functions, let us state precisely the inequality we seek to establish. For $N\ge3$ and $\varphi\in C_c^\infty(\overline\Hp)$, a boundary Kato inequality is an estimate of the form
+\begin{equation}\label{eq:katoform}
+C\int_{\bd}\frac{|\varphi|^2}{|x|}\,d\sigma
+\le\int_{\Hp}|\nabla\varphi|^2\,dx.
+\end{equation}
+The left side measures the singular boundary contribution; the right side is the bulk Dirichlet energy. The estimate asserts that the latter controls the former uniformly over all admissible test functions. The coefficient $C$ cannot be arbitrarily large. Indeed, if the estimate holds for some $C>0$, it also holds for every smaller nonnegative coefficient.
+
+\begin{theorembox}{Sharp boundary Kato inequality (to be proved below)}
+For $N\ge3$, the largest constant $C$ for which \eqref{eq:katoform} holds for every $\varphi\in C_c^\infty(\overline\Hp)$ is
+\begin{equation}\label{eq:kato}
+\lambda_N=\frac{2\Gamma(N/4)^2}{\Gamma((N-2)/4)^2}.
+\end{equation}
+Equivalently, \eqref{eq:katoform} holds with $C=\lambda_N$ and fails for every $C>\lambda_N$.
+\end{theorembox}
+
+\begin{workedexample}[unbreakable]{Thresholds in concrete dimensions}
+The Gamma recurrence and $\Gamma(1/2)=\sqrt\pi$ give $\lambda_4=2/\pi$, $\lambda_6=\pi/2$ and $\lambda_8=8/\pi$. In dimension four, $\lambda=0.3$, $2/\pi$ and $1$ are respectively subcritical, critical and supercritical. The last classification implies nonexistence only with the trajectory assumptions of the main theorem.
+\end{workedexample}
+
+\section{What does ``optimal constant'' mean?}\label{sec:katooptimal}
+The sharp constant can be characterized without knowing its value in advance:
+\[
+\lambda_N=\inf_{\substack{\varphi\in C_c^\infty(\overline\Hp)\\
+\int_{\bd}|x|^{-1}|\varphi|^2\,d\sigma>0}}
+\frac{\displaystyle\int_{\Hp}|\nabla\varphi|^2\,dx}
+{\displaystyle\int_{\bd}|x|^{-1}|\varphi|^2\,d\sigma}.
+\]
+This quotient explains the task. We must first prove that the claimed coefficient works for \emph{every} test function (the inequality), and then construct a sequence of test functions whose quotients approach that coefficient (sharpness). Neither part alone is sufficient. The derivation below follows this plan, beginning with the scaling that makes the weight $|x|^{-1}$ natural.
+
+\section{Step 1: scaling predicts the singularity}
+Write $d=N-1$ and $x=(z,y)\in\R^d\times(0,\infty)$. For $\varphi_r(x)=\varphi(x/r)$, changing variables shows
+\begin{align}\label{eq:scaling}
+\int_{\Hp}|\nabla\varphi_r|^2\,dx
+ &=r^{N-2}\int_{\Hp}|\nabla\varphi|^2\,dx,\\
+\int_{\R^d}|z|^{-p}|\varphi_r(z,0)|^2\,dz
+ &=r^{N-1-p}\int_{\R^d}|z|^{-p}|\varphi(z,0)|^2\,dz.\notag
+\end{align}
+The two terms have identical scaling if and only if $p=1$.
+\begin{insightbox}{Why this matters}
+The weight $|z|^{-1}$ is the only homogeneous power-law boundary weight that competes with bulk Dirichlet energy on every spatial scale. Scaling predicts the exponent but not the coefficient $\lambda_N$. Finding the coefficient requires a more precise connection between boundary data and harmonic functions in the half-space.
+\end{insightbox}
+
+
+\begin{workedexample}{Scaling in dimension four}
+For $\varphi_r(x)=\varphi(x/r)$ and $N=4$, the bulk energy is multiplied by $r^2$. The boundary measure contributes $r^3$, and the inverse distance contributes $r^{-1}$, giving the same multiplier $r^2$. At $r=1/2$ both terms fall to one quarter of their original values, so their quotient stays fixed. For the interior Hardy weight $|x|^{-2}$, volume measure contributes $r^4$ and the weight contributes $r^{-2}$, again matching the bulk energy. The two variational problems act on different measures and have different sharp constants.
+\end{workedexample}
+
+\section{Step 2: the Fourier transform and the gamma function}
+We fix our conventions before using them. Appendix~\ref{app:fourier} develops the distributional framework required for singular powers.
+\begin{definitionbox}{Fourier transform and Parseval identity}
+For $f\in\mathcal S(\R^d)$, the Schwartz class of smooth rapidly decreasing functions, set
+\[
+\widehat f(\zeta)=(2\pi)^{-d/2}\int_{\R^d}e^{-iz\cdot\zeta}f(z)\,dz.
+\]
+The inverse has the sign $+iz\cdot\zeta$. Integration by parts gives
+$\widehat{\partial_{z_j}f}(\zeta)=i\zeta_j\widehat f(\zeta)$.
+The Parseval identity, in this normalization, is
+$\int f\overline g\,dz=\int\widehat f\overline{\widehat g}\,d\zeta$.
+\end{definitionbox}
+For completeness, Parseval follows by inserting the Fourier inversion formula for one Schwartz function, exchanging absolutely convergent integrals after Gaussian regularization, and then removing the regulator. We use it first only for Schwartz boundary data, where every transform and differentiation is justified.
+\begin{definitionbox}{Gamma function}
+For $s>0$ define $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,dt$. Integration by parts gives $\Gamma(s+1)=s\Gamma(s)$. The change of variables $t\mapsto a t$ gives
+\begin{equation}\label{eq:gamma}
+\int_0^\infty t^{s-1}e^{-at}\,dt=a^{-s}\Gamma(s),\qquad a>0.
+\end{equation}
+This one identity is the source of the gamma factors in the sharp constant.
+\end{definitionbox}
+\begin{insightbox}{A useful strategy}
+Instead of attempting to Fourier transform a singular power directly, express it as an integral of Gaussians. Gaussians have elementary Fourier transforms, and the remaining one-dimensional integral is a gamma integral.
+\end{insightbox}
+
+\section{Step 3: solve the harmonic extension problem}
+Let $f\in\mathcal S(\R^d)$. Seek a harmonic function $u(z,y)$ on $y>0$ with boundary trace $u(z,0)=f(z)$ and decay in the normal direction. Fourier transforming only in $z$ gives
+\[
+\partial_{yy}\widehat u(\zeta,y)-|\zeta|^2\widehat u(\zeta,y)=0.
+\]
+For $\zeta\ne0$ the general solution is $A(\zeta)e^{-y|\zeta|}+B(\zeta)e^{y|\zeta|}$. The decay condition sets $B=0$; the boundary value sets $A=\widehat f$. Thus
+\begin{equation}\label{eq:poissonfourier}
+\widehat{Hf}(\zeta,y)=e^{-y|\zeta|}\widehat f(\zeta).
+\end{equation}
+This is the \emph{harmonic extension} of $f$. Its real-space representation is the Poisson integral
+\begin{equation}\label{eq:poisson}
+Hf(z,y)=\int_{\R^d}P_y(z-w)f(w)\,dw,
+\quad
+P_y(w)=c_d\frac{y}{(|w|^2+y^2)^{(d+1)/2}},
+\end{equation}
+where $c_d=\Gamma((d+1)/2)/\pi^{(d+1)/2}$, chosen so that $\int_{\R^d}P_y(w)\,dw=1$. To check this normalization, integrate radially and use $\int_0^\infty s^{d-1}(1+s^2)^{-(d+1)/2}\,ds=\pi^{(d+1)/2}/(|\mathbb S^{d-1}|\Gamma((d+1)/2))$. The kernel is positive, and its convolution multiplier is $e^{-y|\zeta|}$, since both sides solve the same transformed harmonic equation with unit-mass boundary data. Formula \eqref{eq:poisson} will also define the extension of our singular power profile.
+
+The geometry of the harmonic extension is shown in Figure~\ref{fig:harmonic-extension}.
+\input{figures/harmonic_extension}
+\section{Step 4: the Dirichlet-to-Neumann operator is a square root}
+The outward unit normal on $y=0$ is $-\mathbf e_y$. Differentiating \eqref{eq:poissonfourier} at the boundary yields
+\[
+\widehat{\partial_\nu Hf}(\zeta)
+=-\partial_y\widehat{Hf}(\zeta,0)=|\zeta|\widehat f(\zeta).
+\]
+\begin{definitionbox}{Fractional Laplacian of order one}
+For $f\in\mathcal S(\R^d)$, define $(-\Delta_z)^{1/2}f$ by
+\[
+\widehat{(-\Delta_z)^{1/2}f}(\zeta)=|\zeta|\widehat f(\zeta).
+\]
+It is called a square root because applying the multiplier twice gives $|\zeta|^2$, the Fourier symbol of $-\Delta_z$.
+\end{definitionbox}
+Therefore
+\begin{equation}\label{eq:dtone}
+\partial_\nu Hf=(-\Delta_z)^{1/2}f.
+\end{equation}
+The same Fourier representation computes the energy:
+\begin{align}\label{eq:energy}
+\int_{\Hp}|\nabla Hf|^2\,dx
+&=\int_{\R^d}\int_0^\infty
+\bigl(|\zeta|^2+|\zeta|^2\bigr)e^{-2y|\zeta|}|\widehat f(\zeta)|^2\,dy\,d\zeta\notag\\
+&=\int_{\R^d}|\zeta|\,|\widehat f(\zeta)|^2\,d\zeta.
+\end{align}
+For $\varphi\in C_c^\infty(\overline\Hp)$ with trace $f$, write $\varphi=Hf+w$. Tangential Plancherel gives the cross term against $\varphi$ at each frequency as
+\[
+\int_0^\infty (|\zeta|^2 e^{-y|\zeta|}\widehat f\,\overline{\widehat\varphi}
+-|\zeta| e^{-y|\zeta|}\widehat f\,\partial_y\overline{\widehat\varphi})\,dy
+=|\zeta|\,|\widehat f|^2.
+\]
+This is integration by parts in $y$, with the lower endpoint fixed by the trace. The finite energies justify frequency integration by Cauchy--Schwarz. The result equals the energy of $Hf$, so $\int\nabla Hf\cdot\nabla w=0$ and
+\begin{equation}\label{eq:dirichletprinciple}
+\int_{\Hp}|\nabla\varphi|^2
+=\int_{\Hp}|\nabla Hf|^2+\int_{\Hp}|\nabla w|^2
+\ge\int_{\Hp}|\nabla Hf|^2.
+\end{equation}
+The stated identity suffices for compact smooth competitors. It says that among functions with the same boundary values, the harmonic extension has the least bulk Dirichlet energy.
+\begin{insightbox}{The conceptual bridge}
+A boundary inequality in an $N$-dimensional half-space becomes an inequality for $(-\Delta_z)^{1/2}$ on its $(N-1)$-dimensional boundary. This is why a fractional operator appears even though the original PDE contains only the ordinary Laplacian.
+\end{insightbox}
+
+\begin{workedexample}{A Fourier mode}
+For $k>0$, $H(x',y)=e^{-ky}\cos(kx_1)$ satisfies $\Delta H=(-k^2+k^2)H=0$ and $-\partial_yH(x',0)=k\cos(kx_1)$. The boundary mode is an eigenfunction of the square-root Laplacian in the tempered-distribution sense, not an $L^2(\R^{N-1})$ eigenfunction.
+\end{workedexample}
+
+\section{Step 5: Fourier transform a singular radial power}
+\begin{theorembox}{Riesz-power transform}
+For $0<\alpha<d$, the tempered-distribution Fourier transform of $|z|^{-\alpha}$ is
+\begin{equation}\label{eq:riesz}
+\mathcal F(|z|^{-\alpha})(\zeta)=a(d,\alpha)|\zeta|^{\alpha-d},
+\quad a(d,\alpha)=2^{d/2-\alpha}\frac{\Gamma((d-\alpha)/2)}{\Gamma(\alpha/2)}.
+\end{equation}
+\end{theorembox}
+\begin{proof}
+Appendix~\ref{sec:powerpoisson} computes the constant by truncating the Gaussian mixture and passing to the limit in tempered distributions.
+\end{proof}
+For $0<\alpha<d-1$, the same appendix proves that the outward normal derivative of the Poisson extension has distributional trace $C(d,\alpha)|z|^{-\alpha-1}$, and that this trace is the classical normal derivative at each $z\ne0$. We write the trace identity as
+\begin{equation}\label{eq:fractionalpower}
+(-\Delta_z)^{1/2}|z|^{-\alpha}
+=C(d,\alpha)|z|^{-\alpha-1},
+\end{equation}
+where
+\begin{equation}\label{eq:Cformula}
+C(d,\alpha)=\frac{a(d,\alpha)}{a(d,\alpha+1)}
+=2\frac{\Gamma((d-\alpha)/2)\Gamma((\alpha+1)/2)}
+{\Gamma(\alpha/2)\Gamma((d-\alpha-1)/2)}.
+\end{equation}
+The admissible range ensures both powers in this calculation define locally integrable functions.
+
+\section{Step 6: construct the critical positive harmonic function}
+The coefficient $C(d,\alpha)$ is symmetric under $\alpha\mapsto d-1-\alpha$. The midpoint is
+\begin{equation}\label{eq:alpha}
+\alpha_*=(d-1)/2=(N-2)/2.
+\end{equation}
+We choose this exponent not merely for symmetry: it is precisely the exponent for which the bulk weighted energy of a homogeneous harmonic profile is scale-invariant on logarithmic annuli, making sharpness possible.
+Set $f_*(z)=|z|^{-\alpha_*}$ and define
+\begin{equation}\label{eq:groundstate}
+h(z,y)=\int_{\R^d}P_y(z-w)|w|^{-\alpha_*}\,dw.
+\end{equation}
+The integral converges for $y>0$: the singularity at $w=0$ is locally integrable because $\alpha_*<d$, while the Poisson kernel decays as $|w|^{-d-1}$ at infinity. Positivity of $P_y$ gives $h>0$; harmonicity follows by differentiating the Poisson kernel on compact subsets of the half-space. Rescaling $w\mapsto rw$ shows
+\begin{equation}\label{eq:homogeneity}
+h(rz,ry)=r^{-\alpha_*}h(z,y),\qquad r>0.
+\end{equation}
+The boundary trace is $h(z,0)=|z|^{-\alpha_*}$ for $z\ne0$. The boundary identity proved in Appendix~\ref{sec:powerpoisson} gives
+\begin{equation}\label{eq:robinh}
+\partial_\nu h(z,0)=\frac{\lambda_N}{|z|}h(z,0),
+\quad
+\lambda_N=C(d,\alpha_*)
+=\boxed{2\frac{\Gamma(N/4)^2}{\Gamma((N-2)/4)^2}}.
+\end{equation}
+By \eqref{eq:homogeneity}, $h$ is bounded above and below by positive multiples of $|x|^{-\alpha_*}$ on any angular sector of the closed half-space away from $x=0$; in fact continuity and positivity on the compact unit half-sphere give a uniform upper bound there.
+
+\begin{workedexample}{Explicit critical profile in dimension four}
+Put $r=|x'|$, $y=x_4>0$ and $H(r,y)=2\arctan(r/y)/(\pi r)$, with $H(0,y)=2/(\pi y)$. Writing $F=rH$, we have $F_{rr}+F_{yy}=0$ by direct differentiation, so $\Delta H=(F_{rr}+F_{yy})/r=0$ for $r>0$; the even Taylor expansion at $r=0$ extends harmonicity there. For $r>0$,
+\[H(r,0)=r^{-1},\qquad -H_y(r,0)=\frac{2}{\pi r^2}=\frac{\lambda_4}{r}H(r,0).\]
+To recover the profile directly, use $P_y(w)=y/[\pi^2(|w|^2+y^2)^2]$ in $d=3$. For $r,\rho>0$ the spherical average of $|z-\rho\theta|^{-1}$ is
+\[
+ \frac12\int_{-1}^{1}\frac{dv}{(r^2+\rho^2-2r\rho v)^{1/2}}
+ =\frac{r+\rho-|r-\rho|}{2r\rho}=\frac1{\max(r,\rho)}.
+\]
+Consequently the convolution equals
+\[
+ \frac{4y}{\pi}\left[\frac1r\int_0^r\frac{\rho^2\,d\rho}{(\rho^2+y^2)^2}
+        +\int_r^\infty\frac{\rho\,d\rho}{(\rho^2+y^2)^2}\right]
+ =\frac{2}{\pi r}\arctan(r/y).
+\]
+Indeed the first integral has primitive $\arctan(\rho/y)/(2y)-\rho/[2(\rho^2+y^2)]$ and the second integral is $1/[2(r^2+y^2)]$. The cover depicts translated slices of this profile, not a moving heat solution.
+\end{workedexample}
+
+Figure~\ref{fig:profile-slices} evaluates this exact formula at four heights.
+\begin{figure}[H]\centering\includegraphics[width=.75\textwidth]{figures/example_harmonic.pdf}\caption{Computed slices of the explicit four-dimensional harmonic profile at four heights.}\label{fig:profile-slices}\end{figure}
+\section{Step 7: prove the inequality by a ground-state transform}
+The positive harmonic profile absorbs the boundary term: writing $\phi=hv$ makes the cross term a divergence whose boundary flux is exactly the singular Robin term. The remaining weighted gradient is nonnegative. The cutoff construction is given in Appendix~\ref{sec:cutoffs}.
+
+The inequality was stated in Section~\ref{sec:katostatement}. We now prove that it holds with the coefficient computed in \eqref{eq:robinh}; the following step proves that this coefficient cannot be improved.
+\begin{proof}[Proof of the inequality]
+First take $\varphi$ supported away from $x=0$ and write $\varphi=hv$. Direct expansion gives
+\[
+|\nabla(hv)|^2=h^2|\nabla v|^2+\nabla h\cdot\nabla(hv^2).
+\]
+Integrate over a smooth half-space region containing the support. The divergence theorem, $\Delta h=0$, and \eqref{eq:robinh} yield the exact identity
+\begin{equation}\label{eq:gst}
+\int_{\Hp}|\nabla\varphi|^2\,dx
+-\lambda_N\int_{\bd}\frac{\varphi^2}{|z|}\,dz
+=\int_{\Hp}h^2\left|\nabla\left(\frac\varphi h\right)\right|^2\,dx\ge0.
+\end{equation}
+For a general $\varphi\in C_c^\infty(\overline{\Hp})$, let $\eta_\varepsilon$ vanish when $|x|<\varepsilon$ and equal one when $|x|>2\varepsilon$, with $|\nabla\eta_\varepsilon|\le C/\varepsilon$. Then $\eta_\varepsilon\varphi\to\varphi$ in the Dirichlet norm because the squared gradient error is bounded by $C\varepsilon^{N-2}$; similarly the weighted boundary-integral error is bounded by $C\varepsilon^{N-2}$. Since $N\ge3$, both errors vanish. Apply \eqref{eq:gst} to $\eta_\varepsilon\varphi$ and pass to the limit.
+\end{proof}
+
+\section{Step 8: prove that no larger constant works}
+The support of the two cutoff transitions is shown in Figure~\ref{fig:annuli}.
+\input{figures/annuli}
+\begin{proof}[Proof of sharpness]
+Let $R>2$. Choose a smooth radial function $\chi_R$ that equals one for $R^{-1}\le|x|\le R$, vanishes for $|x|\le(2R)^{-1}$ and $|x|\ge2R$, and satisfies $|\nabla\chi_R|\le C/|x|$ on its two transition annuli. Set $\varphi_R=h\chi_R$. It is a smooth admissible function because the cutoffs avoid the singularity.
+
+Homogeneity \eqref{eq:homogeneity} gives $h(x)^2\le C|x|^{-(N-2)}$. On each transition annulus, polar coordinates therefore show
+\[
+\int h^2|\nabla\chi_R|^2\,dx
+\le C\int_{a}^{2a}r^{N-1}r^{-(N-2)}r^{-2}\,dr
+=C\log2,
+\]
+where $a=(2R)^{-1}$ or $a=R$. Hence the right-hand side of \eqref{eq:gst} for $\varphi_R$ is bounded independently of $R$. On the boundary, however,
+\[
+\int_{\bd}\frac{\varphi_R^2}{|z|}\,dz
+\ge |\mathbb S^{d-1}|\int_{1/R}^{R}
+ r^{d-1}\,r^{-2\alpha_*}\,r^{-1}\,dr
+=2|\mathbb S^{d-1}|\log R,
+\]
+since $2\alpha_*=d-1$. Dividing \eqref{eq:gst} by this boundary integral gives
+\[
+\frac{\int_{\Hp}|\nabla\varphi_R|^2\,dx}
+{\int_{\bd}|z|^{-1}\varphi_R^2\,dz}
+=\lambda_N+O\!\left(\frac1{\log R}\right)
+\longrightarrow\lambda_N.
+\]
+Thus any proposed larger coefficient fails for $R$ sufficiently large. This constructs a minimizing sequence. The formal profile itself has weighted boundary integral proportional to $\int_0^\infty dr/r$, so this sequence does not establish attainment by an admissible test function.
+\end{proof}
+\begin{insightbox}{Why logarithmic annuli reveal optimality}
+At the critical homogeneity, every multiplicative radial scale contributes the same amount to the boundary mass. Accumulating more scales produces a mass of order $\log R$, while the two cutoff transition regions have uniformly bounded energy cost. This is the mechanism behind the optimal constant, not an accidental cancellation of gamma functions.
+\end{insightbox}
+
+\section{Step 9: what the inequality does and does not prove}
+For the stationary quadratic form
+\[
+\mathcal Q_\lambda[\varphi]=\int_{\Hp}|\nabla\varphi|^2\,dx
+-\lambda\int_{\bd}\frac{\varphi^2}{|z|}\,dz,
+\]
+the theorem gives $\mathcal Q_\lambda[\varphi]\ge(1-\lambda/\lambda_N)\int|\nabla\varphi|^2$ for $\lambda\le\lambda_N$. For $\lambda>\lambda_N$, sharpness supplies test functions with $\mathcal Q_\lambda[\varphi]<0$. These are precise energy statements; they do not by themselves establish existence or nonexistence of positive integral solutions for a moving singularity. That distinction drives the subsequent PDE analysis.
+
+\argumentheading{Connection to the parabolic proof.}
+The fractional power family, not merely the critical ground state, is essential in Chapter~\ref{sec:subcritical}: the coefficient in \eqref{eq:Cformula} can be chosen below the sharp constant to compensate for the kernel comparison loss. Sharpness identifies the optimal energy threshold, while the stationary parabolic theorem is a distinct input on the nonexistence side.

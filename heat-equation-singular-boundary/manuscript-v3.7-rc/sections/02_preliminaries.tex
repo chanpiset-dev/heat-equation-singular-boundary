@@ -1,0 +1,272 @@
+
+\chapter{Analytical preliminaries}\label{sec:prelim}
+The proof architecture determines the contents of this chapter. Geometry and reflection provide the kernel; positivity provides the order structure; local integrability controls boundary traces. The elliptic tools specific to the harmonic barrier are developed in Chapter~\ref{sec:kato} rather than repeated here.
+\section{The geometry of the half-space}
+Write $x=(x',x_N)$ with $x'\in\R^{N-1}$ and $x_N>0$. The boundary is the hyperplane $x_N=0$, and its outward normal is $-\mathbf e_N$. Thus $\partial_\nu=-\partial_{x_N}$.
+
+\section{Function spaces and traces}
+For an open set $\Omega$, with functions identified up to equality almost everywhere, define
+\begin{align*}
+ L^p(\Omega)&=\{f\text{ measurable}:\int_\Omega |f|^p<\infty\},\quad 1\le p<\infty,\\
+ L^\infty(\Omega)&=\{f\text{ measurable}:\operatorname{ess\,sup}_\Omega |f|<\infty\},\\
+ H^1(\Omega)&=\{f\in L^2(\Omega):\partial_j f\in L^2(\Omega),\ 1\le j\le N\}.
+\end{align*}
+The derivatives in the last line are distributional. Its norm is
+\[\|f\|_{H^1}^2=\|f\|_2^2+\|\nabla f\|_2^2.\]
+We write $C_c(\overline\Hp)$ for continuous functions on the closed half-space with compact support. Smooth test functions on the closure may have nonzero boundary values; this distinction matters because the boundary interaction would vanish on tests supported strictly in the interior.
+
+In the integral-solution definition the boundary trace means the continuous boundary value away from the singularity, not an abstract Sobolev trace. Chapter~\ref{sec:kato} uses smooth test functions; Chapter~\ref{sec:subcritical} uses continuous traces constructed by kernel estimates. The energy construction uses the explicit Sobolev trace estimate in Chapter~\ref{ch:energy}.
+\begin{workedexample}{Singular powers}
+For $f(x)=|x|^{-\alpha}$, $\alpha>0$, polar coordinates give
+\[\int_{B_1\cap\Hp}|f|^p=\tfrac12|S^{N-1}|\int_0^1 r^{N-1-\alpha p}dr.\]
+Thus interior integrability is equivalent to $\alpha p<N$, whereas boundary integrability is equivalent to $\alpha p<N-1$. For $N=3$, $\alpha=1$, $p=2$, the interior integral equals $2\pi$ but the boundary integral is $2\pi\int_0^1 dr/r=\infty$.
+\end{workedexample}
+
+
+\argumentheading{Weak derivatives and traces.}
+A locally integrable $g_j$ is the weak derivative $\partial_j f$ if
+$\int f\,\partial_j\phi=-\int g_j\phi$ for every smooth compactly supported interior test $\phi$. Smooth functions on the closure are dense in $H^1(\Hp)$: extend evenly across the boundary, truncate at infinity, and mollify in the full space before restricting. Even reflection preserves $H^1$ because the two halves have matching values along almost every normal line. The plane restriction for smooth functions extends by the estimate \eqref{eq:traceenergy}. This extension is the Sobolev trace $\operatorname{Tr}$. For almost every height $a>0$, the normal-line fundamental theorem and Cauchy--Schwarz give
+\[
+ \|f(\cdot,a)-\operatorname{Tr}f\|_{L^2(\bd)}^2
+ \le a\int_0^a\|\partial_N f(\cdot,r)\|_{L^2(\bd)}^2\,dr.
+\]
+One obtains the formula first for smooth functions and then by density, passing on almost every slice using volume $L^2$ convergence. Chapter~\ref{ch:energy} uses this estimate to identify the trace of the weak solution with the value obtained from its kernel equation.
+
+\argumentheading{Norm and weak convergence.}
+Strong convergence in a norm means convergence of the norm of the difference to zero. Weak convergence means convergence against every continuous linear functional. In a Hilbert space, bounded sequences have weakly convergent subsequences, and the norm of the weak limit is at most the lower limit of the norms. For a weak limit $v\ne0$, test against $v/\|v\|$ and apply Cauchy--Schwarz to see the latter assertion. The gradient estimate in Chapter~\ref{ch:energy} uses this lower semicontinuity. Pointwise and boundary convergence require separate arguments.
+
+\section{Heat flow and boundary conditions}
+For prescribed boundary functions $g,h,b$, the three conditions are
+\begin{itemize}
+\item Dirichlet: $u=g$ on $\partial\Omega$;
+\item Neumann: $\partial_\nu u=h$ on $\partial\Omega$;
+\item Robin: $\partial_\nu u=bu$ on $\partial\Omega$ (the homogeneous convention used here).
+\end{itemize} For smooth decaying solutions, the divergence theorem gives
+\[\frac{d}{dt}\int_{\Hp}u\,dx=\int_{\bd}\partial_\nu u\,d\sigma.\]
+Thus a positive Robin coefficient adds heat through the boundary. We call this boundary amplification, without implying that temperature increases at every point. The Dirichlet energy in the interior, $\int_{\Hp}|\nabla u|^2$, will also be called the bulk Dirichlet energy.
+
+The free-space fundamental solution is $g_t(z)=(4\pi t)^{-N/2}e^{-|z|^2/(4t)}$. Differentiation verifies $\partial_tg_t=\Delta g_t$; the Gaussian integral gives unit mass. The substitution $z=\sqrt t\,w$ shows concentration at the origin as $t\downarrow0$, hence convolution with $g_t$ recovers continuous initial data. Reflection yields the half-space kernel below.
+\section{Neumann heat kernel}\label{sec:kernel}
+For the free heat equation with zero normal derivative, the method of images reflects a source at $y=(y',y_N)$ to $y^*=(y',-y_N)$. Adding the two free-space kernels gives
+\begin{equation}\label{eq:kernel}
+G(x,y,t)=(4\pi t)^{-N/2}\left[
+e^{-|x-y|^2/(4t)}+e^{-|x-y^*|^2/(4t)}
+\right],\qquad t>0.
+\end{equation}
+The two terms have opposite normal derivatives at $x_N=0$, so their sum satisfies the homogeneous Neumann condition. The singular Robin interaction is then represented as a boundary forcing term in Duhamel's formula.
+
+\begin{workedexample}{Reflection on the half-line}
+For $a>0$, write $g_t(z)=(4\pi t)^{-1/2}e^{-z^2/(4t)}$. Then $G(x,a,t)=g_t(x-a)+g_t(x+a)$ and
+\[\partial_xG(0,a,t)=\frac{a}{2t}g_t(-a)-\frac{a}{2t}g_t(a)=0.\]
+The reflected source cancels the normal derivative exactly.
+\end{workedexample}
+
+
+Write $P_t f(x)=\int_{\Hp}G(x,y,t)f(y)\,dy$ and $P_0 f=f$. For an interior datum this is full-space Gaussian convolution of its even extension, restricted to $\Hp$. In particular $P_t1=1$, and the Gaussian concentration estimate in Appendix~\ref{sec:approxidentity} gives the initial limit for continuous bounded data. On $L^2$, Gaussian translations are strongly continuous by density of compact smooth data, so the same approximation gives $P_tf\to f$ in norm.
+
+\begin{lemma}[Neumann composition]\label{lem:neumanncomposition}
+For $a,b>0$, $x,y\in\overline{\Hp}$,
+\[
+ \int_{\Hp}G(x,z,a)G(z,y,b)\,dz=G(x,y,a+b).
+\]
+\end{lemma}
+\begin{proof}
+The second kernel is even in $z_N$. In the first kernel, reflect the integration variable in the image term. The two half-space integrals then form a full-space Gaussian convolution against $g_b(z-y)+g_b(z-y^*)$. Completing the square gives $g_a*g_b=g_{a+b}$. The calculation holds with $y_N=0$, when the two source Gaussians coincide. This endpoint is used when restarting a boundary-source evolution.
+\end{proof}
+
+\begin{workedexample}{Heat evolution of a Gaussian}
+Take $f(x)=\exp(-|x|^2/(4b))$ on the half-space with $b>0$. Its even extension is $(4\pi b)^{N/2}g_b$. The composition of Gaussians gives
+\[
+ P_t f(x)=\bigl(b/(b+t)\bigr)^{N/2}\exp(-|x|^2/(4(b+t))).
+\]
+The height derivative vanishes on the plane and the limit at $t=0$ is $f$. The amplitude decreases as the Gaussian spreads while its half-space integral stays constant.
+\end{workedexample}
+
+
+\begin{lemma}[First Gaussian derivative bound]\label{lem:gaussian-gradient}
+For $h>0$, $|\nabla g_h(z)|\le C_N h^{-(N+1)/2}e^{-|z|^2/(8h)}$. The analogous bound for a derivative of $G$ is the sum of this expression at its direct and reflected displacements.
+\end{lemma}
+\begin{proof}
+Differentiate the explicit formula to obtain $\nabla g_h=-z g_h/(2h)$. With $q=|z|/\sqrt h$, use the boundedness of $q e^{-q^2/8}$ and leave the remaining exponential unchanged. Reflection preserves Euclidean lengths and has derivative of norm one.
+\end{proof}
+
+\section{Boundary representation}\label{sec:representation}
+Fix an interior observation point $x$ and time $t$. For a smooth solution with prescribed boundary flux $b$, differentiate $I(s)=\int_{\Hp}G(x,y,t-s)u(y,s)\,dy$ for $0<s<t$. Green's identity gives
+\[I'(s)=\int_{\bd}(G\partial_\nu u-u\partial_\nu G)\,d\sigma=\int_{\bd}G b\,d\sigma.\]
+Integrating in $s$ and using the approximate identity (Appendix~\ref{sec:approxidentity}) at $s=t$ gives the representation with $b=\lambda u/|y-\xi(s)|$. This derivation assumes sufficient smoothness and integrability; the resulting integral equation is instead taken as the definition in the singular setting.
+
+For later estimates, integrating the kernel over the boundary gives
+\[\int_{\bd}G(x,y,h)\,d\sigma(y)=\frac{e^{-x_N^2/(4h)}}{\sqrt{\pi h}}.\]
+Indeed the tangential Gaussian integrates to $(4\pi h)^{(N-1)/2}$ and the two reflected terms coincide on the boundary. The factor $h^{-1/2}$ is integrable in time near zero, explaining why bounded boundary forcing is easier to handle than singular forcing.
+
+The two terms in Duhamel's formula integrate over different sets. The initial term uses $N$-dimensional volume at time zero. The flux term uses $(N-1)$-dimensional surface measure at each source time and then integrates in that time. A volume forcing $F$ instead contributes $\int_0^t P_{t-s}F(s)\,ds$. For the Robin problem the flux itself depends on the boundary value of the unknown. The kernel identity is therefore a Volterra equation, with contributions only from earlier times.
+
+\section{Integral solutions}
+\begin{definitionbox}{Definition --- positive integral solution}
+Let $\mathcal D_\xi=(\overline\Hp\times[0,T])\setminus\{(\xi(t),t):0\le t\le T\}$. A nonnegative integral solution is a finite function $u\in C(\mathcal D_\xi)$, $u\ge0$, with $u(x,0)=u_0(x)$ for $x\ne\xi(0)$, satisfying
+\begin{align}\label{eq:integral}
+u(x,t)={}&\int_{\Hp}G(x,y,t)u_0(y)\dd y\\
+&+\int_0^t\int_{\bd}G(x,y,t-s)
+\frac{\lambda\,u(y,s)}{|y-\xi(s)|}\dd\sigma(y)\dd s
+\notag
+\end{align}
+for every $(x,t)\in\Hp\times(0,T)$, with the integral interpreted as a finite quantity. Boundary values in the integral are understood as continuous traces away from the moving singular point.
+\end{definitionbox}
+\begin{lemma}[Boundary and terminal supersolution inequality]\label{lem:endpoint}
+A solution in this class satisfies $u\ge P_tu_0+A_\xi u$ at every point of $\mathcal D_\xi$ with $t>0$, where $A_\xi u$ denotes the boundary term of \eqref{eq:integral}. In particular this term is finite there.
+\end{lemma}
+\begin{proof}
+At a boundary or terminal point take interior observations $(x_j,t_j)\to(x,t)$ with $0<t_j<T$. Write each integral over the full time interval with indicator $\mathbf1_{s<t_j}$. For every $s<t$ the kernels converge pointwise and the integrands are nonnegative. The free term converges by continuity of the Neumann evolution at positive time. Fatou and continuity of $u$ give the inequality. Interior equality before $T$ is part of the definition.
+\end{proof}
+The constructions below establish equality also at nonsingular boundary and terminal points for the solutions they produce.
+The first term transports the initial heat distribution; the second records heat fed back through the boundary. A singular boundary coefficient can make the second term divergent even when the interior heat equation is perfectly regular. This is why an energy inequality alone is not the full solvability theorem.
+
+
+\argumentheading{Which solution concept is used?}
+A classical solution has the derivatives needed to satisfy the PDE and boundary condition pointwise on their stated domains. A weak solution satisfies the equation after testing and integration by parts, with a Sobolev trace wherever that trace is used. An integral solution has the continuous values and finite kernel identity of the definition above. In Chapter~\ref{ch:energy} we identify the weak and kernel constructions for bounded regularized coefficients. At singular coupling we construct the integral solution directly as their limit and obtain a weak formulation locally away from the graph. A minimal solution is below every other nonnegative integral solution with the same data. Uniqueness requires every admissible solution to agree with it. In Chapter~\ref{ch:extensions} the admissible comparison for uniqueness includes a bound by a specified harmonic weight.
+
+\section{Dimension two}\label{sec:dimensiontwoproof}
+We can now make the low-dimensional obstruction precise using the solution notion just introduced. In this subsection only, set $N=2$, and use the same Neumann kernel and integral equation with $\Hp=\mathbb R^2_+$.
+
+\begin{theorembox}{Proposition --- the two-dimensional obstruction}\label{prop:dimensiontwo}
+Let $\lambda>0$, let $\xi:[0,T]\to\partial\mathbb R^2_+$ be continuous, and let $u_0\in C_c(\overline{\mathbb R^2_+})$ be nonnegative and not identically zero. There is no finite nonnegative integral solution of \eqref{eq:integral} on any interval $(0,T_*)$ with the continuous boundary trace away from $\xi(t)$ specified in the definition above.
+\end{theorembox}
+\begin{proof}
+For $s>0$ and $y\in\partial\mathbb R^2_+$, define the free Neumann evolution
+\[
+F(y,s)=\int_{\mathbb R^2_+}G(y,w,s)u_0(w)\,dw.
+\]
+Strict positivity of the Neumann kernel and the assumption on $u_0$ imply $F(y,s)>0$. The boundary source in \eqref{eq:integral} is nonnegative, so taking continuous boundary traces away from the singular point gives $u(y,s)\ge F(y,s)$ for $y\ne\xi(s)$.
+
+Fix $x\in\mathbb R^2_+$, $0<a<b<t<T_*$, and $\varepsilon>0$. Continuity of $\xi$ makes
+\[
+K=\{(y,s):a\le s\le b,\ |y-\xi(s)|\le\varepsilon\}
+\]
+compact. Both $F(y,s)$ and $G(x,y,t-s)$ are continuous and strictly positive on $K$, so their product has a positive minimum $c>0$. Thus, using the nonnegative integrand and Tonelli's theorem,
+\begin{align*}
+&\int_a^b\!\int_{\partial\mathbb R^2_+}
+G(x,y,t-s)\frac{\lambda u(y,s)}{|y-\xi(s)|}\,d\sigma(y)\,ds\\
+&\qquad\ge c\lambda\int_a^b\!\int_{0<|y-\xi(s)|<\varepsilon}
+\frac{dy\,ds}{|y-\xi(s)|}=+\infty.
+\end{align*}
+The boundary-source term in \eqref{eq:integral} therefore cannot be finite, a contradiction. The argument rules out the stated finite nonnegative integral-solution class, not every possible distributional or renormalized formulation.
+\end{proof}
+
+This also clarifies why the subsequent sharp boundary inequality is developed only for $N\ge3$: in dimension two the basic unregularized boundary source already fails the local integrability required by our solution formulation.
+
+\section{Trajectory regularity}
+Suppose
+\begin{equation}\label{eq:holder}
+|\xi(t)-\xi(s)|\le C_\xi|t-s|^\gamma,\qquad \frac12<\gamma\le1.
+\end{equation}
+\subsection{Parabolic scaling and the characteristic diffusion length}\label{sec:diffscale}
+Write $g_h(z)=(4\pi h)^{-N/2}\exp(-|z|^2/(4h))$. Direct substitution gives
+\[g_h(z)=h^{-N/2}g_1(z/\sqrt h),\qquad g_h(z)\,dz=g_1(w)\,dw,\quad w=z/\sqrt h.\]
+Thus the mass in a ball of radius $R\sqrt h$ is independent of $h$:
+\[\int_{|z|\le R\sqrt h}g_h(z)\,dz=\int_{|w|\le R}g_1(w)\,dw.\]
+To quantify this length, note that $\partial_{z_j}g_h=-z_jg_h/(2h)$. Integration by parts, with vanishing Gaussian boundary terms, gives
+\[\int_{\R^N}z_j^2g_h\,dz=-2h\int_{\R^N}z_j\partial_{z_j}g_h\,dz=2h\int_{\R^N}g_h\,dz=2h.\]
+Summing over $j$ yields $\int |z|^2g_h\,dz=2Nh$. The root-mean-square distance is therefore $\sqrt{2Nh}$. This is a characteristic length, not a maximum distance: $g_h(z)>0$ for every $z$ when $h>0$. The same Gaussian scaling governs each reflected term of the Neumann kernel.
+\subsection{Comparison with trajectory displacement}
+ The ratio of singularity displacement to diffusion scale is bounded by
+\[
+\frac{|\xi(t+h)-\xi(t)|}{\sqrt h}
+\le C_\xi h^{\gamma-1/2}\longrightarrow0
+\qquad(h\downarrow0).
+\]
+This gives an immediate intuition for the role of $\gamma>1/2$ in short-time kernel comparison. It is a scale calculation, not an existence proof.
+
+\begin{insightbox}{Why comparison uses $\gamma>1/2$}
+The restriction $\gamma\in(1/2,1]$ ensures that the trajectory displacement is of lower order than the diffusive length scale on short time intervals. It is used quantitatively in the Gaussian comparison estimates.
+\end{insightbox}
+
+\begin{workedexample}{Three trajectory scales}
+Let $\xi(t)=t^\gamma e_1$ on $[0,1]$, $0<\gamma\le1$. Since $|t^\gamma-s^\gamma|\le|t-s|^\gamma$, the normalized displacement at an exact increment $h$ has supremum $h^{\gamma-1/2}$ (attained at $s=0$). For the modulus using all increments at most $h$, this means $\omega(h)=h^{\gamma-1/2}$ for $\gamma\ge1/2$ and $\omega(h)=\infty$ for $\gamma<1/2$. Its limit is zero, one, or infinity according as $\gamma>1/2$, $\gamma=1/2$, or $\gamma<1/2$. In contrast, $\xi(0)=0$, $\xi(t)=e_1/\log(e/t)$ for $0<t\le1$ is continuous but not H\"older of any positive order at zero, since $t^{-\beta}/\log(e/t)\to\infty$ for every $\beta>0$. The energy existence theorem includes this trajectory.
+\end{workedexample}
+
+Figure~\ref{fig:trajectory-exact} plots the exact-increment ratio for the three powers.
+\begin{figure}[H]\centering\includegraphics[width=.75\textwidth]{figures/example_trajectory.pdf}\caption{Exact normalized displacement for three power trajectories.}\label{fig:trajectory-exact}\end{figure}
+\section{From the integral equation to the sharp energy question}\label{sec:energybridge}
+The kernel formula has exposed the source of the difficulty: the boundary term is both \emph{positive} and \emph{singular}. How can we determine whether diffusion is strong enough to control it? A formal energy calculation provides the first clue.
+
+Temporarily assume that $u$ is smooth, decays sufficiently fast, and that integration by parts and the boundary integrals are justified. Multiply $u_t=\Delta u$ by $u$ and integrate over $\Hp$. The outward normal derivative in \eqref{eq:problem} then yields
+\begin{equation}\label{eq:formalenergy}
+\frac12\frac{d}{dt}\int_{\Hp}u(x,t)^2\,dx
+=-\int_{\Hp}|\nabla u(x,t)|^2\,dx
++\lambda\int_{\bd}\frac{u(x,t)^2}{|x-\xi(t)|}\,d\sigma(x).
+\end{equation}
+The negative term measures the dissipation of bulk energy by diffusion. The positive term measures the energy injected by the singular boundary interaction. Neither sign alone decides the outcome: the essential question is \emph{how the two terms compare}.
+
+This suggests looking for the largest constant $C$ such that
+\begin{equation}\label{eq:motivatingkato}
+C\int_{\bd}\frac{|\varphi(x)|^2}{|x|}\,d\sigma(x)
+\le\int_{\Hp}|\nabla\varphi(x)|^2\,dx
+\end{equation}
+for every suitable test function $\varphi$. The singularity is placed at the origin only for convenience: translation parallel to the boundary gives the same inequality centered at $\xi(t)$ at each fixed time. If \eqref{eq:motivatingkato} holds with $C=\lambda_N$, then for $\lambda\le\lambda_N$ the formal energy balance suggests a dissipative regime. Conversely, if $\lambda>\lambda_N$, sharpness permits test functions for which the boundary contribution exceeds the bulk gradient energy.
+
+\begin{insightbox}{What the energy calculation tells us --- and what it does not}
+This calculation explains \emph{why we need the sharp boundary Kato inequality}, and why its optimal coefficient is a natural candidate for the solvability threshold. It does not prove the existence or nonexistence of finite positive integral solutions: such solutions may be too singular for the formal calculation, and the singularity moves in time. Later sections supply the required kernel comparisons and construction or contradiction arguments.
+\end{insightbox}
+
+\noindent\textbf{The next question is therefore concrete:} what is the largest admissible constant $C$ in \eqref{eq:motivatingkato}, and how can we prove its optimality? Chapter~\ref{sec:kato} answers exactly this question.
+
+\section{Subsolutions, supersolutions and monotone iteration}\label{sec:positive}
+The integral equation is not solved by differentiating an unknown singular function. Instead we construct a fixed point of an order-preserving map. This section supplies the precise mechanism used in Chapters~\ref{sec:subcritical} and \ref{sec:supercritical}.
+\subsection{Positive operators and order}
+Let $(E,\mathcal E,m)$ be a measure space, $b:E\to[0,\infty)$ measurable and $k:E\times E\to[0,\infty]$ jointly measurable. Define
+\[Af(x)=\int_E k(x,y)f(y)\,dm(y),\qquad \mathcal T f=b+Af.\]
+Use the convention $0\cdot\infty=0$ for nonnegative integrands. In the PDE application take $E=\mathcal D_\xi$ with its Borel sets and
+\begin{align*}
+ m(B)&=\int_0^T\int_{\bd}\mathbf1_B(y,s)\,d\sigma(y)ds,\\
+ b(x,t)&=P_tu_0(x),\qquad P_0u_0=u_0,\\
+ k((x,t),(y,s))&=\begin{cases}
+ \lambda G(x,y,t-s)/|y-\xi(s)|,&s<t,\\0,&s\ge t.
+ \end{cases}
+\end{align*}
+The kernel is set to zero for interior integration variables, which have zero $m$-measure. Thus $Af$ is precisely the boundary integral in \eqref{eq:integral}. The abstract fixed-point definition below applies to the boundary identity as well as the interior identity; an arbitrary PDE integral solution initially satisfies the latter only.
+\begin{lemma}[Order preservation]\label{lem:order}
+For measurable $f,g:E\to[0,\infty]$, $f\le g$ pointwise implies $Af\le Ag$ and $\mathcal Tf\le\mathcal Tg$ pointwise.
+\end{lemma}
+\begin{proof}
+For each $x$, $k(x,y)f(y)\le k(x,y)g(y)$ for all $y$. Integrating gives $Af(x)\le Ag(x)$; adding $b(x)$ proves the second inequality.
+\end{proof}
+\begin{definitionbox}{Solution, subsolution and supersolution}
+Let $v:E\to[0,\infty)$ be measurable. We call $v$:
+\begin{itemize}
+\item an \textbf{integral solution} if $v(x)=\mathcal Tv(x)$ for every $x\in E$;
+\item an \textbf{integral subsolution} if $v(x)\le\mathcal Tv(x)$ for every $x\in E$;
+\item an \textbf{integral supersolution} if $\mathcal Tv(x)\le v(x)$ for every $x\in E$.
+\end{itemize}
+For a supersolution, $0\le Av(x)\le v(x)-b(x)<\infty$. These inequalities concern the integral operator.
+\end{definitionbox}
+\begin{workedexample}{Volterra iteration}
+On $E=[0,T]$ set $\mathcal Tf(t)=1+\int_0^t f(s)ds$. The functions $1,e^t,2e^t$ are respectively a subsolution, solution and supersolution, since $\mathcal T1=1+t$, $\mathcal Te^t=e^t$ and $\mathcal T(2e^t)=2e^t-1$. Starting from $v_0=0$, induction gives
+\[v_n(t)=\sum_{j=0}^{n-1}\frac{t^j}{j!}\uparrow e^t.\]
+The first four terms are $v_1=1$, $v_2=1+t$, $v_3=1+t+t^2/2$, and $v_4=v_3+t^3/6$. Order gives the increase, the function $e^t$ gives a finite upper bound, and monotone convergence allows passage through the integral. Each fact has a separate role in the following lemma.
+\end{workedexample}
+
+\begin{lemma}[Positive iteration]\label{lem:iteration}
+Suppose $\ell$ is a nonnegative subsolution and $w$ a finite supersolution with $\ell\le w$. Set $v_0=\ell$, $v_{n+1}=\mathcal T v_n$. Then $v_n\uparrow v\le w$, $v=\mathcal T v$, and $v$ is minimal among fixed points above $\ell$. In particular $\ell=0$ gives the minimal nonnegative fixed point.
+\end{lemma}
+\begin{proof}
+The first inequality $v_0\le v_1$ is the subsolution property. Also $v_1\le\mathcal T w\le w$. If $v_{n-1}\le v_n\le w$, order preservation gives
+\[v_n=\mathcal T v_{n-1}\le\mathcal T v_n=v_{n+1}\le\mathcal T w\le w.\]
+Induction proves the bounds. The real monotone sequence at each point has a finite limit $v$. Since $k(x,y)v_n(y)\uparrow k(x,y)v(y)$, monotone convergence gives
+\[v(x)=\lim_n v_{n+1}(x)=b(x)+\int_E k(x,y)v(y)\,dm(y).\]
+If $q=\mathcal T q$ and $q\ge\ell$, induction gives $q\ge v_n$ and hence $q\ge v$. No continuity is implied by this argument.
+\end{proof}
+
+
+Figure~\ref{fig:volterra-example} compares the computed iterates with the limit.
+\begin{figure}[H]\centering\includegraphics[width=.75\textwidth]{figures/example_iteration.pdf}\caption{Computed Volterra iterates and their exact limit $e^t$.}\label{fig:volterra-example}\end{figure}
+For example, $\mathcal T r=1+r/2$ on nonnegative real numbers has supersolution $w=3$. Starting at zero gives $v_n=2(1-2^{-n})\uparrow2$. The same order argument works for functions without requiring a contraction estimate.
+
+Chapter~\ref{sec:subcritical} constructs $w$ explicitly; Chapter~\ref{sec:supercritical} uses the assumed moving solution to bound stationary iterates. The latter still requires the stationary nonexistence input. Appendix~\ref{app:analysis} states the integration theorems and approximate identity estimates used here and in the kernel arguments.
+
+The dependencies of the two main arguments are
+\begin{align*}
+ &\text{Kato inequality + bounded Robin theory}\\
+ &\qquad\Longrightarrow\text{energy bound + localization}\Longrightarrow\text{existence},\\
+ &\text{Gaussian lower comparison + stationary divergence}\\
+ &\qquad\Longrightarrow\text{supercritical nonexistence}.
+\end{align*}

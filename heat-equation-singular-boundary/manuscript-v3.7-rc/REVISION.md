@@ -1,0 +1,7 @@
+# Final V3.7 revision history
+
+V3.5 supplied the monograph reviewed in the earlier project. V3.6 revised the critical energy construction, the trace and local kernel steps, the Gaussian time comparisons, weighted continuation and reflected representation. Its git tag remains available. V3.7 Phase 1 recorded eleven findings and audited the proof graph. Phase 2 supplied the truncated Fourier–Poisson repair and the other ten changes. Phase 3 independently rechecked those fixes and addressed three further scope or proof-presentation findings. Phase 4 produced the 73-page teaching edition with two lemmas, eight expanded proof blocks, eight additional worked examples and two mathematical figure updates.
+
+The Phase 5 release candidate preserves all research theorem assumptions and conclusions. It adds the explicit 2022 thesis attribution, aligns the internal subtitle with the approved cover, clarifies how the cover samples translated harmonic profiles, distinguishes the four moving numerical endpoints from the fixed endpoint, and tightens a repeated comparison summary, conclusion and root calculation. The simulations, profiles and data are unchanged. Unused historical roadmap assets are omitted from this candidate and remain in Phase 4. The final proof check and the five isolated reruns are recorded separately.
+
+V3.5, V3.6, the Phase 3 and Phase 4 manuscripts, the original research materials, and research paper V1.0 remain preserved. The release candidate is distinct and remains local for author review.
