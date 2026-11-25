@@ -1,0 +1,58 @@
+\section{Spectral proof of stationary divergence}\label[appendix]{app:divergence}
+The original proof in \cite[Sections 2--3]{IshigeIshiwata} uses localized variational estimates and logarithmic testing. The following spectral argument gives the divergence used in \prooflink{thm:non} (see \cite{Davies,Brezis}).
+\subsection{Bounded Robin semigroups}
+Let $V\ge0$ be bounded and continuous on $\bd$. Define
+\[
+ q_V[f]=\int_{\Hp}|\nabla f|^2\,\mathrm dx
+          -\int_{\bd}V|f|^2\,\mathrm d\sigma,\qquad f\in H^1(\Hp).
+\]
+By \eqref{eq:traceenergy}, there are $C,c>0$ such that
+\[
+ q_V[f]+C\|f\|_2^2\ge c\|f\|_{H^1(\Hp)}^2 \qquad(f\in D(q_V)).
+\]
+Trace boundedness gives the reverse form-norm bound. Hence $q_V$ is
+closed and bounded below, with dense domain $H^1(\Hp)$. Let $q_V(f,w)$ be its polarized form.
+The closed-form representation theorem \cite{Davies,Brezis} gives
+a self-adjoint operator $A_V$ with
+\[
+ \begin{aligned}
+ D(A_V)=\{f\in H^1(\Hp):\;&\exists g\in L^2(\Hp),\\
+ &q_V(f,w)=(g,w)_{L^2}\ \ \forall w\in H^1(\Hp)\},\qquad A_V f=g .
+ \end{aligned}
+\]
+Integration by parts identifies the operator on smooth domain elements
+as $-\Delta$ with the Robin condition $\partial_\nu f=Vf$.
+
+The spectral theorem defines $S_V(t)=e^{-tA_V}$ for $t\ge0$.
+Its weak evolution agrees with the bounded Robin integral solution
+for compact continuous data by \Cref{sec:bounded-robin}. For such data
+with $f\ge0$, positive iteration gives
+\[
+ S_V(t)f\ge P_tf\ge0.
+\]
+
+\subsection{Variational blow-up}
+Fix $\mu>\lambda_N$. By sharpness, choose $\phi\in C_c^\infty(\overline\Hp)$ with $\|\phi\|_2=1$ and $q_{\mu/|z|}[\phi]=-a<0$. Replacing $\phi$ by $|\phi|$ preserves its norm and form energy by the Sobolev chain rule. The replacement is continuous, compactly supported and in the form domain. Set $\phi_\varepsilon(x)=\varepsilon^{-N/2}\phi(x/\varepsilon)$. Changing variables gives $q_{\mu/|z|}[\phi_\varepsilon]=-a\varepsilon^{-2}$. For $V_m(z)=\mu/(|z|^2+m^{-2})^{1/2}$, monotone convergence gives, for each fixed $\varepsilon$, $q_{V_m}[\phi_\varepsilon]\le-a/(2\varepsilon^2)$ for all sufficiently large $m$.
+
+Let $E_m$ be the spectral projection measure of $A_{V_m}$. The unit
+vector $\phi_\varepsilon$ determines the probability measure
+$\rho(B)=\|E_m(B)\phi_\varepsilon\|_2^2$ on Borel sets $B\subset\R$.
+For $A_{V_m}\ge-C_m$, the closed-form representation theorem identifies
+the form domain with $D((A_{V_m}+C_m+1)^{1/2})$. Hence
+\[
+ \int(\ell+C_m+1)\,\mathrm d\rho(\ell)
+ =\|(A_{V_m}+C_m+1)^{1/2}\phi_\varepsilon\|_2^2
+ =q_{V_m}[\phi_\varepsilon]+C_m+1.
+\]
+Subtracting the shift gives $\int\ell\,\mathrm d\rho(\ell)=q_{V_m}[\phi_\varepsilon]$.
+Jensen's inequality for the convex exponential yields
+\[
+\langle\phi_\varepsilon,S_{V_m}(h)\phi_\varepsilon\rangle
+=\int e^{-h\ell}\,\mathrm d\rho(\ell)\ge e^{-h q_{V_m}[\phi_\varepsilon]}\ge e^{ha/(2\varepsilon^2)}.
+\]
+Fix any $t>0$ and set $b=h=t/3$. Free heat flow of the nonzero datum $f$ has a strictly positive minimum $c$ on a fixed closed half-ball containing the supports of all $\phi_\varepsilon$ for $0<\varepsilon\le1$. Thus $S_{V_m}(b)f\ge c\varepsilon^{N/2}\phi_\varepsilon/\|\phi\|_\infty$. At any fixed interior point $x$, the free kernel $G(x,y,b)$ has a positive minimum $c_x$ on that same half-ball. Positivity, the semigroup identity and domination of free flow imply
+\begin{align*}
+ S_{V_m}(t)f(x)&\ge \frac{cc_x\varepsilon^{N/2}}{\|\phi\|_\infty}\int_{\operatorname{supp}\phi_\varepsilon}S_{V_m}(h)\phi_\varepsilon(y)\,\mathrm dy\\
+ &\ge \frac{cc_x\varepsilon^N}{\|\phi\|_\infty^2}e^{ha/(2\varepsilon^2)}.
+\end{align*}
+The last inequality uses $\phi_\varepsilon\le\varepsilon^{-N/2}\|\phi\|_\infty$. For each $\varepsilon$ the bound holds for all sufficiently large $m$; sending first $m$ and then $\varepsilon^{-1}$ to infinity proves complete divergence.

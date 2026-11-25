@@ -1,0 +1,58 @@
+\section{Kernel and form preliminaries}
+For smooth solutions of \eqref{P} with integrable boundary source
+and sufficient spatial decay to discard the boundary terms at infinity,
+Green's identity with the backward Neumann kernel gives \eqref{mild}.
+
+Let
+\[
+ \operatorname{Tr}:H^1(\Hp)\longrightarrow L^2(\bd)
+\]
+denote the Sobolev trace. Unless otherwise specified, boundary values
+of Sobolev functions are understood in the trace sense.
+
+Gaussian integration in \eqref{eq:neumann} gives
+\begin{equation}\label{eq:kernel-mass}
+ P_t1=1,\qquad
+ \int_{\bd}G(x,y,t)\,\mathrm d\sigma(y)
+ =(\pi t)^{-1/2}e^{-x_N^2/(4t)}.
+\end{equation}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Neumann composition]\label{lem:neumanncomposition}
+For $a,b>0$, $x,y\in\overline{\Hp}$,
+\[
+ \int_{\Hp}G(x,z,a)G(z,y,b)\,\mathrm dz=G(x,y,a+b).
+\]
+\end{lemma}
+\begin{proof}
+The second kernel is even in $z_N$. Reflection in the image term combines the two half-space integrals into the full-space convolution of $g_a$ with $g_b(\cdot-y)+g_b(\cdot-y^*)$. The Gaussian semigroup law gives the result, including when $y=y^*$.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[First Gaussian derivative bound]\label{lem:gaussian-gradient}
+For $h>0$,
+\[
+ |\nabla g_h(z)|\le C_N h^{-(N+1)/2}e^{-|z|^2/(8h)}.
+\] The analogous bound for a derivative of $G$ is the sum of this expression at its direct and reflected displacements.
+\end{lemma}
+\begin{proof}
+The identity $\nabla g_h(z)=-zg_h(z)/(2h)$ gives the claimed scaling. The bound follows from $\sup_{q\ge0}qe^{-q^2/8}<\infty$. Reflection preserves Euclidean lengths and has derivative of norm one.
+\end{proof}
+
+\begin{lemma}[Boundary and terminal supersolution inequality]\label{lem:endpoint}
+For initial data in the compact or harmonic-weighted classes of \Cref{thm:exist,thm:unique}, a nonnegative integral solution satisfies $u\ge P_tu_0+A_\xi u$ at every point of $\mathcal D_\xi$ with $t>0$, where $A_\xi u$ denotes the boundary term of \eqref{mild}. In particular this term is finite there.
+\end{lemma}
+\begin{proof}
+Choose $(x_j,t_j)\in\Hp\times(0,T)$ converging to the observation
+$(x,t)$. At positive observation times the free terms converge by
+Gaussian domination at infinity and local integrability of the datum.
+For weighted data, the local bound is proportional to
+$|y-\xi(0)|^{-\alpha}$, with $\alpha<N-2$.
+Extend each nonnegative boundary integrand by zero for $s\ge t_j$.
+For $s<t$ the kernels converge pointwise away from the singular graph.
+Fatou's lemma and continuity of $u$ give the inequality.
+\end{proof}
+\begin{lemma}[Kato inequality]\label{kato} For $w\in H^1(\Hp)$ and $a\in\bd$,
+\[\lambda_N\int_{\bd}\frac{|w(y)|^2}{|y-a|}\,\mathrm d\sigma\le\int_{\Hp}|\nabla w|^2\,\mathrm dx.\]
+The constant is optimal.\end{lemma}
+\begin{proof} The sharp inequality for smooth compactly supported functions at $a=0$ is the Kato inequality used in \cite[(1.3)]{IshigeIshiwata}. Translation gives the general center. Density by reflection and mollification, convergence of Sobolev traces in $L^2$ and Fatou's lemma give the extension to $H^1$. Optimality persists because the original test class is included.\end{proof}
