@@ -1,0 +1,18 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\fill[gray!12] (-3,0) rectangle (3,2.2);
+\draw[thick] (-3,0)--(3,0) node[right] {$\partial\Hp$};
+\node at (-2.55,1.8) {$\Hp$};
+\draw[->,thick] (2,0)--(2,-.85) node[below] {$\nu=-e_N$};
+\draw[dashed] (.65,1.9)--(.02,0) node[midway,right] {$|x-\xi(t)|$};
+\fill (.65,1.9) circle (1.7pt) node[above] {$x$};
+\fill (.02,0) circle (2pt) node[below] {$\xi(t)$};
+\foreach \x/\label in {-1.72/{\xi(t_2)},1.36/{\xi(t_1)}} {
+ \draw[fill=white] (\x,0) circle (1.7pt) node[below=2pt] {$\label$};
+}
+\end{tikzpicture}
+\caption{Schematic cross-section at the boundary. The marked positions illustrate
+the singular point at different times. The trajectory lies in the boundary plane.}
+\label{fig:geometry}
+\end{figure}

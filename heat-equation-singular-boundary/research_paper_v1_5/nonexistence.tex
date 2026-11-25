@@ -1,0 +1,54 @@
+\section{Supercritical nonexistence}\label{sec:nonexistence}
+\subsection{Stationary divergence}
+For $\mu>\lambda_N$ and nonzero nonnegative compact continuous data, the bounded Robin solutions for $V_m(y)=\mu/(|y|^2+m^{-2})^{1/2}$ diverge at every interior observation at positive time. Ishige and Ishiwata \cite[Theorems 1.1(ii) and 1.2(i)]{IshigeIshiwata} prove stationary divergence using mixed-boundary truncations in expanding half-balls. \Cref{app:divergence} proves the divergence of the global Robin regularizations used here.
+\subsection{Gaussian comparison}
+In moving coordinates $U(x,t)=u(x+\xi(t),t)$, the kernel is $K_\xi(x,y;t,s)=G(x+\xi(t),y+\xi(s),t-s)$ and the initial datum is $f_0(x)=u_0(x+\xi(0))$. Tangential translation in \eqref{mild} gives
+\[U(x,t)=\int_{\Hp} K_\xi(x,y;t,0)f_0(y)\,\mathrm dy+\lambda\int_0^t\int_{\bd}K_\xi(x,y;t,s)|y|^{-1}U(y,s)\,\mathrm d\sigma\,\mathrm ds.\]
+\begin{lemma}\label{lem:gauss} For $0<t-s\le\tau$, $0<\delta<1$, and finite $M=\omega(\tau)$,
+\[c_-G(x,y,D_-(t-s))\le K_\xi(x,y;t,s)\le c_+G(x,y,D_+(t-s)),\]
+where $D_\pm=(1\mp\delta)^{-1}$ and
+\[c_+=(1-\delta)^{-N/2}e^{(1-\delta)M^2/(4\delta)},\qquad c_-=(1+\delta)^{-N/2}e^{-(1+\delta)M^2/(4\delta)}.\]
+The lower bound also holds for any $\delta>0$.\end{lemma}
+\begin{proof} Put $a=\xi(t)-\xi(s)$, $h=t-s$. Apply $(1-\delta)|z|^2-(1-\delta)|a|^2/\delta\le|z+a|^2\le(1+\delta)|z|^2+(1+\delta)|a|^2/\delta$ to both Gaussian terms, noting that reflection commutes with tangential translation. Divide by $4h$, use $|a|^2/h\le M^2$, and compare the Gaussian normalizations.\end{proof}
+
+\subsection{Effective coupling and monotone comparison}
+\theoremproof{thm:non}
+Suppose a solution exists on $[0,S]$. For fixed $\delta>0$,
+\[
+ \frac{c_-}{D_-}\longrightarrow (1+\delta)^{1-N/2}
+ \quad(\tau\downarrow0)
+\]
+by \eqref{modulus}. Since $\lambda>\lambda_N$, choosing $\delta$ and
+then $0<\tau\le S$ sufficiently small gives
+$\mu=c_-\lambda/D_->\lambda_N$.
+
+On $[0,\tau]$, let $B$ and $\mathcal A$ be the free term and the boundary
+operator, respectively, in the moving integral equation. Set
+\[
+ U_0=B,\qquad U_{j+1}=B+\mathcal A U_j.
+\]
+By positivity and \Cref{lem:endpoint}, $U\ge U_j$. The stationary iterates
+are
+\begin{align*}
+ v_0(x,r)&=P_rf_0(x),\\
+ v_{j+1}(x,r)&=v_0(x,r)+\mu\int_0^r\int_{\bd}
+ G(x,y,r-q)|y|^{-1}v_j(y,q)\,\mathrm d\sigma(y)\,\mathrm dq.
+\end{align*}
+The lower bound in \Cref{lem:gauss} gives $U_0(x,t)\ge c_-v_0(x,D_-t)$.
+If $U_j(x,t)\ge c_-v_j(x,D_-t)$, then
+\begin{align*}
+ (\mathcal A U_j)(x,t)
+ &\ge c_-^2\lambda\int_0^t\int_{\bd}
+ G(x,y,D_-(t-s))|y|^{-1}v_j(y,D_-s)\,\mathrm d\sigma(y)\,\mathrm ds\\
+ &= c_-\bigl(v_{j+1}(x,D_-t)-v_0(x,D_-t)\bigr),
+\end{align*}
+where the second line follows from $q=D_-s$. Adding the free term
+proves the comparison for $j+1$.
+
+The sequence $v_j$ dominates the corresponding iterates for each
+$V_m(y)=\mu/(|y|^2+m^{-2})^{1/2}$. The latter converge to the bounded
+Robin solution $w_m$ by \Cref{sec:bounded-robin}. Thus
+$U(x,t)\ge c_-w_m(x,D_-t)$ for every $m$. By \Cref{app:divergence},
+$w_m(x,r)\to\infty$ for every $x\in\Hp$ and $r>0$, contradicting
+finiteness.
+\end{proof}

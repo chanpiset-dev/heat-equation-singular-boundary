@@ -1,0 +1,179 @@
+\section{Introduction and main results}
+Let $N\ge3$, $T>0$, and
+\[
+ \Hp=\{x=(x',x_N)\in\R^N:x_N>0\}.
+\]
+Let $\xi:[0,T]\to\bd$ be continuous and let $\lambda>0$ be the
+coupling constant. Write $\nu=-e_N$ for the outward unit normal, where
+$e_N$ is the last coordinate vector, and set
+\begin{align*}
+ \mathcal G_\xi &=\{(\xi(t),t):0\le t\le T\},\\
+ \Sigma_\xi &=(\bd\times(0,T))\setminus\mathcal G_\xi,\\
+ \mathcal D_\xi &=(\overline\Hp\times[0,T])\setminus\mathcal G_\xi.
+\end{align*}
+We study the following initial-boundary value problem.
+\begin{equation}\label{P}
+\begin{cases}
+ \partial_t u=\Delta u &\text{in }\Hp\times(0,T),\\
+ \displaystyle\partial_\nu u=\frac{\lambda}{|x-\xi(t)|}u
+ &\text{on }\Sigma_\xi,\\
+ u(\cdot,0)=u_0 &\text{in }\Hp.
+\end{cases}
+\end{equation}
+The initial function satisfies
+\[
+ u_0\in C(\overline\Hp\setminus\{\xi(0)\}),\qquad u_0\ge0.
+\]
+We write $u(t)=u(\cdot,t)$ and denote by $\mathrm d\sigma$ the Lebesgue
+surface measure on $\bd$. \Cref{fig:geometry} shows a cross-section of the geometry.
+\input{figures/geometry}
+
+Ishige and Ishiwata \cite[Theorems 1.1--1.2]{IshigeIshiwata} established the stationary threshold, including existence at equality and divergence of supercritical regularizations. Chern, Hwang, Takahashi and Yanagida \cite{ChernEtAl} treat an interior inverse-square potential with critical constant $(N-2)^2/4$, building on the stationary problem of Baras and Goldstein \cite{BarasGoldstein}. Their Gaussian comparison for the full-space equation motivates the corresponding comparison for the Neumann kernel. In the boundary problem the sharp trace inequality determines the threshold.
+
+The author's 2022 thesis \cite[Theorem 1.2 and Sections 4--5]{Um} treated the moving boundary problem at strict couplings for H\"older exponent greater than one half. Here the exact translated form estimate and local compactness of the bounded Robin approximations yield critical existence under continuity alone. Lower comparison gives nonexistence under a uniform small-displacement condition. Upper comparison and the harmonic boundary identities yield weighted solvability and quantitative upper bounds.
+For $t>0$, the full-space heat kernel is
+\[
+ g_t(z)=(4\pi t)^{-N/2}e^{-|z|^2/(4t)},\qquad z\in\R^N.
+\]
+With $y^*=(y',-y_N)$, the Neumann kernel is
+\begin{equation}\label{eq:neumann}
+ G(x,y,t)=g_t(x-y)+g_t(x-y^*).
+\end{equation}
+The Neumann semigroup is
+\[
+ P_tf(x)=\int_{\Hp} G(x,y,t)f(y)\,\mathrm dy,\qquad P_0f=f.
+\]
+
+The results below concern integral solutions of \eqref{P} in the
+following sense.
+\begin{definition}\label{def:solution}
+A nonnegative integral solution of \eqref{P} is a real-valued function
+$u\in C(\mathcal D_\xi)$ with $u\ge0$ and
+\[
+ u(x,0)=u_0(x),\qquad x\in\overline\Hp\setminus\{\xi(0)\},
+\]
+such that, for $(x,t)\in\Hp\times(0,T)$,
+\begin{equation}\label{mild}
+ u(x,t)=P_tu_0(x)+\lambda\int_0^t\int_{\bd}
+ G(x,y,t-s)\frac{u(y,s)}{|y-\xi(s)|}\,\mathrm d\sigma(y)\,\mathrm ds.
+\end{equation}
+The solution $u$ is minimal if $u\le v$ on $\mathcal D_\xi$ for every
+nonnegative integral solution $v$ with the same initial data.
+\end{definition}
+\Cref{def:solution} requires equality only in $\Hp\times(0,T)$. \Cref{lem:endpoint} gives a supersolution inequality at nonsingular boundary and terminal observations; \Cref{thm:exist} gives equality there for the constructed solution.
+Here and below spatial $L^2$ norms without a domain are over $\Hp$. Define
+\[
+ \lambda_N=2\frac{\Gamma(N/4)^2}{\Gamma((N-2)/4)^2},\qquad
+ \omega(h)=\sup_{\substack{0\le s<t\le T\\t-s\le h}}
+ \frac{|\xi(t)-\xi(s)|}{\sqrt{t-s}}.
+\]
+The comparison condition is
+\begin{equation}\label{modulus}
+ \lim_{h\downarrow0}\omega(h)=0 .
+\end{equation}
+For $0<\gamma\le1$, the H\"older space $C^\gamma([0,T];\bd)$
+consists of continuous trajectories with
+\[
+ [\xi]_\gamma:=\sup_{0\le s<t\le T}
+ \frac{|\xi(t)-\xi(s)|}{(t-s)^\gamma}<\infty.
+\]
+At $\gamma=1$ the space is understood in the Lipschitz sense.
+If $\gamma>1/2$, then
+\[
+ \omega(h)\le [\xi]_\gamma h^{\gamma-1/2}\longrightarrow0
+ \qquad(h\downarrow0).
+\]
+\Needspace{5\baselineskip}
+\begin{theorem}[Global existence]\label{thm:exist}
+Let $N\ge3$, $T>0$ and $\xi\in C([0,T];\bd)$. Assume
+\[
+ 0<\lambda\le\lambda_N,\qquad u_0\in C_c(\overline\Hp),\qquad
+ u_0\ge0,\quad u_0\not\equiv0 .
+\]
+Then
+\begin{enumerate}[label=(\roman*)]
+\item There exists a minimal nonnegative integral solution $u$ of
+\eqref{P}. For every $(x,t)\in\mathcal D_\xi$ with $t>0$,
+the identity \eqref{mild} holds with a finite integral and $u(x,t)>0$.
+\item The spatial norm and initial trace satisfy
+\[
+ \sup_{0\le t\le T}\|u(t)\|_2\le\|u_0\|_2,\qquad
+ \lim_{t\downarrow0}\|u(t)-u_0\|_2=0.
+\]
+\item If $0<\lambda<\lambda_N$, then $u\in L^2(0,T;H^1(\Hp))$ and
+\[
+ \|u(t)\|_2^2+2(1-\lambda/\lambda_N)\int_0^t\|\nabla u(s)\|_2^2\,\mathrm ds
+ \le\|u_0\|_2^2\qquad(0\le t\le T).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Supercritical nonexistence]\label{thm:non}
+Assume
+\begin{gather*}
+ \lambda>\lambda_N,\qquad \lim_{h\downarrow0}\omega(h)=0,\\
+ u_0\in C_c(\overline\Hp),\qquad u_0\ge0,\qquad u_0\not\equiv0.
+\end{gather*}
+For every $S\in(0,T]$ there is no finite nonnegative integral solution on $[0,S]$.
+
+In particular, the displacement hypothesis holds for $\xi\in C^\gamma([0,T];\bd)$ with $1/2<\gamma\le1$.
+\end{theorem}
+Define the characteristic function
+\begin{equation}\label{eq:Cformula}
+ \mathcal C_N(\alpha):=
+ 2\frac{\Gamma\bigl((N-1-\alpha)/2\bigr)\Gamma\bigl((\alpha+1)/2\bigr)}
+ {\Gamma(\alpha/2)\Gamma\bigl((N-2-\alpha)/2\bigr)},
+ \qquad 0<\alpha<N-2.
+\end{equation}
+Let $H_\alpha$ denote the Poisson extension of $|x'|^{-\alpha}$.
+For $0<\lambda<\lambda_N$, the equation $\mathcal C_N(\alpha)=\lambda$
+has two roots (\Cref{sec:profiles}), with
+\[
+ 0<\alpha_-(\lambda)<\alpha_*<\alpha_+(\lambda)<N-2,
+ \qquad \alpha_*:=\frac{N-2}{2}.
+\]
+\Needspace{5\baselineskip}
+\begin{theorem}[Upper singularity estimate]\label{thm:upper}
+Assume
+\begin{gather*}
+ 0<\lambda<\lambda_N,\qquad \lim_{h\downarrow0}\omega(h)=0,\\
+ u_0\in C_c(\overline\Hp),\qquad u_0\ge0,\qquad u_0\not\equiv0.
+\end{gather*}
+For every $\varepsilon>0$, the minimal solution of \Cref{thm:exist} satisfies
+\[
+ u(x,t)\le C_\varepsilon |x-\xi(t)|^{-\alpha_-(\lambda)-\varepsilon}
+ \quad ((x,t)\in\mathcal D_\xi,\ 0<|x-\xi(t)|\le1).
+\]
+Here $C_\varepsilon>0$ may depend on $N,\lambda,T,\xi,u_0$ and $\varepsilon$.
+\end{theorem}
+\Needspace{12\baselineskip}
+\begin{theorem}[Weighted existence and uniqueness]\label{thm:unique}
+Assume
+\[
+ 0<\lambda<\lambda_N,\qquad \lim_{h\downarrow0}\omega(h)=0,\qquad
+ \alpha_-(\lambda)<\alpha<\alpha_*.
+\]
+Let $0\le u_0\in C(\overline\Hp\setminus\{\xi(0)\})$ satisfy
+\[
+ \sup_{x\in\overline\Hp\setminus\{\xi(0)\}}
+ \frac{u_0(x)}{H_\alpha(x-\xi(0))}<\infty.
+\]
+There exists exactly one nonnegative integral solution in the weighted class
+specified by
+\[
+ \sup_{(x,t)\in\mathcal D_\xi}\frac{u(x,t)}{H_\alpha(x-\xi(t))}<\infty .
+\]
+It is minimal among all nonnegative integral solutions with the same datum.
+\end{theorem}
+\begin{corollary}\label{cor:threshold}
+Under \eqref{modulus} and the compact-data hypotheses of \Cref{thm:exist}, a nonnegative integral solution exists on $[0,T]$ if and only if $0<\lambda\le\lambda_N$.
+\end{corollary}
+\begin{proof}
+Existence follows from \Cref{thm:exist}, and nonexistence for
+$\lambda>\lambda_N$ follows from \Cref{thm:non}.
+\end{proof}
+The \prooflink{thm:exist} combines the translated Kato inequality with
+local estimates and monotone convergence. The \prooflink{thm:non} transfers
+stationary divergence to the moving problem. The proofs of the weighted
+solvability and upper estimates appear in \Cref{ch:extensions}
+(\prooflink{thm:unique} and \prooflink{thm:upper}). \Cref{fig:regimes} displays the resulting classification.
+\input{figures/regimes}

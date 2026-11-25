@@ -1,0 +1,69 @@
+\section{Further consequences}
+The two-dimensional obstruction observed by Ishige and Ishiwata \cite[Remark 1.1]{IshigeIshiwata} extends directly to continuous motion. In the next proposition only, $\Hp=\R^2_+$ and the solution class is that of \Cref{def:solution}.
+\begin{proposition}[Dimension two]\label{prop:dimensiontwo}
+Let $\lambda>0$, assume
+\[
+ \xi\in C([0,T];\partial\Hp),\qquad
+ u_0\in C_c(\overline{\Hp}),\quad u_0\ge0,\quad u_0\not\equiv0.
+\] There is no finite nonnegative integral solution of \eqref{mild} on any interval $(0,T_*)$ with the continuous boundary trace away from $\xi(t)$ specified in \Cref{def:solution}.
+\end{proposition}
+\begin{proof}
+For $s>0$ and $y\in\partial\Hp$, define the free Neumann evolution
+\[
+F(y,s)=\int_{\Hp}G(y,w,s)u_0(w)\,\mathrm dw.
+\]
+Strict positivity of the Neumann kernel and the assumption on $u_0$ imply $F(y,s)>0$. The boundary source in \eqref{mild} is nonnegative, so taking continuous boundary traces away from the singular point gives $u(y,s)\ge F(y,s)$ for $y\ne\xi(s)$.
+
+Fix $x\in\Hp$, $0<a<b<t<T_*$, and $\varepsilon>0$. Continuity of $\xi$ makes
+\[
+K=\{(y,s):a\le s\le b,\ |y-\xi(s)|\le\varepsilon\}
+\]
+compact. Both $F(y,s)$ and $G(x,y,t-s)$ are continuous and strictly positive on $K$, so their product has a positive minimum $c>0$. Thus, using the nonnegative integrand and Tonelli's theorem,
+\begin{align*}
+&\int_a^b\!\int_{\partial\Hp}
+G(x,y,t-s)\frac{\lambda u(y,s)}{|y-\xi(s)|}\,\mathrm d\sigma(y)\,\mathrm ds\\
+&\qquad\ge c\lambda\int_a^b\!\int_{0<|y-\xi(s)|<\varepsilon}
+\frac{1}{|y-\xi(s)|}\,\mathrm d\sigma(y)\,\mathrm ds=+\infty.
+\end{align*}
+The boundary-source term in \eqref{mild} therefore cannot be finite, a contradiction.
+\end{proof}
+
+\subsection{Trajectory modulus}\label{sec:trajectorymodulus}
+In \Cref{lem:gauss}, a half-H\"older bound $[\xi]_{1/2}\le L$ gives the uniform choice $M\le L$. For a uniformly half-H\"older trajectory with constant $L$, weighted existence and contraction hold whenever some $0<\delta<1$ satisfies
+\[
+\lambda(1-\delta)^{1-N/2}e^{(1-\delta)L^2/(4\delta)}<\lambda_N.
+\]
+Indeed choose $\mu$ strictly between the left side and $\lambda_N$ and apply weighted contraction and continuation. The datum must satisfy the weighted hypothesis for the chosen profile. For nontrivial compact continuous data, the lower comparison gives nonexistence if \[
+ \lambda(1+\delta)^{1-N/2}e^{-(1+\delta)L^2/(4\delta)}>\lambda_N
+ \quad\text{for some }\delta>0.
+\] These are sufficient conditions, not optimal trajectory thresholds.
+\subsection{Order and approximation}
+\begin{lemma}[Order and approximation]\label{lem:approximation}
+For $0\le f\in C_c(\overline\Hp)$ and $0\le\lambda\le\lambda_N$, let $u_{f,\lambda}$ denote the minimal solution of \Cref{ch:energy} for a fixed continuous trajectory. If $0\le f_1\le f_2$ and $0\le\lambda_1\le\lambda_2\le\lambda_N$, then $u_{f_1,\lambda_1}\le u_{f_2,\lambda_2}$. If bounded continuous nonnegative $b_j$ increase a.e. on the boundary space-time to $\lambda/|y-\xi(t)|$ with $0\le\lambda\le\lambda_N$, then their minimal bounded-coefficient solutions increase pointwise off the graph to $u_{f,\lambda}$.
+\end{lemma}
+\begin{proof}
+The order follows termwise in the positive Volterra series and then by passage to the limit. For the approximation claim, write $A_j$ for the corresponding boundary operator and $A$ for the singular operator. For each fixed $k$, $A_j^kP_tf\uparrow A^kP_tf$ by induction and monotone convergence. Therefore
+\[
+\sup_j\sum_{k=0}^\infty A_j^kP_tf=\sum_{k=0}^\infty A^kP_tf.
+\]
+The same identity holds for the particular regularizations of \Cref{ch:energy}; their limit is $u_{f,\lambda}$. This proves independence of the increasing approximation.
+\end{proof}
+For compact continuous data and continuous $\lambda(t)\in[0,\lambda_N]$, replace $\lambda$ by $\lambda(t)$ in the truncations of \Cref{ch:energy}. The form comparison at each fixed time still gives the $L^2$ bound, and the local estimates use only a uniform bound for the coefficient on cylinders off the graph. The remaining convergence and minimality steps use positivity and monotonicity. If $\lambda(t)\ge\mu>\lambda_N$ on an initial interval, with nonzero datum and \eqref{modulus}, a finite nonnegative solution would dominate the iterates for the constant coupling $\mu$. The stationary lower comparison of \Cref{sec:nonexistence} forces these iterates to diverge.
+
+\subsection{Stationary ground-state transform}
+For a stationary singularity at zero, consider the substitution $u=H_\alpha w$ with $0<\alpha<N-2$. For a smooth solution away from the singular point, harmonicity of $H_\alpha$ and the product rule give
+\[
+ \partial_t w=H_\alpha^{-2}\operatorname{div}(H_\alpha^2\nabla w)
+ \quad\text{in }\Hp,\qquad
+ \partial_\nu w=\frac{\lambda-\mathcal C_N(\alpha)}{|x'|}w
+ \quad\text{on }\partial \Hp\setminus\{0\}.
+\]
+The transformed boundary condition is homogeneous Neumann when $\mathcal C_N(\alpha)=\lambda$. For $0<\lambda<\lambda_N$, either characteristic root gives this match. For $\lambda=\lambda_N$, the matching exponent is $\alpha_*$. For $0<\lambda<\lambda_N$, $\int_{B_1(0)\cap\Hp}H_{\alpha_-}|x|^{-k}\,\mathrm dx$ is finite exactly for $k<N-\alpha_-$ by radial integration and homogeneity. This local integrability calculation gives no solvability criterion by itself.
+
+\section{Concluding remarks}
+The present results leave several questions about moving boundary singularities
+unresolved. These include the asymptotic profile near the moving singularity at critical coupling, matching lower
+singularity bounds, uniqueness outside the stated weighted class, the admissible
+singularity of the initial data, and stability under perturbations of the
+trajectory. The supercritical classification beyond the displacement criteria
+of \Cref{sec:nonexistence,sec:trajectorymodulus} also remains undetermined here.
