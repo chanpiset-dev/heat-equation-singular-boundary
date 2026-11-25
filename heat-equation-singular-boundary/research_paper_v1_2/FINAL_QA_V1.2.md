@@ -1,0 +1,10 @@
+# Final quality assurance
+
+- [x] The 20-page article compiles with pdfLaTeX and latexmk. The stabilized logs have no LaTeX warnings, undefined references or citations, duplicate destinations, missing glyphs, or bad boxes.
+- [x] All pages were inspected at layout scale. Enlarged review covered the governing equations and theorem enumeration, beta calculation, Moser powers and localized representation, Gaussian comparison and Gamma factors, weighted estimates, Fourier and spectral derivations, all three figures and the bibliography. Theorems 1.1–1.4 fit together on p. 3. The bibliography is grouped on p. 20.
+- [x] Source and extracted text were searched for literal TeX commands and development markers. The four principal theorem numbers and prior equation numbers are unchanged. The weighted subsection numbers and the classification figure number changed with the new structure.
+- [x] All 85 internal annotation destination pages were checked. All eight bibliography item anchors were also matched to the printed entry numbers. The PDF has 29 hierarchical bookmarks and no raster figure images.
+- [x] The source ZIP was extracted into a fresh directory. Regenerating the data gave identical TikZ coordinates, and the clean build rendered identically on all 20 pages. The complete LaTeX inputs, bibliography, figure sources, script, instructions and eight reports are archived.
+- [x] The branch is review/research-paper-v1.2 at baseline commit 4fc881b. All 17 files in the prior V1.1 source archive match the existing V1.1 directory. V1.0, the finalized V3.8.4 monograph, and the supplied thesis and reference files were left in place. The new revision is local and uncommitted. No merge, push, tag or publication was made.
+- [ ] The candidate published Chern et al. entry could not be verified after proxy HTTP 403 responses. The supplied manuscript remains cited.
+- [ ] Independent supervisor review remains pending. The accompanying report distinguishes checked arguments from research questions outside the present results.

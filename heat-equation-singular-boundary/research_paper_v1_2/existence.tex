@@ -1,0 +1,169 @@
+\section{Global existence}\label{ch:energy}
+The proof of \Cref{thm:exist} applies the sharp form estimate at each time, followed by local estimates in regions of bounded Robin coefficient. This construction involves no derivative of $\xi$.
+Write $f=u_0$, and use the Bochner convention for $L^2(0,T;V)$.
+\subsection{Bounded Robin problems}
+For a bounded continuous nonnegative coefficient $b$ on $\partial \Hp\times[0,T]$, and $f\in C_c(\overline \Hp)$, $f\ge0$, the bounded integral solution is obtained by iteration of $P_tf+A_bu$, where
+\[
+(A_bu)(x,t)=\int_0^t\int_{\partial \Hp}G(x,y,t-s)b(y,s)u(y,s)\,\mathrm d\sigma(y)\,\mathrm ds.
+\]
+The boundary mass identity gives $\|A_bu(t)\|_\infty\le \|b\|_\infty\pi^{-1/2}\int_0^t(t-s)^{-1/2}\|u(s)\|_\infty \,\mathrm ds$.
+
+Iteration and the beta integral give $\|A_b^k\|\le \|b\|_\infty^k T^{k/2}/\Gamma(1+k/2)$ on bounded space-time functions. Indeed, if the $k$-th scalar bound is $M^k t^{k/2}/\Gamma(1+k/2)$, convolution by $M(\pi h)^{-1/2}$ gives the next bound
+\[
+ \frac{M^{k+1}}{\sqrt\pi\,\Gamma(1+k/2)}
+ \int_0^t (t-s)^{-1/2}s^{k/2}\,\mathrm ds
+ =\frac{M^{k+1}t^{(k+1)/2}}{\Gamma(1+(k+1)/2)},\qquad M=\|b\|_\infty.
+\]
+The substitution
+\[
+ s=tr,\qquad \mathrm ds=t\,\mathrm dr,\qquad 0<r<1
+\]
+reduces the integral to $t^{(k+1)/2}B(1+k/2,1/2)$, where $B(1+k/2,1/2)=\sqrt\pi\,\Gamma(1+k/2)/\Gamma(1+(k+1)/2)$ (\Cref{app:fourier}). Even and odd subsequences of the majorants have successive ratios tending to zero. The uniformly convergent Volterra series is the least nonnegative fixed point. Each iterate is continuous on the closed cylinder: the contribution for $t-s<\eta$ is uniformly $O(\sqrt\eta)$, and continuity on the remaining time interval follows by Gaussian domination locally in the observation variable. In particular it is monotone in $b$ and $f$.
+
+\argumentheading{Weak evolution and energy.}
+For $V=H^1(\Hp)$, the $L^2$ pairing embeds $L^2(\Hp)$ in $V^*$. A weak time derivative is taken in this dual, so testing can include functions with nonzero boundary trace. The half-space trace inequality is
+\begin{equation}\label{eq:traceenergy}
+\|\operatorname{Tr}w\|_{L^2(\bd)}^2\le 2\|w\|_2\|\partial_N w\|_2\le \varepsilon\|\nabla w\|_2^2+\varepsilon^{-1}\|w\|_2^2.
+\end{equation}
+For smooth compactly supported $w$ this follows by integrating $-\partial_N(w^2)$ in the normal direction; density by reflection, cutoff and mollification extends it to $H^1(\Hp)$. The forms
+\[
+a_t(v,w)=\int_\Hp\nabla v\cdot\nabla w\,\mathrm dx-\int_\bd b\,\operatorname{Tr}v\,\operatorname{Tr}w\,\mathrm d\sigma
+\]
+are measurable, uniformly bounded on $H^1\times H^1$, and $a_t(w,w)+C\|w\|_2^2\ge\frac12\|w\|_{H^1}^2$ by \eqref{eq:traceenergy}. Here $(H^1)^*$ denotes the continuous dual of $H^1(\Hp)$ and $\langle\cdot,\cdot\rangle$ its pairing.
+
+For the dense continuous Hilbert triple $V\subset L^2(\Hp)\subset V^*$, the nonautonomous form theorem (\cite{Lions}, Chapter III) applies to measurable, uniformly bounded forms with a uniform coercive shift. It gives a unique solution for each initial value in $L^2(\Hp)$ with
+\[
+ v\in L^2(0,T;V)\cap C([0,T];L^2(\Hp)),\qquad v_t\in L^2(0,T;V^*).
+\]
+The trace inequality supplies the shift above, so for the present initial value $f$ the theorem gives $v(0)=f$ and $v_t+a_t(v,\cdot)=0$ in $V^*$ for a.e. $t$.
+
+In the Hilbert triple $H^1(\Hp)\subset L^2(\Hp)\subset (H^1(\Hp))^*$, the chain rule gives $\frac12(d/\,\mathrm dt)\|v\|_2^2=\langle v_t,v\rangle$ a.e. (obtain it by time smoothing and passage in the two dual $L^2$ spaces).
+
+\argumentheading{Volume formula.}
+To identify this solution with the integral construction, fix $t>0$ and pair with a smooth compactly supported interior function $g$. Test with $P_{t-s}g$ on $0<s<t$. Differentiation of the dual pairing cancels the heat terms and yields
+\[
+(v(t),g)=(P_t f,g)+\int_0^t (b\operatorname{Tr}v,P_{t-s}g)_{\partial \Hp}\,\mathrm ds.
+\] The test has energy regularity up to $s=t$ by even reflection and the heat energy bound. This is the Duhamel formula in $L^2(\Hp)$ for each $t$: the boundary-to-volume norm is at most $C(t-s)^{-1/4}$, and its square is time integrable.
+
+\argumentheading{Trace equation and identification.}
+The trace of that formula is the boundary Volterra equation in $L^2(0,T;L^2(\partial \Hp))$: indeed the boundary-to-boundary operator is tangential Gaussian convolution times $(\pi h)^{-1/2}$. The volume norm stated above follows by integrating the squared normal Gaussian. The free trace has norm at most $C t^{-1/4}\|f\|_2$.
+
+To justify the trace formula, evaluate at height $a>0$ and let $a\downarrow0$: the kernel factor $e^{-a^2/(4h)}$ converges to one and is bounded by one; Young's time convolution inequality and dominated convergence give convergence in the boundary space-time $L^2$ norm. For a.e. $a>0$ the slice agrees a.e. with the Sobolev slice of $v$ by Fubini. The Sobolev trace of $v$ is the same limit by \eqref{eq:traceenergy} and the fundamental theorem along normal lines.
+
+The boundary Volterra equation has a unique solution in that space, since its $k$-fold operator norm is bounded by the same gamma series estimate. Its iterates also converge uniformly in the bounded-function construction, hence the two limits agree a.e. (local convergence in measure suffices). Replacing its flux by the a.e.-equal boundary value from the Volterra construction leaves this integral unchanged. Thus the bounded continuous kernel representative agrees with $v(t)$ in $L^2(\Hp)$ for every $t$, including the endpoints, and its continuous boundary value is the Sobolev trace at a.e. time.
+
+\subsection{Uniform energy estimate}
+Let $\xi\in C([0,T];\partial \Hp)$ and $0<\lambda\le\lambda_N$. Set
+\[
+b_n(y,t)=\frac{\lambda}{\sqrt{|y-\xi(t)|^2+n^{-2}}},\qquad u_n=P_tf+A_{b_n}u_n.
+\]
+Then $0\le u_n\le u_{n+1}$. Testing by $u_n$ and integrating the Hilbert-triple chain rule gives
+\[
+ \tfrac12\|u_n(t)\|_2^2+\int_0^t\|\nabla u_n(s)\|_2^2\,\mathrm ds
+ =\tfrac12\|f\|_2^2+\int_0^t\int_{\bd} b_n|\operatorname{Tr}u_n|^2\,\mathrm d\sigma\,\mathrm ds .
+\]
+By \Cref{kato} with center $\xi(s)$, the last integral is at most $(\lambda/\lambda_N)\int_0^t\|\nabla u_n(s)\|_2^2\,\mathrm ds$. Moving it to the left gives, for every $t\in[0,T]$,
+\begin{equation}\label{eq:criticalenergy}
+\|u_n(t)\|_2^2+2(1-\lambda/\lambda_N)\int_0^t\|\nabla u_n(s)\|_2^2\,\mathrm ds\le\|f\|_2^2.
+\end{equation}
+Let $u=\sup_n u_n$ (extended-valued initially). Monotone convergence gives $\|u(t)\|_2\le\|f\|_2$ at every time and hence finiteness a.e. in the volume for each $t$ and dominated convergence gives $u_n(t)\to u(t)$ in $L^2(\Hp)$. At strict subcriticality weak compactness also gives $u\in L^2(0,T;H^1(\Hp))$ and the integrated gradient estimate by lower semicontinuity. At equality no uniform global gradient estimate is inferred.
+
+\subsection{Local boundedness}\label{sec:localbound}
+Uniform local boundedness follows from parabolic Moser iteration for bounded Robin coefficients.
+
+\begin{lemma}[Local boundedness]\label{lem:localbounded}
+Let $Q_R=(B_R(z)\cap \Hp)\times(t_0-R^2,t_0]$ with $z\in\overline \Hp$. Let $B\ge0$ and let $w\ge0$ be bounded on $Q_R$. Assume
+\[
+ w\in L^2(I;H^1(B_{R'}(z)\cap \Hp))
+\]
+for every $0<R'<R$ and compact interval $I\subset(t_0-R^2,t_0)$.
+The Sobolev trace is then defined locally on the flat boundary. Assume the variational subsolution inequality
+\[
+\int_{Q_R}(-w\phi_t+\nabla w\cdot\nabla\phi)\,\mathrm dx\,\mathrm dt \le B\int_{t_0-R^2}^{t_0}\int_{B_R(z)\cap\bd}(\operatorname{Tr}w)\phi\,\mathrm d\sigma\,\mathrm dt
+\]
+for every nonnegative smooth test $\phi$ compactly supported in $B_R(z)\times(t_0-R^2,t_0)$ and restricted to the closed half-space. For every $0<r<R$, there exists $C=C(N,B,R,r)$ such that
+\[
+ \|w\|_{L^\infty(Q_r)}\le C\|w\|_{L^2(Q_R)}.
+\]
+\end{lemma}
+\begin{proof}
+For $0<r<R$, $p\ge2$, choose a space-time cutoff $\eta$ equal to one on $Q_r$, supported spatially in $B_R(z)$ and zero near the lower time, with $|\nabla\eta|\le C/(R-r)$ and $|\partial_t\eta|\le C/(R-r)^2$. To justify the power test, average the weak inequality in time over $[s,s+h]$ inside the cylinder. The averaged function $w_h$ has a time derivative in local $L^2$, retains its bound and nonnegativity, and has averaged boundary upper flux $B\operatorname{Tr}w_h$.
+
+Sobolev approximation permits the nonnegative test $\eta^2 w_h^{p-1}$ on the shortened cylinder, with a time cutoff at the upper integration time. The spatial chain rule applies because the power is Lipschitz on the bounded range. The time chain rule gives the endpoint primitive $w_h^p/p$.
+
+As $h\downarrow0$, the averages converge strongly in local $L^2$ in time with values in spatial $H^1$ up to the plane and their traces converge in space-time $L^2$. The test-power gradient satisfies
+\[
+ \nabla F(w_h)-\nabla F(w)
+ =F'(w_h)\nabla(w_h-w)+(F'(w_h)-F'(w))\nabla w,
+ \qquad F(r)=r^{p-1}.
+\]
+The first term tends to zero in local $L^2$ by boundedness of $F'$ on the range. The second tends to zero by dominated convergence along an almost-everywhere convergent subsequence, with $2\sup|F'|\,|\nabla w|$ as an $L^2$ majorant. The endpoint term converges for a.e. upper integration time. Take the essential supremum in upper time for the squared norm and exhaust the cylinder for the integrated gradient term. The cutoffs use only spatial radii strictly below $R$. This argument requires a bound for each individual $w$, while the estimate is independent of that bound.
+
+Put $v=w^{p/2}$. The time term is $p^{-1}\partial_t\int\eta^2v^2-2p^{-1}\int\eta\eta_t v^2$, the principal gradient term is $4(p-1)p^{-2}\int\eta^2|\nabla v|^2$, and the cross term is $4p^{-1}\int\eta v\nabla v\cdot\nabla\eta$. Young's inequality absorbs half the principal term. After multiplication by $p$ and using $p\ge2$, this yields
+\[
+\frac{d}{\,\mathrm dt}\int\eta^2v^2+c\int|\nabla(\eta v)|^2
+\le C\int (|\nabla\eta|^2+|\eta\eta_t|)v^2+pB\int_{\partial \Hp}(\eta v)^2,
+\]
+with absolute positive constants $c,C$.
+
+\argumentheading{Boundary absorption.}
+Apply \eqref{eq:traceenergy} with $\varepsilon=c/[2(1+pB)]$ to absorb the boundary gradient. Integration gives
+\begin{equation}\label{eq:moserenergy}
+\sup_s\int(\eta v)^2+\int\!\int|\nabla(\eta v)|^2
+\le C[1+(R-r)^{-2}+p^2B^2]\int_{Q_R}w^p.
+\end{equation}
+All spatial integrals without boundary subscripts are over $\Hp$ after zero extension outside the cutoff support. For $N\ge3$, the Euclidean Sobolev inequality on $H^1(\R^N)$ bounds the $L^{2N/(N-2)}$ norm by the $L^2$ norm of the gradient (\cite{Brezis}). Apply it at almost every time to the even extension of the cutoff function $g=\eta v$ from $\Hp$, giving
+\[
+ \|g\|_{2N/(N-2)}^2\le C_N\|\nabla g\|_2^2.
+\] Interpolating with $L^2$ at each time and integrating gives, for $\kappa=1+2/N$,
+\[
+\int\!\int|g|^{2\kappa}\le C_N(\sup_s\|g(s)\|_2^2)^{2/N}\int\|\nabla g(s)\|_2^2\,\mathrm ds.
+\]
+The interpolation uses
+$\|g\|_{2\kappa}^{2\kappa}\le \|g\|_2^{4/N}\|g\|_{2N/(N-2)}^2$
+at each time. The two factors are then taken in $L^\infty$ and $L^1$ in time, respectively. With $g=\eta v$, taking the $p\kappa$-th root of the resulting bound gives
+\[
+\|w\|_{L^{p\kappa}(Q_r)}\le [C_N(1+(R-r)^{-2}+p^2B^2)]^{1/p}\|w\|_{L^p(Q_R)}.
+\]
+\argumentheading{Iteration.}
+The iteration uses $p_j=2\kappa^j$, $R_j=r+(R-r)2^{-j}$. The cutoff cost grows as $4^j$ because $R_j-R_{j+1}=(R-r)2^{-j-1}$. The logarithm of the product of iteration factors is at most $C_{R,r,B,N}\sum_{j\ge0}(1+j)/p_j<\infty$. Restricting each norm to $Q_r$ and letting $p_j$ tend to infinity gives the essential supremum on this finite-measure cylinder. Thus
+\begin{equation}\label{eq:localbounded}
+\|w\|_{L^\infty(Q_r)}\le C_{N,B,R,r}\|w\|_{L^2(Q_R)}.
+\end{equation}
+\end{proof}
+The estimate includes the flat boundary for continuous approximants by taking interior limits. For cylinders meeting time zero, extend $w=\max(u_n,M)$ to negative times by the constant $M=\|f\|_\infty$. On the positive-time portion, choose smooth convex functions $F_\varepsilon$ converging uniformly to $r\mapsto\max(r,M)$, with $0\le F_\varepsilon'\le1$, $F_\varepsilon(r)\ge r$ for $r\ge0$, and $F_\varepsilon'=0$ on $r\le M$. For example smooth the positive part using derivatives that increase from zero to one on $(M,M+\varepsilon)$ and add $\varepsilon$ to the primitive. Testing the averaged weak equation against $F_\varepsilon'(u_{n,h})\phi$ and passing $h\downarrow0$ gives an interior term $-F_\varepsilon''(u_n)|\nabla u_n|^2$ and a boundary term $F_\varepsilon'(u_n)b_nu_n\le BF_\varepsilon(u_n)$ for nonnegative tests. The averaged flux converges in boundary space-time $L^2$, as does the averaged trace. Let $\varepsilon\downarrow0$ using the Sobolev chain rule and the bound on $F_\varepsilon'$. The resulting inequality is the one in \Cref{lem:localbounded}. The truncated function tends to $M$ locally in $L^2$ as time decreases to zero by Lipschitz continuity of the truncation and $f\le M$. Integrating by parts on the two time intervals therefore cancels their time-interface terms. Its local $L^2$ norm is bounded by the energy estimate plus $M^2$ times the cylinder volume. Applying \eqref{eq:localbounded} to this extension yields the same uniform local boundedness up to time zero.
+
+For every $(x,t)$ off the graph $\{(\xi(s),s):0\le s\le T\}$, continuity of $\xi$ supplies a relative space-time neighborhood whose closure has positive distance in space from $\xi(s)$ at each time $s$ in that neighborhood. For $d_0=|z-\xi(t_0)|>0$, take $R<d_0/4$ and decrease it until $|\xi(s)-\xi(t_0)|<d_0/4$ in the time window. For any boundary source in the ball, the triangle inequality gives distance at least $d_0/2$ from $\xi(s)$ and hence $b_n\le 2\lambda/d_0$ uniformly. Cover smaller neighborhoods by cylinders as above (interior cylinders need no boundary term). The bound \eqref{eq:criticalenergy} controls their $L^2$ norms independently of $n$. Consequently $u$ is finite and the approximants are uniformly bounded on every compact subset off the graph.
+
+\subsection{Continuity and initial trace}\label{sec:energycontinuity}
+We prove equicontinuity without assuming uniform derivatives of the Robin coefficient. Fix a nonsingular point and choose nested spatial balls and a time interval $[a,b]$ on which the preceding local bounds hold, with $a=0$ if the point is at time zero. Take a smooth spatial cutoff $\chi$ equal to one on the smaller ball and supported in the larger ball, with $\partial_\nu\chi=0$ on the flat boundary. For a boundary point use a radial cutoff centered on the boundary; for an interior point use a ball strictly inside $\Hp$. Let $v_n=\chi u_n$. Writing the commutator in divergence form gives
+\[
+(\partial_t-\Delta)v_n=-2\operatorname{div}(u_n\nabla\chi)+u_n\Delta\chi,
+\qquad \partial_\nu v_n=\chi b_nu_n.
+\]
+The volume sources are supported away from the smaller ball. All displayed source densities are uniformly bounded with compact spatial support. Testing first against $P_{t-s}g$ for smooth compactly supported interior $g$ gives the following identity in duality. The divergence source contributes the kernel gradient with a positive sign because it is integrated by parts in $y$, with zero normal component on the plane. On the smaller ball, the estimates following the formula give an absolutely convergent continuous representative; agreement a.e. in the volume then gives agreement everywhere there, including the plane by continuity.
+\begin{align*}
+v_n(x,t)={}&P_{t-a}v_n(a)(x)+\int_a^t\int_{\partial \Hp}G(x,y,t-s)\chi b_nu_n\,\mathrm d\sigma\,\mathrm ds\\
+&+\int_a^t\int_\Hp [2\nabla_yG(x,y,t-s)\cdot\nabla\chi(y)+G(x,y,t-s)\Delta\chi(y)]u_n(y,s)\,\mathrm dy \,\mathrm ds.
+\end{align*}
+\argumentheading{Short-time kernel bounds.}
+The boundary term has uniformly small recent-time part, at most $C\sqrt\eta$ on $t-\eta<s<t$, by the boundary mass identity. The volume terms on the smaller ball have recent-time bounds $C\int_0^\eta(h^{-N/2}+h^{-(N+1)/2})e^{-c/h}dh$, by positive separation from the cutoff derivatives (also from their reflected images) and \Cref{lem:gaussian-gradient}. Both bounds tend to zero. On the time-separated part $t-s\ge\eta$, the kernels and their derivatives are uniformly continuous on compact spatial supports and bounded; the change in the time indicator contributes at most $C_\eta|t-t'|$. This proves uniform equicontinuity of all source terms on the smaller ball.
+
+\argumentheading{Initial and local uniform limits.}
+The free term is uniformly equicontinuous for $t\ge a+\varepsilon$ by Gaussian derivative bounds and uniform boundedness of $v_n(a)$. If $a=0$, it is the single continuous function $P_t(\chi f)$, continuous up to zero by the Gaussian approximate identity. Choose $a<t$ for every positive-time point, including the terminal time. Hence $u_n$ are locally equicontinuous off the graph, including time zero. Their pointwise monotone finite limit is continuous there, and convergence is uniform on compact subsets by Dini's theorem. In particular $u(x,0)=f(x)$ away from $\xi(0)$. Strong $L^2$ attainment at zero also follows from $u(t)\ge P_tf$ and $\|u(t)\|_2\le\|f\|_2$:
+\[
+\|u(t)-P_tf\|_2^2\le\|f\|_2^2-\|P_tf\|_2^2\longrightarrow0.
+\]
+Here strong continuity of $P_t$ in $L^2$ follows by even reflection and Gaussian approximation.
+
+\subsection{Limit and minimality}\label{sec:limitminimality}
+
+For each nonsingular $(x,t)$, monotone convergence in the bounded-coefficient integral equation yields
+\[
+u(x,t)=P_tf(x)+\lambda\int_0^t\int_{\partial \Hp}G(x,y,t-s)\frac{u(y,s)}{|y-\xi(s)|}\,\mathrm d\sigma\,\mathrm ds.
+\]
+The singular graph has zero boundary space-time measure by Tonelli; its values may be assigned arbitrarily for integration. The integral is finite because the left side is finite. The nonnegative limit flux is locally integrable on $\partial \Hp\times[0,T)$. Indeed for a compact boundary region and times $s\le b<T$, evaluate the identity at an interior point and a time $t>b$. On this compact region the kernel has a positive minimum. Local weak Robin identities away from the graph follow by testing with compactly supported smooth functions and passing to the limit: the $p=2$ cutoff estimate bounds local gradients, the strong local convergence identifies their weak limit, and boundedness of $b_n$ on the test support gives convergence of the trace flux. In particular the Sobolev trace in such a cylinder equals the continuous boundary value, by weak trace convergence and local uniform convergence of the boundary values.
+
+\argumentheading{Minimality.}
+If $v$ is any finite nonnegative integral solution, \Cref{lem:endpoint} yields $v\ge P_tf+A_{b_n}v$ at all nonsingular points, using $b_n\le\lambda/|y-\xi(s)|$ away from the graph. Positive iteration then gives $v\ge\sum_{k=0}^j A_{b_n}^kP_tf$ for all $j$ (the interior inequality follows directly as well). Letting $j\to\infty$ and then $n\to\infty$ gives $v\ge u$. Nontrivial $f\ge0$ implies $u\ge P_tf>0$ for positive time. This proves the existence and minimality assertions of \Cref{thm:exist}, for every finite $T$, including critical coupling.
+
