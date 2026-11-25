@@ -1,0 +1,28 @@
+\chapter{Supporting real analysis}\label{app:analysis}
+These tools are collected here because they justify the limiting operations in Chapters~\ref{sec:prelim}, \ref{sec:kato} and \ref{sec:subcritical}, rather than constituting independent research results.
+\section{Integration and convergence}
+For measurable functions on a measure space, the following standard theorems are used. Tonelli's theorem permits either order of integration for a nonnegative measurable function on a product of sigma-finite measure spaces, even when the integral is infinite. Fubini's theorem permits either order for an absolutely integrable function. In formulas,
+\[\int_{E\times F}q\,d(m\times n)=\int_E\int_F q\,dn\,dm=\int_F\int_E q\,dm\,dn.\]
+\begin{itemize}
+\item Monotone convergence: $0\le f_j\uparrow f$ a.e. implies $\int f_j\uparrow\int f$ (possibly infinite).
+\item Dominated convergence: $f_j\to f$ a.e. and $|f_j|\le g\in L^1$ imply $\int|f_j-f|\to0$, hence $\int f_j\to\int f$.
+\end{itemize} These are standard measure-theoretic inputs, not proved here. The first convergence theorem is used in Lemma~\ref{lem:iteration}; the second is used only after finding integrable bounds.
+\begin{workedexample}{Convergence under integration}
+On $(0,1)$, $f_n(x)=\min(n,x^{-1/2})\uparrow x^{-1/2}$, so $\int f_n\uparrow2$. Also $x^n\to0$ almost everywhere and $|x^n|\le1$, so $\int_0^1x^n dx=1/(n+1)\to0$. In contrast, $g_n=n\mathbf1_{(0,1/n)}\to0$ pointwise but $\int g_n=1$; no common integrable majorant exists, by dominated convergence.
+\end{workedexample}
+
+\section{Approximate identities}\label{sec:approxidentity}
+Let $p_\epsilon\ge0$ have integral one on $\R^d$ and satisfy $\int_{|z|>r}p_\epsilon(z)\,dz\to0$ for each $r>0$. For bounded continuous $f$,
+\begin{align*}
+|(p_\epsilon*f)(x)-f(x)|&\le\int p_\epsilon(z)|f(x-z)-f(x)|\,dz\\
+&\le\sup_{|z|\le r}|f(x-z)-f(x)|+2\|f\|_\infty\int_{|z|>r}p_\epsilon(z)\,dz.
+\end{align*}
+First choose $r$ by continuity, then send $\epsilon$ to zero. For uniform continuity the estimate is uniform in $x$. The Gaussian satisfies the tail condition by $z=\sqrt h\,w$; the Poisson kernel satisfies it by $z=yw$. Even reflection of continuous half-space data gives the corresponding Neumann result. Singular power data require an additional estimate: on a compact set separated from the origin, the contribution from a small ball about the singularity is bounded by $C y\int_{|w|<r}|w|^{-\alpha}dw$ for the Poisson kernel, which tends to zero if $\alpha<d$. For the Gaussian it is bounded by $Ch^{-N/2}e^{-c/h}\int_{|w|<r}|w|^{-\alpha}dw$. Away from the ball the data are bounded. This justifies the boundary and initial limits used for harmonic profiles.
+\begin{workedexample}{Gaussian approximation}
+In one dimension $g_h*g_a=g_{h+a}$ for $a,h>0$, by completing the square in the convolution integral. Thus $g_h*g_a\to g_a$ pointwise as $h\downarrow0$, illustrating approximation of a fixed continuous datum.
+\end{workedexample}
+
+\section{Smooth cutoffs}\label{sec:cutoffs}
+Set $a(t)=e^{-1/t}$ for $t>0$ and $a(t)=0$ otherwise. All derivatives vanish at zero because exponential decay dominates every power of $1/t$. Then $\chi(t)=a(t-1)/(a(t-1)+a(2-t))$ is smooth, zero for $t\le1$ and one for $t\ge2$. For $\eta_\epsilon(x)=\chi(|x|/\epsilon)$, the chain rule gives $|\nabla\eta_\epsilon|\le\|\chi'\|_\infty/\epsilon$. For smooth compactly supported $\phi$,
+\[\|\nabla((1-\eta_\epsilon)\phi)\|_2^2\le C(\epsilon^N+\epsilon^{N-2}),\quad \int_{|z|<2\epsilon}|z|^{-1}|\phi(z,0)|^2dz\le C\int_0^{2\epsilon}r^{N-3}dr.\]
+Both vanish for $N\ge3$. This is the approximation needed in the ground-state proof. The product $\chi(2R|x|)[1-\chi(|x|/R)]$ gives the annular cutoff of Chapter~\ref{sec:kato}.

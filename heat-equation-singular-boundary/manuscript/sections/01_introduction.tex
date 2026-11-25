@@ -1,0 +1,95 @@
+
+\chapter{Introduction}\label{ch:intro}
+\section{Background and formulation}
+Diffusion smooths spatial variations, but a sufficiently strong singular boundary interaction can prevent the existence of a finite positive solution. The distinction between diffusion and boundary amplification is quantified by a sharp inequality, and the location of the singularity may itself vary with time.
+
+The classical interior Hardy potential $|x|^{-2}$ competes with diffusion at the same parabolic scale. Baras and Goldstein's 1984 study is a historical starting point for this question, as discussed in \cite{ChernEtAl}. A boundary interaction instead uses $|x'|^{-1}$: the boundary has one fewer dimension and the normal derivative has order one. The stationary boundary result of \cite{IshigeIshiwata} identifies a sharp threshold; a later account \cite{HariyaHasegawa} also describes its stationary solvability dichotomy. The moving interior problem in \cite{ChernEtAl} motivates asking the corresponding boundary question, but does not establish it. We use the term research gap for this difference in the problems, not as a claim that no other publication addresses it.
+
+Let $N\geq3$, let $\Hp=\{x=(x',x_N)\in\R^N:x_N>0\}$, and let $\xi:[0,T]\to\bd$ be a curve. We study
+\begin{equation}\label{eq:problem}
+\begin{cases}
+\partial_tu=\Delta u &\text{in }\Hp\times(0,T),\\
+\partial_\nu u=\dfrac{\lambda}{|x-\xi(t)|}u
+&\text{on }(\bd\setminus\{\xi(t)\})\times(0,T),\\
+u(x,0)=u_0(x)\geq0 &\text{in }\Hp,
+\end{cases}
+\end{equation}
+where $\partial_\nu=-\partial_{x_N}$ is the outward normal derivative, $\lambda>0$, and $u_0$ is nontrivial and compactly supported.
+
+\begin{questionbox}{Central research question}
+Does the critical solvability threshold for the heat equation with a stationary singular boundary potential remain unchanged when the singularity moves along the boundary?
+\end{questionbox}
+
+\section{Research objectives}
+The first objective is to identify the optimal boundary energy constant. The second is to understand how motion affects the integral equation. The third is to construct a solution at and below the constant and transfer stationary nonexistence above it. These objectives separate the elliptic inequality from the parabolic solvability question. Chapter~\ref{sec:kato} addresses the first objective through the sharp constant and harmonic ground state; Chapter~\ref{sec:moving} addresses the second through the moving frame; Chapters~\ref{sec:subcritical} and \ref{sec:supercritical} address the third through distinct comparison arguments. The numerical work tests mechanisms for bounded regularizations, not the theorem itself.
+\section{Main results}\label{sec:mainresults}
+The precise results that guide this work are stated here, before we develop the analytical machinery. The solution concept is the finite positive Neumann-kernel integral solution defined in Section~\ref{sec:prelim}; in particular, the boundary source integral must be finite.
+
+\begin{theorembox}{Main theorem --- the sharp threshold in dimensions $N\ge3$}
+\textbf{Assumptions.}
+\begin{itemize}
+\item $N\ge3$, $T>0$;
+\item $\xi\in C([0,T];\bd)$;
+\item $u_0\in C_c(\overline\Hp)$, $u_0\ge0$, $u_0\not\equiv0$.
+\end{itemize}
+Define
+\[
+\lambda_N=2\frac{\Gamma(N/4)^2}{\Gamma((N-2)/4)^2},\qquad
+\omega(h)=\sup_{0<t-s\le h}\frac{|\xi(t)-\xi(s)|}{\sqrt{t-s}},
+\]
+where the supremum is over $s,t\in[0,T]$.
+\textbf{Conclusions.}
+\begin{enumerate}[label=(\roman*)]
+\item If $0<\lambda\le\lambda_N$, a global minimal nonnegative integral solution exists on $[0,T]$, continuous off the moving singular graph, with $\|u(t)\|_2\le\|u_0\|_2$ and $u(t)\to u_0$ in $L^2$ as $t\downarrow0$.
+\item If $0<\lambda<\lambda_N$, additionally
+\[\|u(t)\|_2^2+2(1-\lambda/\lambda_N)\int_0^t\|\nabla u(s)\|_2^2ds\le\|u_0\|_2^2.\]
+\item If $\lambda>\lambda_N$ and $\omega(h)\to0$ as $h\downarrow0$, no finite nonnegative integral solution exists on any positive initial interval. In particular this holds for H\"older exponent $\gamma>1/2$.
+\end{enumerate}
+The existence proof is in Chapter~\ref{ch:energy}; nonexistence is proved in Chapters~\ref{sec:supercritical} and \ref{ch:extensions}. The theorem does not classify all supercritical continuous trajectories.
+\end{theorembox}
+
+\begin{insightbox}{Why the constant matters}
+The same number $\lambda_N$ emerges from an optimal boundary energy inequality. It is the threshold against which the strength $\lambda$ of the boundary interaction is compared. The energy inequality and local estimates prove existence; lower heat-kernel comparison proves nonexistence.
+\end{insightbox}
+
+\section{Why we work in dimensions $N\ge3$}\label{sec:dimensiontwo}
+The dimension restriction has mathematical content. In two dimensions the boundary is one-dimensional, and the coefficient $|x-\xi(t)|^{-1}$ is not locally integrable along it. This creates an obstruction to finite positive integral solutions. Rather than invoking a solution concept before defining it, we give the precise statement and proof in Proposition~\ref{prop:dimensiontwo}, immediately after the integral-solution definition in Section~\ref{sec:prelim}. For $N=1$, the displayed boundary coefficient is not defined as a finite function at the sole boundary point, so the same formulation does not directly apply.
+
+A complementary question concerns mechanism: \emph{which analytical properties preserve, or obstruct the preservation of, the stationary threshold under motion?}
+
+For a fixed singularity, the boundary Kato inequality determines the optimal coupling constant. The stationary boundary problem was investigated by Ishige and Ishiwata \cite{IshigeIshiwata}; moving \emph{interior} Hardy potentials were investigated by Chern, Hwang, Takahashi and Yanagida \cite{ChernEtAl}. The moving \emph{boundary} setting combines features of both, but their theorems should not be conflated.
+
+Existence requires only continuity of $\xi$. The stronger displacement condition is used for nonexistence and quantitative weighted estimates, not for the energy construction.
+
+\begin{insightbox}{Why the trajectory exponent matters}
+If $|\xi(t)-\xi(s)|\leq C_\xi|t-s|^\gamma$, the displacement over a time interval of length $h$ is $O(h^\gamma)$, while diffusion has spatial scale $O(h^{1/2})$. Thus $\gamma>1/2$ means that short-time motion is smaller than the diffusion scale. This scale comparison motivates the Gaussian estimates developed below; it is not, by itself, a proof of existence.
+\end{insightbox}
+
+\section{A reader's roadmap to the main theorem}\label{sec:roadmap}
+Figure~\ref{fig:classification} summarizes the proved regions. The horizontal axis is coupling; the rows distinguish trajectory classes, not a numerical measure of roughness.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+\fill[DeepTeal!15] (0,0) rectangle (4,4);
+\fill[red!12] (4,2) rectangle (8,4);
+\fill[gray!12] (4,0) rectangle (8,2);
+\draw[thick,DeepTeal] (4,0)--(4,4);
+\draw (0,0) rectangle (8,4);\draw[dashed] (0,2)--(8,2);
+\node[align=center] at (2,3) {Existence\\energy method};
+\node[align=center] at (2,1) {Existence\\energy method};
+\node[align=center] at (6,3) {Nonexistence\\lower comparison};
+\node[align=center] at (6,1) {Not fully classified\\partial criteria known};
+\node[anchor=east,align=right] at (-.15,3) {$\omega(h)\to0$};
+\node[anchor=east,align=right] at (-.15,1) {Other continuous\\trajectories};
+\node[below] at (0,0) {$0$};\node[below,DeepTeal] at (4,0) {$\lambda_N$ (included)};\node[below] at (8,0) {$\lambda$};
+\end{tikzpicture}
+\caption{Solvability for nonnegative nontrivial compact continuous data. The teal line belongs to existence. The lower-right region is not fully classified; the sufficient half-H\"older nonexistence criterion is given in Chapter~\ref{ch:extensions}.}\label{fig:classification}
+\end{figure}
+\begin{insightbox}{Two complementary methods}
+The energy proof preserves the sharp constant and establishes existence at equality. The upper Gaussian comparison gives additional weighted bounds under stronger motion assumptions. The lower Gaussian comparison transfers stationary divergence above the threshold.
+\end{insightbox}
+
+\section{Related work and organization}
+The stationary boundary problem of Ishige and Ishiwata \cite{IshigeIshiwata} supplies the relevant stationary comparison result. The dynamic Hardy problem of Chern et al. \cite{ChernEtAl} concerns an interior inverse-square coefficient rather than a boundary inverse-distance coefficient. Both interactions have the scaling of the heat equation, but their solution concepts and critical constants are different. The present approach uses the boundary harmonic extension to obtain the constant, then uses heat-kernel comparison to handle motion. An independent regularized divergence argument is given in Appendix~\ref{app:divergence}.
+
+Chapter~\ref{sec:prelim} develops the analytical language. Chapter~\ref{sec:kato} derives the sharp constant. Chapter~\ref{sec:moving} explains the moving-frame mechanism. Chapter~\ref{ch:energy} proves existence including equality; Chapters~\ref{sec:subcritical} and \ref{sec:supercritical} develop the complementary strict-regime comparisons. Chapter~\ref{app:numerical} examines regularized dynamics, and the final chapter summarizes limitations and open questions. Appendix~\ref{app:probability} provides a complementary stochastic interpretation.

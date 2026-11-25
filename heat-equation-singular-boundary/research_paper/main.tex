@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{amsart}
+\usepackage[margin=34mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,graphicx,tikz,hyperref,microtype}
+\usetikzlibrary{patterns}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hp}{\R^N_+}
+\newcommand{\bd}{\partial\Hp}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lamN}{\lambda_N}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}[section]
+\numberwithin{equation}{section}
+\title[Heat equation with a dynamical singular potential]{Heat Equation with a Dynamical Singular Potential on the Boundary}
+\author{Um Chanpiset}
+\date{Private review draft, version 1.0}
+\subjclass[2020]{35K05, 35K20, 35A01, 35A02}
+\keywords{Heat equation, singular Robin boundary condition, Kato inequality, moving singularity, critical coupling}
+\begin{document}
+\begin{abstract}
+We consider the heat equation in a half-space with an attractive Robin coefficient singular at a moving boundary point. For nonnegative compactly supported continuous initial data and continuous trajectories, we construct a global minimal integral solution at and below the optimal Kato constant. The argument uses bounded Robin approximations, a translation-invariant energy estimate, local boundedness and a localized heat representation. For trajectories whose normalized parabolic displacement vanishes uniformly at small time scales, a lower Gaussian comparison transfers stationary supercritical divergence to the moving problem. A complementary upper comparison with singular harmonic functions gives weighted uniqueness and upper singularity bounds in the strictly subcritical regime. Quantitative criteria for half-H\"older trajectories, monotone approximation and time-dependent coupling are also considered. The results concern integral solutions; unrestricted uniqueness and sharp critical singularity asymptotics are not asserted.
+\end{abstract}
+\maketitle
+\section{Introduction and main results}
+Let $H=\Hp=\{x=(x',x_N)\in\R^N:x_N>0\}$, $N\ge3$, and let $\nu=-e_N$ denote the outward unit normal. We study
+\begin{equation}\label{P}
+\begin{cases}u_t=\Delta u &\text{in }H\times(0,T),\\
+\partial_\nu u=\lambda |x-\xi(t)|^{-1}u &\text{on }\bd\setminus\{\xi(t)\},\ 0<t<T,\\
+u(x,0)=f(x)&\text{in }H.
+\end{cases}
+\end{equation}
+Here $T>0$, $\lambda>0$, $\xi\in C([0,T];\bd)$ and $0\le f\in C_c(\overline H)$, $f\not\equiv0$. The stationary boundary problem was studied by Ishige and Ishiwata \cite{IshigeIshiwata}, who identified the optimal Kato constant as the threshold and included equality in their existence theorem. The related moving interior problem with an inverse-square potential was studied by Chern, Hwang, Takahashi and Yanagida \cite{ChernEtAl}, building on the stationary Hardy problem of Baras and Goldstein \cite{Baras}. Their strict subcritical and supercritical results use Gaussian comparisons and radial heat equations. The present problem was considered in the author's master's thesis \cite{Um}. Here we develop an energy construction that avoids a loss of coupling in the moving-frame comparison, and retain the latter comparison for quantitative bounds and nonexistence. No claim of priority over all subsequent literature is made.
+
+Write $g_t(z)=(4\pi t)^{-N/2}\exp(-|z|^2/(4t))$, $y^*=(y',-y_N)$ and
+\begin{equation}G(x,y,t)=g_t(x-y)+g_t(x-y^*),\qquad P_tf(x)=\int_H G(x,y,t)f(y)\,dy.\end{equation}
+Let $\mathcal D_\xi=\{(x,t)\in\overline H\times[0,T]:x\ne\xi(t)\}$.
+\begin{definition} A nonnegative integral solution is a finite continuous function on $\mathcal D_\xi$ with $u(x,0)=f(x)$ there, satisfying for $x\in H$, $0<t\le T$,
+\begin{equation}\label{mild}u(x,t)=P_tf(x)+\lambda\int_0^t\int_{\bd}G(x,y,t-s)\frac{u(y,s)}{|y-\xi(s)|}\,d\sigma(y)ds.\end{equation}
+A solution is minimal if it is pointwise no larger than every other nonnegative integral solution with the same data. Values on the singular graph are immaterial in the integrals.
+\end{definition}
+The sharp Kato constant is
+\begin{equation}\label{constant}\lambda_N=2\frac{\Gamma(N/4)^2}{\Gamma((N-2)/4)^2}.\end{equation}
+For $h>0$ put $\omega(h)=\sup_{0\le s<t\le T,\ t-s\le h}|\xi(t)-\xi(s)|/\sqrt{t-s}$. We use the additional condition
+\begin{equation}\label{modulus}\lim_{h\downarrow0}\omega(h)=0.\end{equation}
+In particular, every uniformly H\"older trajectory of exponent greater than $1/2$ satisfies \eqref{modulus}.
+\begin{theorem}[Existence]\label{thm:exist} If $0<\lambda\le\lambda_N$, there exists a minimal nonnegative integral solution on $[0,T]$. It is positive at positive times and satisfies
+\begin{equation}\|u(t)\|_2^2+2(1-\lambda/\lambda_N)\int_0^t\|\nabla u(s)\|_2^2ds\le\|f\|_2^2,\end{equation}
+where the gradient term is omitted at equality. Moreover $u(t)\to f$ in $L^2(H)$ as $t\downarrow0$. No condition \eqref{modulus} is required.
+\end{theorem}
+\begin{theorem}[Nonexistence]\label{thm:non} If $\lambda>\lambda_N$ and \eqref{modulus} holds, there is no nonnegative integral solution on any positive initial time interval.\end{theorem}
+For $0<\alpha<N-2$ define
+\begin{equation}\mathcal C_N(\alpha)=2\frac{\Gamma((N-1-\alpha)/2)\Gamma((\alpha+1)/2)}{\Gamma(\alpha/2)\Gamma((N-2-\alpha)/2)}.\end{equation}
+For $0<\lambda<\lambda_N$ let $\alpha_-(\lambda)$ be the smaller of the two roots of $\mathcal C_N(\alpha)=\lambda$.
+\begin{theorem}[Upper bound]\label{thm:upper} Assume $0<\lambda<\lambda_N$ and \eqref{modulus}. For every $\varepsilon>0$ the minimal solution satisfies $u(x,t)\le C_{\varepsilon,T}|x-\xi(t)|^{-\alpha_-(\lambda)-\varepsilon}$ whenever $0<|x-\xi(t)|\le1$, $0\le t\le T$.\end{theorem}
+\begin{theorem}[Weighted uniqueness]\label{thm:unique} Under the assumptions of Theorem~\ref{thm:upper}, fix $\alpha\in(\alpha_-(\lambda),(N-2)/2)$. There is exactly one nonnegative integral solution in the class $\sup_{\mathcal D_\xi}|x-\xi(t)|^\alpha u(x,t)<\infty$.\end{theorem}
+\begin{corollary} Under \eqref{modulus}, a nonnegative integral solution exists if and only if $\lambda\le\lambda_N$.\end{corollary}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,scale=.88,transform shape]
+\fill[gray!15] (0,0) rectangle (4,3);\fill[pattern=north east lines,pattern color=gray] (4,1.5) rectangle (8,3);
+\draw (0,0) rectangle (8,3);\draw[dashed] (0,1.5)--(8,1.5);\draw[very thick] (4,0)--(4,3);
+\node at (2,2.25){Existence};\node at (2,.75){Existence};\node[fill=white] at (6,2.25){Nonexistence};\node[align=center] at (6,.75){Not fully classified};
+\node[left] at (0,2.25){$\omega(h)\to0$};\node[left,align=right] at (0,.75){Other continuous\\trajectories};\node[below] at (0,0){$0$};\node[below] at (4,0){$\lambda_N$};\node[below] at (8,0){$\lambda$};
+\end{tikzpicture}
+\caption{Solvability regions. The critical line belongs to the existence region. Additional sufficient criteria in the lower right region are given in Section~\ref{ch:extensions}.}
+\end{figure}
+\section{Preliminaries}
+The Neumann kernel is positive, has volume mass one, satisfies the semigroup identity (also for boundary source points by reflection), and has boundary mass $\int_{\bd}G(x,y,t)d\sigma(y)=(\pi t)^{-1/2}e^{-x_N^2/(4t)}$. These identities follow by Gaussian integration. For any solution, Fatou's lemma extends \eqref{mild} to the inequality $u\ge P_tf+Au$ on the nonsingular boundary, where $A$ is the positive boundary integral operator in \eqref{mild}. Positive iteration is therefore valid both in the interior and on that boundary.
+\begin{lemma}[Kato inequality]\label{kato} For $w\in H^1(H)$ and $a\in\bd$,
+\[\lambda_N\int_{\bd}\frac{|w|^2}{|y-a|}d\sigma\le\int_H|\nabla w|^2.\]
+The constant is optimal.\end{lemma}
+\begin{proof} The sharp inequality for smooth compactly supported functions at $a=0$ is the Kato inequality used in \cite{IshigeIshiwata}. Translation gives the general center. Density by reflection and mollification, convergence of Sobolev traces in $L^2$ and Fatou's lemma give the extension to $H^1$. Optimality persists because the original test class is included.\end{proof}
+\begin{lemma}[Harmonic powers]\label{harmonic} Let $0<\alpha<N-2$, $d=N-1$, and $H_\alpha(x',y)=P_y^{\rm Pois}*|\cdot|^{-\alpha}(x')$, where $P_y^{\rm Pois}$ is the half-space Poisson kernel of mass one. Then $H_\alpha$ is positive, harmonic, homogeneous of degree $-\alpha$, smooth off the origin up to the boundary, and
+\[c|x|^{-\alpha}\le H_\alpha(x)\le C|x|^{-\alpha},\qquad \partial_\nu H_\alpha=\mathcal C_N(\alpha)|x'|^{-1}H_\alpha.\]
+Moreover, with $\mu=\mathcal C_N(\alpha)$,
+\begin{equation}\label{eq:hidentity}H_\alpha=P_tH_\alpha+\mu\int_0^t\int_{\bd}G(\cdot,y,t-s)|y|^{-1}H_\alpha(y)d\sigma ds.\end{equation}
+\end{lemma}
+\begin{proof} The Poisson kernel is $\Gamma((d+1)/2)\pi^{-(d+1)/2}y/(|x'|^2+y^2)^{(d+1)/2}$. Scaling gives homogeneity and positivity on the compact unit hemisphere gives the two-sided bounds. The Fourier transform convention $\widehat f(\zeta)=\int e^{-ix'\cdot\zeta}f(x')dx'$ gives
+\[\widehat{|x'|^{-\alpha}}=2^{d-\alpha}\pi^{d/2}\frac{\Gamma((d-\alpha)/2)}{\Gamma(\alpha/2)}|\zeta|^{\alpha-d}.\]
+This follows from the Gaussian integral representation
+\[r^{-\alpha}=\Gamma(\alpha/2)^{-1}\int_0^\infty s^{\alpha/2-1}e^{-sr^2}ds,\]
+tested against Schwartz functions. The multiplier of the Poisson extension is $e^{-y|\zeta|}$; multiplication by $|\zeta|$ and division by the constant for $\alpha+1$ give the asserted normal derivative away from zero. Local smoothness up to the boundary follows by splitting the boundary datum into a smooth compactly supported part near the evaluation point and a separated remainder, for which derivatives of the Poisson kernel are integrable. For \eqref{eq:hidentity}, apply Green's identity with $G(x,\cdot,t-s)$ on a half-annulus of radii $\epsilon,R$, for $0<s<t-\eta$. The inner spherical terms are $O(\epsilon^{N-\alpha-2})$, by homogeneity of $H_\alpha$ and its gradient; outer terms vanish by Gaussian decay. The planar term is $\mu H_\alpha/|y|$. The density $|y|^{-\alpha-1}$ is locally integrable on the boundary since $\alpha<N-2$. For $x\ne0$, its convolution near $s=t$ is bounded by $C(t-s)^{-1/2}$ on the region separated from zero, and by $C(t-s)^{-N/2}e^{-c/(t-s)}$ near zero. Thus passage to $\eta=0$ is justified and the terminal convolution tends to $H_\alpha(x)$. The same estimates locally uniformly away from zero justify the boundary limit.\end{proof}
+Put $m=N-2$ and $F(a)=\log\Gamma((a+1)/2)-\log\Gamma(a/2)$. Then $\log\mathcal C_N(a)=\log2+F(a)+F(m-a)$. The trigamma series $\psi'(x)=\sum_{j\ge0}(x+j)^{-2}$ gives $F''(a)<0$. Symmetry, strict concavity and the zero endpoint limits imply that the maximum is attained at $m/2$, equals \eqref{constant}, and each subcritical level has exactly two roots.
+\input{energy}
+\section{Gaussian comparison and nonexistence}\label{sec:subcritical}
+In moving coordinates $U(x,t)=u(x+\xi(t),t)$, the kernel is $K_\xi(x,y;t,s)=G(x+\xi(t),y+\xi(s),t-s)$ and the initial datum is $f_0(x)=f(x+\xi(0))$. The integral identity becomes
+\[U(x,t)=\int_H K_\xi(x,y;t,0)f_0(y)dy+\lambda\int_0^t\int_{\bd}K_\xi(x,y;t,s)|y|^{-1}U(y,s)d\sigma ds.\]
+\begin{lemma}\label{lem:gauss} For $0<t-s\le\tau$, $0<\delta<1$, and finite $M=\omega(\tau)$,
+\[c_-G(x,y,D_-(t-s))\le K_\xi(x,y;t,s)\le c_+G(x,y,D_+(t-s)),\]
+where $D_\pm=(1\mp\delta)^{-1}$ and
+\[c_+=(1-\delta)^{-N/2}e^{(1-\delta)M^2/(4\delta)},\qquad c_-=(1+\delta)^{-N/2}e^{-(1+\delta)M^2/(4\delta)}.\]
+The lower bound also holds for any $\delta>0$.\end{lemma}
+\begin{proof} Put $a=\xi(t)-\xi(s)$, $h=t-s$. Apply $(1-\delta)|z|^2-(1-\delta)|a|^2/\delta\le|z+a|^2\le(1+\delta)|z|^2+(1+\delta)|a|^2/\delta$ to both Gaussian terms, noting that reflection commutes with tangential translation. Divide by $4h$, use $|a|^2/h\le M^2$, and compare the Gaussian normalizations.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:non}] Choose $\delta$ and then $\tau$ small so that $\mu=c_-\lambda/D_->\lambda_N$. This is possible by \eqref{modulus}. Suppose $U$ is a solution. Define $B=\int_H K_\xi(x,y;t,0)f_0(y)dy$, $\mathcal A$ the moving boundary operator, and $U_0=B$, $U_{j+1}=B+\mathcal AU_j$. Positivity and the boundary Fatou inequality give $U\ge U_j$. Define $v_0=P_rf_0$ and $v_{j+1}=v_0+\mu\int_0^r\int_{\bd}G(x,y,r-q)|y|^{-1}v_j(y,q)d\sigma dq$. Induction gives $U_j(x,t)\ge c_-v_j(x,D_-t)$: the initial step is the kernel lower bound, and the boundary term at the next step is bounded below by
+\[c_-^2\lambda\int_0^t\int_{\bd}G(x,y,D_-(t-s))|y|^{-1}v_j(y,D_-s)d\sigma ds.\]
+The substitution $q=D_-s$ gives precisely $c_-$ times the stationary boundary term. For any bounded regularization $V_m=\mu/(|y|^2+m^{-2})^{1/2}$, the stationary iterates dominate its bounded-coefficient iterates, whose limit is the regularized solution $w_m$. Thus $U(x,t)\ge c_-w_m(x,D_-t)$ for every $m$. The stationary divergence theorem of Ishige--Ishiwata \cite[Theorem 1.1(ii)]{IshigeIshiwata} applies after restriction to a sufficiently large half-ball with zero spherical data and a nonzero smooth interior datum dominated by $f_0$. Such a datum exists by continuity. The killed Neumann kernel is dominated by the full kernel by reflection and the Dirichlet maximum principle, so the half-ball regularizations are bounded above by $w_m$. Their divergence contradicts finiteness of $U$. Alternatively, Appendix~\ref{app:divergence} proves directly that $w_m(x,r)\uparrow\infty$ for every interior $x$ and $r>0$.\end{proof}
+\input{further}
+\subsection{Dimension two}
+For $N=2$ and any continuous trajectory, no nonnegative integral solution exists for $\lambda>0$. Indeed $u(y,s)\ge P_sf(y)>0$ on the nonsingular boundary. For fixed interior $x$ and $0<a<b<t$, the product $G(x,y,t-s)P_sf(y)$ has a positive minimum on the compact set $a\le s\le b$, $|y-\xi(s)|\le1$. The boundary term in \eqref{mild} is therefore bounded below by a positive multiple of $\int_a^b\int_{0<|y-\xi(s)|<1}|y-\xi(s)|^{-1}d\sigma ds=\infty$, a contradiction.
+\section{Concluding remarks}
+The energy method establishes existence at the critical coupling without differentiating the trajectory. The comparison method gives a complete coupling classification under \eqref{modulus}, but does not determine the supercritical regime for arbitrary continuous trajectories. The critical spatial profile, sharp lower bounds, unrestricted uniqueness, stability under general trajectory approximation and sharp thresholds for singular initial data remain open in this treatment. The integral formulation is the scope of the results; a classical Robin condition with stronger regularity is not asserted at the singular graph.
+\appendix
+\input{divergence}
+\begin{thebibliography}{9}
+\bibitem{Baras} P. Baras and J. A. Goldstein, The heat equation with a singular potential, Trans. Amer. Math. Soc. \textbf{284} (1984), 121--139.
+\bibitem{Brezis} H. Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations, Springer, 2011.
+\bibitem{ChernEtAl} J.-L. Chern, G. Hwang, J. Takahashi and E. Yanagida, Existence of solutions for the heat equation with a dynamic Hardy term, J. Evol. Equ. \textbf{21} (2021), 2141--2165.
+\bibitem{Davies} E. B. Davies, Heat Kernels and Spectral Theory, Cambridge University Press, 1989.
+\bibitem{IshigeIshiwata} K. Ishige and M. Ishiwata, Heat equation with a singular potential on the boundary and the Kato inequality, J. Anal. Math. \textbf{118} (2012), 161--176.
+\bibitem{Lions} J.-L. Lions, \`Equations diff\'erentielles op\'erationnelles et probl\`emes aux limites, Springer, 1961.
+\bibitem{Um} Um Chanpiset, Heat Equation with a Dynamical Singular Potential on the Boundary, master's thesis, University of Tokyo, 2022.
+\end{thebibliography}
+\end{document}

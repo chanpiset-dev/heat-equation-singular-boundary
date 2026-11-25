@@ -1,0 +1,21 @@
+# Review progress (not started)
+
+- [ ] Inventory all statements and dependencies; compile baseline.
+- [ ] Verify solution definitions, domains, traces, signs and quantifiers.
+- [ ] Reconstruct sharp Kato inequality, constant, sharpness and harmonic profiles.
+- [ ] Audit bounded Robin regularizations, weak formulations, positivity and monotonicity.
+- [ ] Reconstruct critical/subcritical energy estimates; no global gradient control at equality.
+- [ ] Verify local cutoff energy estimates, Moser iteration, uniform boundedness and boundary equicontinuity for continuous trajectories.
+- [ ] Verify strong L2 and local initial traces, monotone passage in Duhamel, finiteness and minimality.
+- [ ] Recalculate moving-frame Gaussian comparisons and effective coupling including time rescaling.
+- [ ] Verify stationary divergence theorem and moving supercritical comparison; audit spectral proof.
+- [ ] Verify characteristic roots, weighted barriers, upper bounds, continuation and weighted uniqueness.
+- [ ] Audit borderline motion, time-dependent coupling, regularization independence and dimension two.
+- [ ] Audit probabilistic normalization, reflection, local time and time-dependent Feynman–Kac.
+- [ ] Check every proof for hidden assumptions, circularity, invalid limit exchanges, trace identification, constants and scaling.
+- [ ] Read original thesis and reference papers; verify theorem numbers, assumptions, bibliography and novelty limits.
+- [ ] Replace verbal shortcuts with precise formulations, indented conditions and justified derivations.
+- [ ] Review worked examples, symbols, figures, classification diagram and numerical reproducibility.
+- [ ] Update abstract, main results and open questions consistently; preserve cover and typography.
+- [ ] Perform adversarial second proof audit; compile and visually inspect every page.
+- [ ] Deliver V3.6 PDF and source ZIP, verification, issues, revision, dependency and literature reports; disclose remaining gaps.

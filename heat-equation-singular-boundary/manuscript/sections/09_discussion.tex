@@ -1,0 +1,19 @@
+\chapter{Conclusion and open problems}
+\section{Established results}
+For $N\ge3$, $0\not\equiv f\in C_c(\overline\Hp)$, $f\ge0$, and $\xi\in C([0,T];\bd)$, the results of Chapter~\ref{ch:energy} give
+\[
+0<\lambda\le\lambda_N\implies \exists\ u\text{ minimal integral solution},\qquad \sup_{0\le t\le T}\|u(t)\|_2\le\|f\|_2.
+\]
+For $\lambda>\lambda_N$, the condition $\omega(h)\to0$ implies nonexistence (Chapters~\ref{sec:supercritical} and \ref{ch:extensions}). Thus the coupling classification is complete for that trajectory class, including equality. For arbitrary continuous trajectories only the existence region is fully classified here. The strict subcritical energy bound also gives $u\in L^2(0,T;H^1)$; this conclusion is not asserted at equality.
+
+Under the stronger displacement condition and strict subcriticality, the weighted construction gives, for every $\varepsilon>0$, a constant $C_{T,\varepsilon}$ such that
+\[
+u(x,t)\le C_{T,\varepsilon}|x-\xi(t)|^{-\alpha_-(\lambda)-\varepsilon},\quad 0<|x-\xi(t)|\le1,\quad 0<t\le T.
+\]
+Uniqueness is proved within the specified harmonic weighted class, not among all integral solutions. The numerical experiments concern bounded regularizations in a finite box and do not establish the singular limit.
+\section{Open problems}
+\paragraph{Rough supercritical trajectories.} For $\lambda>\lambda_N$ and continuous $\xi$ with $\limsup_{h\downarrow0}\omega(h)>0$, determine which trajectories admit finite integral solutions. The sufficient small half-H\"older condition in Chapter~\ref{ch:extensions} is not a necessary condition.
+\paragraph{Critical profile.} At $\lambda=\lambda_N$, determine whether $u(x,t)$ is comparable to $H_{(N-2)/2}(x-\xi(t))$ near the singularity, or whether logarithmic corrections are necessary. Existence does not determine this profile.
+\paragraph{Lower estimates.} For strict subcritical coupling and regular trajectories, investigate whether for every $\varepsilon>0$ and $0<\tau<T$ there exist $c,r>0$ with $u(x,t)\ge c|x-\xi(t)|^{-\alpha_-+\varepsilon}$ for $0<|x-\xi(t)|<r$ and $\tau\le t\le T$.
+\paragraph{Uniqueness and data.} Determine uniqueness without the harmonic weighted bound and the largest admissible class of singular initial data, in particular whether the candidate integrability threshold $k<N-\alpha_-$ for $f\asymp |x-\xi(0)|^{-k}$ is a solvability threshold. The present proof assumes compact continuous data; no sharp singular-data threshold is claimed.
+\paragraph{Stability and geometry.} Investigate convergence of minimal solutions for uniformly convergent trajectories, multiple moving singularities, and curved boundaries. The exact translated Kato inequality used here depends on the half-space geometry.

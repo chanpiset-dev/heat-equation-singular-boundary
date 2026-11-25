@@ -1,0 +1,18 @@
+\section{Stationary divergence}\label{app:divergence}
+The original proof in \cite[Sections 2--3]{IshigeIshiwata} uses localized variational estimates and logarithmic testing. Here we give a different proof of the regularized divergence needed in our argument. It uses the spectral theorem for self-adjoint operators (see \cite{Davies,Brezis}).
+\subsection{Bounded Robin semigroups}
+For bounded nonnegative $V$ on the boundary, the form $q_V=\int|\nabla f|^2-\int V|f|^2$ on $H^1(\Hp)$ is closed and bounded below. Indeed, integrating $-\partial_{x_N}|f|^2$ along vertical rays and applying Cauchy--Schwarz gives $\|f|_{\bd}\|_2^2\le 2\|f\|_2\|\partial_N f\|_2\le \epsilon\|\nabla f\|_2^2+\epsilon^{-1}\|f\|_2^2$. Density extends this estimate to $H^1$. Choosing $\epsilon\|V\|_\infty<1$ proves equivalence of the shifted form norm with the Sobolev norm. The closed-form representation theorem gives a self-adjoint operator $A_V$ and semigroup $S_V(t)=e^{-tA_V}$. Integration by parts identifies the Robin condition $\partial_\nu f=Vf$. For bounded smooth $V$, the identification in Section~\ref{ch:energy} identifies this semigroup with the regularized solution for compact continuous data. Positivity and domination of free heat flow follow from the positive integral iteration. In detail, the boundary mass of $G$ is at most $(\pi t)^{-1/2}$; the $j$-fold time convolution applied to a bounded function is bounded by $\|V\|_\infty^j t^{j/2}/\Gamma(1+j/2)$. This follows by the Beta integral, and the series converges by separating even and odd indices. The same estimate on differences proves uniqueness among bounded solutions. These facts justify using the semigroup for smooth bounded approximations.
+\subsection{Variational blow-up}
+Fix $\mu>\lambda_N$. Sharpness supplies a smooth compactly supported test function $\phi$ with $q_{\mu/|z|}[\phi]=-a<0$ and $\|\phi\|_2=1$. We may take it nonnegative: taking absolute values preserves the form, and smooth approximation in $H^1$ preserves the strict inequality by Kato's bound. Set $\phi_\epsilon(x)=\epsilon^{-N/2}\phi(x/\epsilon)$. Changing variables gives $q_{\mu/|z|}[\phi_\epsilon]=-a\epsilon^{-2}$. For $V_m(z)=\mu/(|z|^2+m^{-2})^{1/2}$, monotone convergence gives, for each fixed $\epsilon$, $q_{V_m}[\phi_\epsilon]\le-a/(2\epsilon^2)$ for all sufficiently large $m$.
+
+The spectral theorem assigns to the unit vector $\phi_\epsilon$ a probability measure $\rho$ on the spectrum of $A_{V_m}$, with first moment equal to its form energy. Jensen's inequality for the convex exponential yields
+\[
+\langle\phi_\epsilon,S_{V_m}(h)\phi_\epsilon\rangle
+=\int e^{-h\ell}\,d\rho(\ell)\ge e^{-h q_{V_m}[\phi_\epsilon]}\ge e^{ha/(2\epsilon^2)}.
+\]
+Fix any $t>0$ and set $b=h=t/3$. Free heat flow of the nonzero datum $f$ has a strictly positive minimum $c$ on a fixed closed half-ball containing the supports of all $\phi_\epsilon$ for $0<\epsilon\le1$. Thus $S_{V_m}(b)f\ge c\epsilon^{N/2}\phi_\epsilon/\|\phi\|_\infty$. At any fixed interior point $x$, the free kernel $G(x,y,b)$ has a positive minimum $c_x$ on that same half-ball. Positivity, the semigroup identity and domination of free flow imply
+\begin{align*}
+ S_{V_m}(t)f(x)&\ge \frac{cc_x\epsilon^{N/2}}{\|\phi\|_\infty}\int_{\operatorname{supp}\phi_\epsilon}S_{V_m}(h)\phi_\epsilon(y)\,dy\\
+ &\ge \frac{cc_x\epsilon^N}{\|\phi\|_\infty^2}e^{ha/(2\epsilon^2)}.
+\end{align*}
+The last inequality uses $\phi_\epsilon\le\epsilon^{-N/2}\|\phi\|_\infty$. For each $\epsilon$ the bound holds for all sufficiently large $m$; sending first $m$ and then $\epsilon^{-1}$ to infinity proves complete divergence. The exponential beats the polynomial prefactor. This proves the full half-space regularized obstruction without a singular-limit regularity assumption.

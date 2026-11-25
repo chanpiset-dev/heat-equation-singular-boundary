@@ -1,0 +1,2 @@
+# V3.5
+Compile `pdflatex main.tex` twice (or until references stabilize). The approved cover is embedded from figures/cover.pdf; regenerate it with `pdflatex cover.tex` and copy cover.pdf into figures/ if edited. Body uses Computer Modern. `python example_figures.py` regenerates three new figures. Existing simulation.py, sensitivity.py, refinement.py and refinement.csv are retained. See REVISION.md and VERIFICATION.md.
