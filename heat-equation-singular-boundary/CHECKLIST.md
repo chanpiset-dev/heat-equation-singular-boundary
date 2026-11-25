@@ -1,21 +1,21 @@
-# Review progress (not started)
+# V3.6 mathematical review checklist
 
-- [ ] Inventory all statements and dependencies; compile baseline.
-- [ ] Verify solution definitions, domains, traces, signs and quantifiers.
-- [ ] Reconstruct sharp Kato inequality, constant, sharpness and harmonic profiles.
-- [ ] Audit bounded Robin regularizations, weak formulations, positivity and monotonicity.
-- [ ] Reconstruct critical/subcritical energy estimates; no global gradient control at equality.
-- [ ] Verify local cutoff energy estimates, Moser iteration, uniform boundedness and boundary equicontinuity for continuous trajectories.
-- [ ] Verify strong L2 and local initial traces, monotone passage in Duhamel, finiteness and minimality.
-- [ ] Recalculate moving-frame Gaussian comparisons and effective coupling including time rescaling.
-- [ ] Verify stationary divergence theorem and moving supercritical comparison; audit spectral proof.
-- [ ] Verify characteristic roots, weighted barriers, upper bounds, continuation and weighted uniqueness.
-- [ ] Audit borderline motion, time-dependent coupling, regularization independence and dimension two.
-- [ ] Audit probabilistic normalization, reflection, local time and time-dependent Feynman–Kac.
-- [ ] Check every proof for hidden assumptions, circularity, invalid limit exchanges, trace identification, constants and scaling.
-- [ ] Read original thesis and reference papers; verify theorem numbers, assumptions, bibliography and novelty limits.
-- [ ] Replace verbal shortcuts with precise formulations, indented conditions and justified derivations.
-- [ ] Review worked examples, symbols, figures, classification diagram and numerical reproducibility.
-- [ ] Update abstract, main results and open questions consistently; preserve cover and typography.
-- [ ] Perform adversarial second proof audit; compile and visually inspect every page.
-- [ ] Deliver V3.6 PDF and source ZIP, verification, issues, revision, dependency and literature reports; disclose remaining gaps.
+- [x] Inventory main and supporting results and dependencies. Compile both baseline projects.
+- [x] Verify solution definition, trace conventions, boundary sign, time endpoints and quantifiers.
+- [x] Reconstruct sharp Kato constant, harmonic profiles and cutoff sharpness.
+- [x] Audit bounded Robin forms, weak representation, trace identification, positivity and monotonicity.
+- [x] Reconstruct critical and subcritical energy estimates with the stated gradient scopes.
+- [x] Check boundary Moser iteration, cutoffs, time-zero extension and local equicontinuity.
+- [x] Verify strong initial L² convergence, local initial traces, monotone passage and minimality.
+- [x] Recalculate both Gaussian comparisons and time-rescaled couplings.
+- [x] Check the cited stationary theorem and audit the spectral proof and moving comparison.
+- [x] Verify the characteristic roots, harmonic barriers, weighted uniqueness and continuation.
+- [x] Audit half-Hölder criteria, time-dependent coupling, increasing approximation and dimension two.
+- [x] Audit reflected Brownian normalization, occupation, backward time and bounded representation.
+- [x] Reinspected dependencies for circularity, limit exchanges and the missing critical coercive margin.
+- [x] Check the supplied original thesis, presentation and reference papers against theorem attributions. Record unverified publication metadata and literature scope in the literature report.
+- [x] Clarify weak testing, cutoff continuity and boundary identity arguments in the manuscript.
+- [x] Check examples, classification, numerical stencil and reproducibility. All four scripts completed. The regenerated refinement CSV matches the baseline byte for byte.
+- [x] Update abstract, main results, discussion and related work. Retain approved cover and typography.
+- [x] Compile V3.6 with latexmk and inspect all 66 pages at layout scale. Build log contains no LaTeX warnings or overfull boxes.
+- [x] Produce a V3.6 PDF, LaTeX source archive, issue register, revision, verification, dependency and literature reports.

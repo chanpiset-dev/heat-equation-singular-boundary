@@ -1,0 +1,27 @@
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.76,>=Latex]
+\fill[WarmAmber!13] (0,0) circle (2.8);
+\fill[DeepTeal!13] (0,0) circle (2.3);
+\fill[white] (0,0) circle (.65);
+\fill[WarmAmber!15] (0,0) circle (.65);
+\fill[white] (0,0) circle (.42);
+\draw[WarmAmber,very thick,dashed] (0,0) circle (2.8);
+\draw[DeepTeal,very thick] (0,0) circle (2.3);
+\draw[DeepTeal,very thick] (0,0) circle (.65);
+\draw[WarmAmber,very thick,dashed] (0,0) circle (.42);
+\draw[->] (0,0)--(3.25,0) node[right] {$r$};
+\node[anchor=south,scale=.85] at (.65,.15) {$R^{-1}$};
+\node[anchor=south,scale=.85] at (2.3,.15) {$R$};
+\node[align=center,DeepTeal] at (1.45,1.0) {$\chi_R=1$};
+\node[align=left,WarmAmber,anchor=west] at (3.15,1.6) {Outer cutoff\\transition};
+\draw[->,WarmAmber] (3.1,1.5)--(2.55,1.05);
+\node[align=left,WarmAmber,anchor=east] at (-3.1,-1.2) {Inner cutoff\\transition};
+\draw[->,WarmAmber] (-3,-1.05)--(-.53,-.3);
+\node[align=center,anchor=north] at (0,-3.15) {Schematic radial cross-section; radii not to scale};
+\end{tikzpicture}
+\caption{The logarithmic-annulus cutoff $\chi_R$. The ground state is retained on $R^{-1}\le r\le R$; only two transition annuli contribute to the weighted gradient error. Their energy stays $O(1)$, whereas the boundary mass grows like $2\log R$.}
+\label{fig:annuli}
+\end{figure}

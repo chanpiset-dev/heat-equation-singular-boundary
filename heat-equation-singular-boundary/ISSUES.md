@@ -1,6 +1,15 @@
-# Issue register
+# V3.6 issue register
 
-No new audit performed during packaging. See existing reports for known concerns.
-
-| ID | Location | Severity | Issue | Correction | Status |
-|---|---|---|---|---|---|
+| ID | Severity | V3.5 location and affected result | V3.6 resolution | Status |
+|---|---|---|---|---|
+| M36-01 | High | §4.1, bounded Robin trace and energy representative | Backward Neumann testing at each time, square-integrable boundary-to-volume time bound, and trace recovery along height slices. | Closed |
+| M36-02 | High | §4.3, critical existence and local weak power test | Justified time averaging, upper-end limits and local trace absorption. Established the time-zero extension by convex clipping and cancellation of its interface term. | Closed |
+| M36-03 | High | §§4.4–4.5, equicontinuity, weak trace and singular limit | Gave the cutoff identity in duality and justified its pointwise continuous representative. Recovered local weak gradients and traces. Proved finiteness by monotone convergence and terminal comparison by Fatou. | Closed |
+| M36-04 | Medium | §3, Dirichlet principle and normal derivative of a power | Proved Fourier orthogonality by integration in height. Split Poisson data into a smooth local part and separated remainder before differentiating at the boundary. | Closed |
+| M36-05 | Medium | §§6–8, comparison constants and scope | Used the effective upper coefficient cλ/D explicitly. Stated the lower comparison directly for the displacement modulus. Verified the stationary input for the full half-space and spelled out the spectral dependency. | Closed |
+| M36-06 | High | §8, weighted uniqueness and continuation | Justified boundary equality with the continuity lemma. Identified the concatenated solution with the full positive series through the weighted class, then compared arbitrary competitors using Fatou. | Closed |
+| M36-07 | High | Appendix C, applying the bounded stochastic formula to continuous moving coefficients | Derived the regulator occupation identity and used inverse-regulator stopping times and bounded Volterra uniqueness. Identified the datum-weighted singular expectation by increasing approximation. | Closed |
+| M36-08 | Low | §§2 and 9, trajectory example and numerical diagnostics | Distinguished exact increments from the supremum over shorter increments. Stated the positivity bound and distinguished the peak and quadrature conventions of the two experiments. | Closed |
+| M36-09 | Low | Bibliography, Chern et al. title/metadata conflict | Cited the supplied manuscript by its own title. The thesis gives a different title. Publisher metadata lookup via Crossref was blocked. | Open metadata check |
+| M36-10 | Open problem | §10, critical behavior on the moving graph | The proved solution is finite off the graph. A critical asymptotic profile and global critical gradient control require separate estimates. | Open |
+| M36-11 | Open problem | §§8 and 10, weighted results and rough paths | The manuscript retains weighted uniqueness, one-sided singular estimates, and sufficient half-Hölder criteria. Unrestricted uniqueness, sharp singular data and full rough supercritical classification remain open. | Open |

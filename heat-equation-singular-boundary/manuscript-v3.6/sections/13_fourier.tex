@@ -1,0 +1,16 @@
+\chapter{Fourier analysis and singular powers}\label{app:fourier}
+\section{Why distributions are necessary}
+The Schwartz space consists of smooth functions $\psi$ for which $\sup_z|z^\beta\partial^\kappa\psi(z)|<\infty$ for every pair of multi-indices. A tempered distribution is a continuous linear functional on this space with its seminorm topology. For $0<\alpha<d$, $|z|^{-\alpha}$ defines such a functional by integration: the integral near zero is bounded by $C\sup|\psi|/(d-\alpha)$, and the integral outside the unit ball is bounded by $C\sup_z(1+|z|)^{d+1}|\psi(z)|$. Yet $\int_{|z|>1}|z|^{-\alpha}dz=\infty$, so an ordinary absolutely convergent Fourier integral is unavailable.
+With the unitary Fourier convention of Chapter~\ref{sec:kato}, define $\langle\widehat T,\psi\rangle=\langle T,\widehat\psi\rangle$ using bilinear distribution pairing. Fourier inversion on Schwartz space implies injectivity on tempered distributions. The standard Fourier inversion and Plancherel theorems are used as foundational results. In particular $\int f\overline g=\int\widehat f\overline{\widehat g}$ for Schwartz functions.
+\section{Justifying the Gaussian mixture}
+For $0<\alpha<d$, truncate the representation
+\[|z|^{-\alpha}=\Gamma(\alpha/2)^{-1}\int_0^\infty t^{\alpha/2-1}e^{-t|z|^2}dt\]
+to $t\in[1/m,m]$. Pair with a Schwartz function. The absolute value of the pairing integrand is bounded after integration in $t$ by $|z|^{-\alpha}|\psi(z)|$, which is integrable by the previous estimate. The Fourier transforms of the truncated mixtures are nonnegative and increase to the power formula \eqref{eq:riesz} away from zero. The limiting power $|\zeta|^{\alpha-d}$ is locally integrable and integrable against every Schwartz function at infinity. Dominated convergence on both sides therefore proves the distributional identity, without leaving an undetermined distribution at zero.
+Multiplication by $|\zeta|$ is not automatically defined for arbitrary distributions, since this multiplier is not smooth at zero. Here the transformed distribution is a locally integrable function, and multiplication gives another locally integrable function of polynomial growth. This is why the fractional power calculation is legitimate for the profiles used in Chapter~\ref{sec:kato}.
+\section{Poisson normalization}
+The beta identity follows by substituting $s=u+v$, $r=u/(u+v)$ in the product of two gamma integrals:
+\[B(a,b)=\int_0^1r^{a-1}(1-r)^{b-1}dr=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.\]
+Using $r=\rho^2/(1+\rho^2)$ gives $\int_0^\infty\rho^{d-1}(1+\rho^2)^{-(d+1)/2}d\rho=B(d/2,1/2)/2$. The sphere area $2\pi^{d/2}/\Gamma(d/2)$ follows by integrating $e^{-|z|^2}$ in polar and Cartesian coordinates. Hence the normalization in \eqref{eq:poisson}. Direct differentiation of $y(|z|^2+y^2)^{-(d+1)/2}$ gives zero Laplacian for $y>0$. Together with Appendix~\ref{app:analysis}, this establishes the harmonic kernel and its boundary limit. Its convolution multiplier is $e^{-y|\zeta|}$; with the unitary convention the Fourier transform of the kernel itself includes $(2\pi)^{-d/2}$.
+\begin{workedexample}{A distributional derivative}
+For $J=\mathbf1_{(0,\infty)}$ and $\varphi\in C_c^\infty(\R)$, $\langle J',\varphi\rangle=-\int_0^\infty\varphi'(x)dx=\varphi(0)=\langle\delta_0,\varphi\rangle$. Hence $J'=\delta_0$ in distributions.
+\end{workedexample}

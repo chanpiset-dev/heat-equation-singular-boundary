@@ -1,0 +1,18 @@
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=.93,yscale=1.05,>=Latex]
+\draw[->] (-3.4,0)--(3.65,0) node[right] {$z$};
+\draw[->] (-3.2,-.04)--(-3.2,2.75) node[above] {kernel};
+\draw[SoftBlue,very thick,domain=-3:3,samples=90] plot (\x,{2.35*exp(-\x*\x/0.68)});
+\draw[DeepTeal,very thick,domain=-3:3,samples=90] plot (\x,{1.95*exp(-(\x-.48)*(\x-.48)/.52)});
+\node[SoftBlue,anchor=west] at (1.22,2.22) {broadened stationary upper bound};
+\node[DeepTeal,anchor=west] at (1.22,1.73) {shifted Gaussian};
+\draw[SoftBlue,thick] (.8,2.25)--(1.1,2.25);
+\draw[DeepTeal,thick] (.8,1.77)--(1.1,1.77);
+\node[align=center] at (0,-.48) {$K_\xi(x,y;t,s)\le c_{\delta,\tau}\,G(x,y,D(t-s))$};
+\end{tikzpicture}
+\caption{A conceptual Gaussian comparison. The moving kernel is shifted by the trajectory increment, while the comparison uses a broadened Gaussian and a multiplicative factor. Curves illustrate the mechanism only; the inequality is proved analytically in the Gaussian-comparison lemma.}
+\label{fig:gaussian-comparison}
+\end{figure}

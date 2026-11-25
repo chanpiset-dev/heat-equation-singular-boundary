@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex, font=\sffamily\small,
+  base/.style={draw=black!40, rounded corners=3pt, align=center, text width=10.6cm, minimum height=1.08cm, fill=blue!3, inner sep=8pt},
+  leftbox/.style={draw=green!55!black, rounded corners=3pt, align=center, text width=5.2cm, minimum height=1.05cm, fill=green!5, inner sep=7pt},
+  rightbox/.style={draw=red!65!black, rounded corners=3pt, align=center, text width=5.2cm, minimum height=1.05cm, fill=red!4, inner sep=7pt},
+  arr/.style={->, thick, draw=black!60},
+  lab/.style={font=\sffamily\scriptsize, text=black!60}]
+\node[base] (main) at (0,0) {\textbf{Main theorem: moving singular Robin boundary potential}\\ $u_t=\Delta u,\quad \partial_\nu u=\lambda|x-\xi(t)|^{-1}u,\quad \gamma>\frac12$};
+\node[base, below=0.46cm of main] (kato) {\textbf{Sharp boundary Kato inequality}\\ $\displaystyle \lambda_N=\frac{2\Gamma(N/4)^2}{\Gamma((N-2)/4)^2}$ \hspace{.5cm} (Section 3)};
+\node[base, below=0.46cm of kato] (kernel) {\textbf{Control the moving singularity}\\ H\"older displacement $O(h^\gamma)$ versus diffusion scale $O(h^{1/2})$; Gaussian comparisons (Section 4)};
+\node[leftbox, below left=0.68cm and -0.12cm of kernel] (upper) {\textbf{Subcritical: $\lambda<\lambda_N$}\\ Upper Gaussian kernel bound};
+\node[rightbox, below right=0.68cm and -0.12cm of kernel] (lower) {\textbf{Supercritical: $\lambda>\lambda_N$}\\ Lower Gaussian kernel bound};
+\node[leftbox, below=0.42cm of upper] (muplus) {Choose a comparison coefficient\\ $\mu_+<\lambda_N$};
+\node[rightbox, below=0.42cm of lower] (muminus) {Choose a comparison coefficient\\ $\mu_->\lambda_N$};
+\node[leftbox, below=0.42cm of muplus] (harmonic) {Explicit positive harmonic supersolution\\ (no stationary parabolic existence input)};
+\node[rightbox, below=0.42cm of muminus] (stationary) {Stationary supercritical nonexistence\\ \emph{external theorem: Ishige--Ishiwata}};
+\node[leftbox, below=0.42cm of harmonic] (mono) {Monotone iteration + regularity\\ (Section 5)};
+\node[rightbox, below=0.42cm of stationary] (contra) {Lower iterative comparison + contradiction\\ (Section 6)};
+\node[leftbox, below=0.42cm of mono, fill=green!13] (exists) {\textbf{Positive local integral solution exists}};
+\node[rightbox, below=0.42cm of contra, fill=red!11] (notexists) {\textbf{No finite positive local integral solution}};
+\node[base, below=0.85cm of $(exists.south)!0.5!(notexists.south)$, fill=gray!8] (critical) {\textbf{Critical case: $\lambda=\lambda_N$}\\ Not resolved for a moving singularity by these arguments};
+\draw[arr] (main)--(kato); \draw[arr] (kato)--(kernel);
+\draw[arr] (kernel.south) -- ++(0,-.25) -| (upper.north);
+\draw[arr] (kernel.south) -- ++(0,-.25) -| (lower.north);
+\foreach \a/\b in {upper/muplus,muplus/harmonic,harmonic/mono,mono/exists,lower/muminus,muminus/stationary,stationary/contra,contra/notexists} {\draw[arr] (\a)--(\b);}
+\draw[dashed, black!45, ->] (exists.south) |- (critical.west);
+\draw[dashed, black!45, ->] (notexists.south) |- (critical.east);
+\end{tikzpicture}
