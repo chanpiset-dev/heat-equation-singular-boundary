@@ -1,0 +1,83 @@
+\chapter{Supercritical nonexistence}\label{sec:supercritical}
+\section{Negative energy}
+For $\lambda>\lambda_N$, sharpness of the Kato inequality produces test functions with negative boundary quadratic form. This is an important warning sign, but does not alone imply that every positive integral solution is impossible. We instead use a lower Gaussian comparison and the stationary nonexistence theorem. We give both a cited divergence theorem and an independent argument in the appendix.
+
+\begin{workedexample}{Concentration of negative energy}
+If $\|\phi\|_2=1$ and  $\mathcal Q_\lambda[\phi]=-a<0$, set $\phi_\epsilon(x)=\epsilon^{-N/2}\phi(x/\epsilon)$. Changing variables in both integrals gives $\|\phi_\epsilon\|_2=1$ and  $\mathcal Q_\lambda[\phi_\epsilon]=-a\epsilon^{-2}$. For $\epsilon=1,1/2,1/10$, the energies are $-a,-4a,-100a$. This proves unboundedness below, not complete divergence by itself.
+\end{workedexample}
+
+\section{Lower comparison for the translated Neumann kernel}
+\begin{theorembox}{Lemma --- lower Gaussian comparison}
+Suppose $\omega(\tau)<\infty$, with $\omega$ as defined in Section~\ref{sec:mainresults}. Given $\delta>0$ and $0\le s<t\le\tau$, set
+\[
+D_-:=\frac1{1+\delta},\qquad
+c_-:=(1+\delta)^{-N/2}\exp\left[-\frac{(1+\delta)\omega(\tau)^2}{4\delta}\right].
+\]
+Then $0<c_-<1$ and
+\begin{equation}\label{eq:lowergauss}
+K_\xi(x,y;t,s)\ge c_-G(x,y,D_-(t-s))
+\end{equation}
+for all $x,y\in\overline{\Hp}$.
+\end{theorembox}
+\begin{proof}
+Write $h=t-s$, $a=\xi(t)-\xi(s)$ and $z=x-y$. By Young's inequality,
+\[
+|z+a|^2\le(1+\delta)|z|^2+\frac{1+\delta}{\delta}|a|^2.
+\]
+Hence
+\[
+e^{-|z+a|^2/(4h)}\ge
+\exp\left[-\frac{(1+\delta)\omega(\tau)^2}{4\delta}\right]
+\exp\left[-\frac{(1+\delta)|z|^2}{4h}\right].
+\]
+Here $|a|^2/h\le\omega(\tau)^2$. Comparing Gaussian normalizations gives $(1+\delta)^{-N/2}$. The reflected term satisfies the same estimate because $a$ is tangential. Adding the terms proves the claim.
+\end{proof}
+
+\section{A stationary supercritical parameter survives the comparison}
+Assume $\lambda>\lambda_N$ and $\omega(\tau)\to0$. Since
+\[
+\lim_{\delta\downarrow0}\lim_{\tau\downarrow0}\frac{c_-\lambda}{D_-}=\lambda>\lambda_N,
+\]
+we can choose $\delta$ and then $\tau$ so small that
+\begin{equation}\label{eq:muplus}
+\mu_-:=\frac{c_-\lambda}{D_-}>\lambda_N.
+\end{equation}
+The factor $D_-$ is crucial: it is the time-scaling coefficient of the stationary boundary integral.
+
+\section{Stationary divergence}
+We use the complete divergence theorem of Ishige and Ishiwata \cite[Theorem 1.1(ii)]{IshigeIshiwata}: for nonnegative, nonzero compactly supported continuous data and smooth increasing approximations of $\mu/|z|$, the regularized solutions diverge at every interior point and positive time when $\mu>\lambda_N$. The theorem allows a half-ball with zero Dirichlet data on the spherical part or the full half-space ($R=\infty$). Appendix~\ref{app:divergence} gives a full half-space semigroup proof of the obstruction needed here, inspired by their variational argument. In particular no continuity of a singular stationary limit is required.
+
+\section{Comparison by successive positive iterates}
+Suppose, toward contradiction, that a finite positive moving integral solution $U$ exists on $[0,\tau]$ in moving coordinates, with $f(x)=u_0(x+\xi(0))$. Define
+\[
+B(x,t)=\int_{\Hp}K_\xi(x,y;t,0)f(y)\,dy,
+\quad (\mathcal A F)(x,t)=\lambda\int_0^t\!\int_{\bd}K_\xi(x,y;t,s)\frac{F(y,s)}{|y|}\,d\sigma\,ds.
+\]
+Then $U=B+\mathcal A U$ in the interior. On the nonsingular boundary and at terminal time, $U\ge B+\mathcal A U$ follows from Lemma~\ref{lem:endpoint} by translation. Set $U_0=B$ and $U_{n+1}=B+\mathcal A U_n$. Positivity gives $U\ge U_n$ for every $n$.
+
+Let $v_0(x,r)=\int_{\Hp}G(x,y,r)f(y)\,dy$ and
+\[
+v_{n+1}(x,r)=v_0(x,r)+\mu_-\int_0^r\!\int_{\bd}G(x,y,r-q)\frac{v_n(y,q)}{|y|}\,d\sigma\,dq.
+\]
+We claim that
+\begin{equation}\label{eq:iteratelower}
+U_n(x,t)\ge c_-v_n(x,D_-t),\qquad n\ge0.
+\end{equation}
+The claim for $n=0$ follows from \eqref{eq:lowergauss}. If it holds at rank $n$, the lower Gaussian estimate gives
+\begin{align*}
+U_{n+1}(x,t)&\ge c_-v_0(x,D_-t)
++c_-^2\lambda\int_0^t\!\int_{\bd}G(x,y,D_-(t-s))\frac{v_n(y,D_-s)}{|y|}\,d\sigma\,ds\\
+&=c_-v_0(x,D_-t)
++c_-\frac{c_-\lambda}{D_-}\int_0^{D_-t}\!\int_{\bd}G(x,y,D_-t-q)\frac{v_n(y,q)}{|y|}\,d\sigma\,dq\\
+&=c_-v_{n+1}(x,D_-t).
+\end{align*}
+This proves \eqref{eq:iteratelower} by induction. In particular,
+\[
+0\le v_n(x,D_-t)\le c_-^{-1}U(x,t)<\infty
+\]
+for every $n$ and every point where the presumed moving solution is finite. No singular stationary limit is needed. The stationary iterates also dominate the iterates for any bounded nonnegative coefficient $V_m\le\mu_-/|y|$, with the same free initial term. For bounded coefficients these iterates converge to the regularized heat solution: the boundary kernel has total mass $(\pi h)^{-1/2}$, so successive convolutions of this time kernel converge by the Gamma-function series (Appendix~\ref{app:divergence}). Apply the spectral argument of Appendix~\ref{app:divergence} to $V_m(y)=\mu_-/\sqrt{|y|^2+m^{-2}}$. Its full half-space bounded solutions with datum $f$ diverge for every interior observation and positive time, contradicting the uniform bound by $c_-^{-1}U$. The cited theorem with $R=\infty$ also gives the contradiction: if needed, use a nonzero smooth compactly supported interior datum $g\le f$, which exists by continuity and nontriviality, and apply positivity of the bounded iteration.
+
+\begin{theorembox}{Supercritical nonexistence}
+For $N\ge3$, a continuous trajectory with $\omega(h)\to0$, $\lambda>\lambda_N$ and nonzero nonnegative continuous compactly supported data, no finite nonnegative moving integral solution exists on any positive time interval.
+\end{theorembox}
+The comparison uses positivity, the interior integral identity and continuity of the moving boundary trace through Lemma~\ref{lem:endpoint}. The stationary argument uses bounded Robin problems. At equality the strict comparison margin disappears.

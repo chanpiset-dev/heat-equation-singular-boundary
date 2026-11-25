@@ -1,0 +1,71 @@
+
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,tcolorbox}
+\tcbuselibrary{breakable,skins,theorems}
+\usepackage[hypertexnames=false]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx,float}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,patterns,positioning,shapes.geometric}
+\definecolor{DeepTeal}{HTML}{0F766E}
+\definecolor{SoftBlue}{HTML}{2563EB}
+\definecolor{WarmAmber}{HTML}{B45309}
+\definecolor{DeepPurple}{HTML}{7C3AED}
+\definecolor{Ink}{HTML}{1F2937}
+\hypersetup{colorlinks=true,linkcolor=DeepTeal,citecolor=SoftBlue,urlcolor=DeepPurple,pdftitle={Heat Equation with a Dynamical Singular Potential on the Boundary}}
+\newtcolorbox{theorembox}[1]{enhanced,breakable,colback=DeepTeal!4,colframe=DeepTeal,colbacktitle=DeepTeal,coltitle=white,title={#1},fonttitle=\bfseries,boxrule=.8pt,arc=2mm}
+\newtcolorbox{definitionbox}[1]{enhanced,breakable,colback=SoftBlue!4,colframe=SoftBlue,colbacktitle=SoftBlue,coltitle=white,title={#1},fonttitle=\bfseries,boxrule=.8pt,arc=2mm}
+\newtcolorbox{insightbox}[1]{enhanced,breakable,colback=WarmAmber!5,colframe=WarmAmber,colbacktitle=WarmAmber,coltitle=white,title={#1},fonttitle=\bfseries,boxrule=.8pt,arc=2mm}
+\newtcolorbox{questionbox}[1]{enhanced,breakable,colback=DeepPurple!4,colframe=DeepPurple,colbacktitle=DeepPurple,coltitle=white,title={#1},fonttitle=\bfseries,boxrule=.8pt,arc=2mm}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hp}{\R^N_+}
+\newcommand{\bd}{\partial\Hp}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lamN}{\lambda_N}
+\title{Heat Equation with a Dynamical Singular Potential on the Boundary:\\ Solvability, Critical Thresholds, and Mathematical Mechanisms}
+\author{Um Chanpiset}
+\date{Version 3.7 --- Mathematical review edition\\25 November 2026}
+\newtheorem{lemma}{Lemma}[chapter]
+\numberwithin{equation}{chapter}
+\newcounter{workedexample}[chapter]
+\newtcolorbox{workedexample}[1]{enhanced,breakable,colback=DeepTeal!3,colframe=DeepTeal!75!black,colbacktitle=DeepTeal!75!black,coltitle=white,fonttitle=\bfseries,title={\refstepcounter{workedexample}Example \thechapter.\arabic{workedexample} --- #1},arc=2mm}
+\begin{document}
+\hypersetup{pageanchor=false}\includepdf[pages=1]{figures/cover.pdf}
+\begin{abstract}
+\noindent\textbf{Version 3.7 --- Mathematical review edition.}\quad
+We study the heat equation in a half-space with a moving singular Robin coefficient. In dimensions $N\ge3$, for every continuous boundary trajectory and nonnegative compactly supported continuous initial datum, we establish global minimal integral solutions at and below the sharp Kato constant. The proof combines the exact translated energy inequality, local boundary estimates and monotone convergence. For trajectories with vanishing normalized parabolic displacement, supercritical nonexistence follows from Gaussian comparison and stationary divergence. A complementary harmonic-barrier method yields weighted uniqueness and upper singularity estimates under stronger trajectory assumptions. We distinguish these results from unresolved sharp profiles, unrestricted uniqueness and supercritical rough trajectories. Numerical and probabilistic chapters illustrate bounded regularizations.
+\end{abstract}
+\clearpage\hypersetup{pageanchor=true}\tableofcontents
+\input{sections/00_symbols}
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_kato_inequality}
+\input{sections/16_energy}
+\input{sections/04_moving_singularity}
+\input{sections/05_subcritical}
+\input{sections/06_supercritical}
+\input{sections/15_extensions}
+\input{sections/10_appendix_numerical}
+\clearpage
+\input{sections/09_discussion}
+\appendix
+\clearpage % Finish numerical floats before the probabilistic appendix.
+\input{sections/12_analysis}
+\input{sections/13_fourier}
+\input{sections/11_appendix_probability}
+\input{sections/14_divergence}
+\clearpage % Flush all appendix figures before the bibliography.
+\begin{thebibliography}{9}
+\bibitem{IshigeIshiwata} K. Ishige and M. Ishiwata, \emph{Heat equation with a singular potential on the boundary and the Kato inequality}, J. Anal. Math. \textbf{118} (2012), 161--176.
+\bibitem{ChernEtAl} J.-L. Chern, G. Hwang, J. Takahashi, and E. Yanagida, \emph{On the evolution equation with a dynamic Hardy-type potential}, supplied manuscript.
+\bibitem{HariyaHasegawa} Y. Hariya and K. Hasegawa, \emph{On divergence of expectations of the Feynman--Kac type with singular potentials}, J. Math. Soc. Japan \textbf{68} (2016), 1271--1296. See the discussion following Remark 4.1. \url{https://www.jstage.jst.go.jp/article/jmath/68/3/68_1271/_pdf/-char/en}.
+\bibitem{Davies} E. B. Davies, \emph{Heat Kernels and Spectral Theory}, Cambridge University Press, 1989.
+\bibitem{Lions} J.-L. Lions, \emph{\'Equations diff\'erentielles op\'erationnelles et probl\`emes aux limites}, Springer, 1961.
+\bibitem{Brezis} H. Brezis, \emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations}, Springer, 2011.
+\bibitem{NIST} F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, Chapter 5, \url{https://dlmf.nist.gov/5}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,42 @@
+\chapter{Fourier analysis and singular powers}\label{app:fourier}
+\section{Why distributions are necessary}
+The Schwartz space consists of smooth functions $\psi$ for which $\sup_z|z^\beta\partial^\kappa\psi(z)|<\infty$ for every pair of multi-indices. A tempered distribution is a continuous linear functional on this space with its seminorm topology. For $0<\alpha<d$, $|z|^{-\alpha}$ defines such a functional by integration: the integral near zero is bounded by $C\sup|\psi|/(d-\alpha)$, and the integral outside the unit ball is bounded by $C\sup_z(1+|z|)^{d+1}|\psi(z)|$. Yet $\int_{|z|>1}|z|^{-\alpha}dz=\infty$, so an ordinary absolutely convergent Fourier integral is unavailable.
+With the unitary Fourier convention of Chapter~\ref{sec:kato}, define $\langle\widehat T,\psi\rangle=\langle T,\widehat\psi\rangle$ using bilinear distribution pairing. Fourier inversion on Schwartz space implies injectivity on tempered distributions. The standard Fourier inversion and Plancherel theorems are used as foundational results. In particular $\int f\overline g=\int\widehat f\overline{\widehat g}$ for Schwartz functions.
+\section{Gaussian mixtures and the normal trace}\label{sec:powerpoisson}
+\begin{lemma}[Poisson extension of a power]
+For $0<\alpha<d$, let $f_\alpha(z)=|z|^{-\alpha}$ and $H_\alpha(z,y)=P_y*f_\alpha(z)$ for $y>0$. In the unitary convention,
+\[
+\widehat{H_\alpha}(\zeta,y)= e^{-y|\zeta|}a(d,\alpha)|\zeta|^{\alpha-d}
+\]
+as a tempered distribution in $z$. For $0<\alpha<d-1$, $-\partial_y H_\alpha(\cdot,y)$ tends in tempered distributions to $C(d,\alpha)|z|^{-\alpha-1}$, with $a$ and $C$ as in \eqref{eq:riesz} and \eqref{eq:Cformula}. The derivative extends continuously to every boundary point $z\ne0$ with that value there.
+\end{lemma}
+\begin{proof}
+Substitution $s=t|z|^2$ in the Gamma integral gives the mixture for $z\ne0$. For integers $m\ge2$ set
+\[
+f_m(z)=\Gamma(\alpha/2)^{-1}\int_{1/m}^m t^{\alpha/2-1}e^{-t|z|^2}\,dt .
+\]
+All derivatives in $z$ are integrals of polynomials times the Gaussian. On the truncated interval the coefficients are bounded and the exponential is bounded by $e^{-|z|^2/m}$. Thus $f_m$ is Schwartz. These nonnegative functions increase to $f_\alpha$ away from zero and converge in tempered distributions by the integrable bound $|z|^{-\alpha}|\psi(z)|$ for each Schwartz test $\psi$.
+
+For fixed $m$, absolute integrability of the truncated Gaussian integral in $(t,z)$ permits Fourier transformation inside the integral. In the unitary convention the product of the one-dimensional Gaussian transforms is $(2t)^{-d/2}e^{-|\zeta|^2/(4t)}$. Hence $\widehat f_m$ is nonnegative and increases off frequency zero to
+\[
+\frac{2^{-d/2}}{\Gamma(\alpha/2)}\int_0^\infty
+ t^{(\alpha-d)/2-1}e^{-|\zeta|^2/(4t)}\,dt
+=2^{d/2-\alpha}\frac{\Gamma((d-\alpha)/2)}{\Gamma(\alpha/2)}
+ |\zeta|^{\alpha-d}.
+\]
+The equality is the substitution $s=|\zeta|^2/(4t)$. The radial integral in frequency near zero is a constant times $\int_0^1 r^{\alpha-1}\,dr$. At infinity Schwartz decay gives integrability in each distribution pairing. The limit is itself a majorant for the truncated transforms, so dominated convergence and continuity of the Fourier transform on tempered distributions prove \eqref{eq:riesz}, including at frequency zero in the distributional sense.
+
+For each $m$, convolution with $P_y\in L^1$ gives the multiplier $e^{-y|\zeta|}$ on $\widehat f_m$: the unitary convolution factor $(2\pi)^{d/2}$ cancels the normalization of $\widehat P_y$. At fixed $y>0$, $P_y*f_m$ increases pointwise to $H_\alpha$. This limit is finite by local integrability at $w=0$ and the Poisson tail $O(|w|^{-d-1})$. It is bounded in $z$ at each fixed height: on $|w|\le1$ use $\|P_y\|_\infty$ and outside use $f_\alpha\le1$ and the mass of $P_y$. Thus dominated convergence against Schwartz tests applies in physical space. In frequency the majorant used above still applies after multiplication by $e^{-y|\zeta|}$. This proves the asserted multiplier identity for $H_\alpha$ as an identity between distributions represented on the frequency side by functions.
+
+For fixed positive height, differentiation under the Poisson convolution is justified locally in height: on a compact interval of positive heights, the height derivative of the kernel is bounded and decays as $O(|z-w|^{-d-1})$. Alternatively the inverse Fourier integral is absolutely convergent, together with its first height derivative, uniformly for heights bounded below by a positive number. The same integrable majorant
+$e^{-y_0|\zeta|}|\zeta|a(d,\alpha)|\zeta|^{\alpha-d}$ for $y\ge y_0>0$ also gives convergence of the inverse transforms of the differentiated approximants, uniformly in $z$ and $y\ge y_0$. Differentiation gives the multiplier $|\zeta|e^{-y|\zeta|}$ for $-\partial_yH_\alpha$. As $y\downarrow0$ its transformed density converges against Schwartz tests by domination by $a(d,\alpha)|\zeta|^{\alpha+1-d}$. For $\alpha+1<d$ this is $a(d,\alpha)/a(d,\alpha+1)$ times the transform of $f_{\alpha+1}$. Substituting the two constants gives the factor $2$ and the four Gamma factors of \eqref{eq:Cformula}. All products here are products of locally integrable frequency densities with ordinary multipliers.
+
+To recover the classical derivative, fix a ball about $z_0\ne0$ away from zero, and split $f_\alpha=\chi f_\alpha+(1-\chi)f_\alpha$ with a smooth compact cutoff equal to one on a larger ball about $z_0$. The first part is Schwartz, so Fourier inversion with the Poisson multiplier gives smoothness and uniform convergence of the derivative on the ball up to height zero. The second part is separated from the ball. For $0\le y\le1$, on that ball the kernel and its height derivative are bounded against the locally integrable singularity and dominated at infinity by $C|w|^{-d-1}$. Direct dominated convergence in the Poisson integrals gives continuity of their limits up to the plane. The same separated-kernel argument for higher derivatives gives local smoothness. The boundary value of the second term is zero, since the separated kernel is zero at $y=0$, while the first recovers $f_\alpha$. The locally uniform derivative limit must coincide with its distributional limit against tests supported in the ball, and both limits are continuous there. This identifies the derivative at every $z_0\ne0$.
+\end{proof}
+\section{Poisson normalization}
+The beta identity follows by substituting $s=u+v$, $r=u/(u+v)$ in the product of two gamma integrals:
+\[B(a,b)=\int_0^1r^{a-1}(1-r)^{b-1}dr=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.\]
+Using $r=\rho^2/(1+\rho^2)$ gives $\int_0^\infty\rho^{d-1}(1+\rho^2)^{-(d+1)/2}d\rho=B(d/2,1/2)/2$. The sphere area $2\pi^{d/2}/\Gamma(d/2)$ follows by integrating $e^{-|z|^2}$ in polar and Cartesian coordinates. Hence the normalization in \eqref{eq:poisson}. Direct differentiation of $y(|z|^2+y^2)^{-(d+1)/2}$ gives zero Laplacian for $y>0$. Together with Appendix~\ref{app:analysis}, this establishes the harmonic kernel and its boundary limit. Its convolution multiplier is $e^{-y|\zeta|}$; with the unitary convention the Fourier transform of the kernel itself includes $(2\pi)^{-d/2}$.
+\begin{workedexample}{A distributional derivative}
+For $J=\mathbf1_{(0,\infty)}$ and $\varphi\in C_c^\infty(\R)$, $\langle J',\varphi\rangle=-\int_0^\infty\varphi'(x)dx=\varphi(0)=\langle\delta_0,\varphi\rangle$. Hence $J'=\delta_0$ in distributions.
+\end{workedexample}

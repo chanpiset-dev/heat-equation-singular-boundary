@@ -1,0 +1,121 @@
+
+\chapter{Numerical investigations of a regularized model}\label{app:numerical}
+\section{Purpose and interpretation}
+This chapter illustrates how heat diffuses in a three-dimensional half-space while a localized \emph{boundary amplification region} either remains fixed or moves. It is a numerical illustration, \emph{not} a computation of the singular integral solution and \emph{not} evidence for the sharp threshold theorem. The simulation regularizes the singular coefficient and replaces the infinite half-space with a finite box. We intentionally use the same initial condition in both runs, so differences in the pictures arise from the motion of the boundary coefficient.
+
+\begin{definitionbox}{What is being plotted?}
+The numerical solution is a scalar field $u(x,y,z,t)$ throughout the three-dimensional box. We display it in three complementary ways: (i) the bottom boundary $u(x,y,0,t)$, (ii) the vertical section $u(x,0,z,t)$, and (iii) three colored coordinate slices embedded in a three-dimensional view. The horizontal $x,y$ coordinates run along the boundary; $z$ is physical height above it. The color scale runs from \textbf{blue (lowest temperature)} through \textbf{yellow (intermediate temperature)} to \textbf{red (highest temperature)}. In particular, blue represents low temperature rather than missing data or a black background. A cyan cross or triangle marks the center of the boundary coefficient $V_\varepsilon$, \emph{not} a moving heat particle. Every snapshot uses the same absolute temperature color scale, including across different types of plots.
+\end{definitionbox}
+
+\section{Regularized problem and discretization}
+Let $\Omega=(-2,2)^2\times(0,2)$, with horizontal coordinates $(x,y)$ and vertical coordinate $z$. We solve
+\begin{align}
+ u_t&=u_{xx}+u_{yy}+u_{zz} &&\text{in }\Omega,\\
+ -u_z(x,y,0,t)&=V_\varepsilon(x,y,t)u(x,y,0,t),\\
+ V_\varepsilon(x,y,t)&=\frac{\lambda}{\sqrt{(x-a(t))^2+y^2+\varepsilon^2}},\\
+ u&=0 &&\text{on the lateral sides and top of }\Omega.
+\end{align}
+Here $\lambda=0.55$, $\varepsilon=0.20$, and either $a(t)=0$ (fixed) or $a(t)=1.5t$ (moving). The smooth initial bump is
+\[
+ u_0(x,y,z)=\exp\!\left(-\frac{(x-0.15)^2+y^2}{0.5^2}-\frac{(z-0.45)^2}{0.35^2}\right)
+\]
+in the interior, with grid values on the outer Dirichlet faces set to zero. The regularization makes $V_\varepsilon$ bounded by $\lambda/\varepsilon$; hence this is \emph{not} the original singular coefficient $\lambda/\sqrt{(x-a(t))^2+y^2}$.
+
+We use a Cartesian mesh with $\Delta x=\Delta y=\Delta z=0.1$, and forward Euler steps $\Delta t=0.0007$, through $t=0.28$. At interior nodes the Laplacian is the usual seven-point stencil. At the lower boundary, eliminating a ghost node with the Robin condition gives
+\[
+ (\partial_{zz}u)_{i,j,0}\approx
+ \frac{2(u_{i,j,1}-u_{i,j,0})}{\Delta z^2}
+ +\frac{2V_\varepsilon(x_i,y_j,t)u_{i,j,0}}{\Delta z}.
+\]
+The plus sign reflects the outward normal $\nu=-e_z$: a positive Robin coefficient injects/amplifies heat at the lower boundary. With $h=\Delta x=\Delta z$ and $\Delta t\le h^2/6$, all update weights are nonnegative. The interior row sums are at most one, and the bottom row sums are at most $1+2\Delta t\lambda/(h\varepsilon)$. These bounds prove order preservation and give a finite-step maximum bound for the chosen mesh. They do not give a bound uniform in $h$ or a convergence proof.
+
+\begin{workedexample}{One boundary update}
+At a bottom node suppose its value and its four tangential neighbors are all $1$, its upper neighbor is $0.8$, and $V_\varepsilon=0.5$. With mesh spacing $0.1$, the tangential stencil is zero and the normal stencil is $2(0.8-1)/0.1^2+2(0.5)/0.1=-30$. For $\Delta t=0.0007$ the next value is $1-0.021=0.979$. Positive Robin amplification need not imply pointwise growth.
+\end{workedexample}
+
+\section{How to read the three views}
+At a fixed time $t$, the numerical solver stores the array $u_{ijk}(t)\approx u(x_i,y_j,z_k,t)$ at all grid points, not just on the boundary. A plot of $u(x,y,0,t)$ shows where the potential acts along the two-dimensional bottom face. A plot of $u(x,0,z,t)$ fixes the second horizontal coordinate $y=0$ and displays a vertical slice: the bottom edge is $z=0$, while the region above it is the interior of the heat-conducting domain. The three-dimensional view places three colored sections in physical space: the bottom plane $z=0$, a vertical plane $y=0$, and another vertical plane $x=0$. These are slices of the same field, not three separate simulations. The 3D picture is a \emph{slice visualization}, not a volumetric opacity rendering or a graph with temperature as height.
+
+The fixed and moving experiments start from exactly the same initial condition. Columns correspond to $t=0$, $t=0.14$, and $t=0.28$. Rows correspond to fixed and moving boundary coefficients. For the moving case, the potential center moves from $x=0$ to $x=0.42$ by the final snapshot; the PDE itself has no transport term. The common color normalization makes spatial and temporal comparisons meaningful. The $y=0$ slice intersects the moving center, whereas the $x=0$ slice does not follow it; this is why the two vertical slices may look different.
+
+\section{Vertical cross-sections: diffusion into the interior}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/simulation_vertical_sections.pdf}
+\caption{\textbf{Vertical temperature sections.} Each panel is $u(x,0,z,t)$: the horizontal axis is $x$ and the vertical axis $z$ is physical height. The bottom edge ($z=0$) is the Robin boundary; the cyan triangle identifies the potential center on that boundary. Top row: fixed potential. Bottom row: moving potential. The same temperature color scale is used for all panels and the other visualizations. These panels make the interior diffusion visible, unlike the boundary-only maps.}\label{fig:simulation-vertical}\end{figure}
+
+
+\section{Why does the hot region fade? Diffusion versus boundary amplification}
+\begin{insightbox}{A fading hotspot does not necessarily mean that heat is being removed}
+In Figure~\ref{fig:simulation-vertical}, the initially hot red--yellow region becomes less intense and more spread out at later times, with more of the domain shown in blue. Since all panels use the \emph{same} color scale, this indicates a decrease in the \emph{local peak temperature} in these particular numerical runs. It does \emph{not}, by itself, establish that the total amount of heat has decreased.
+\end{insightbox}
+
+There are two competing mechanisms. First, the Laplacian redistributes a concentrated initial temperature bump across a larger volume: heat diffuses away from the initial hotspot, reducing its peak. Second, the positive Robin coefficient supplies heat through the lower boundary. With outward unit normal $\nu=-e_z$, the condition $\partial_\nu u=V_\varepsilon u$ implies a positive contribution to the rate of change of the total temperature integral when $u\ge0$. The boundary amplification can therefore coexist with a decreasing interior peak; neither effect by itself determines the other.
+
+To see this distinction mathematically, define the total heat in the finite computational box by $M(t)=\int_\Omega u(x,y,z,t)\,dx\,dy\,dz$. For a sufficiently smooth solution, the divergence theorem yields
+\begin{equation}\label{eq:finite-box-heat-balance}
+\frac{dM}{dt}
+=\int_{\partial\Omega}\partial_\nu u\,dS
+=\underbrace{\int_{\Gamma_0}V_\varepsilon u\,dS}_{\text{heat supplied at the bottom}}
++\underbrace{\int_{\Gamma_D}\partial_\nu u\,dS}_{\text{flux through the outer faces}},
+\end{equation}
+where $\Gamma_0=\{z=0\}\cap\partial\Omega$ and $\Gamma_D$ consists of the lateral and top faces, where $u=0$. For a nonnegative classical solution, the outer-face contribution is nonpositive, so the sign of $M'(t)$ is \emph{not determined} without comparing the two terms. By contrast, in an ideal half-space with sufficient decay and no flux at infinity, the outer-face term is absent and the corresponding formal balance gives $M'(t)=\int_{\partial\mathbb R^3_+}Vu\,dS\ge0$, whenever these integrals are well-defined.
+
+Thus readers should distinguish three questions: (i) \emph{How hot is the hottest point?} (the maximum temperature); (ii) \emph{Where has the heat spread?} (the shape and extent of the colored region); and (iii) \emph{How much heat is present overall?} (the volume integral $M$). The first two are visible in Figure~\ref{fig:simulation-vertical}; the third must be assessed separately, using the left diagnostic in Figure~\ref{fig:simulation-diagnostics}. A darker image is not a measurement of total heat loss. These observations describe the regularized, finite-box experiment and should not be interpreted as a theorem about the singular problem.
+
+\section{Three-dimensional spatial slices}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/simulation_3d_slices.pdf}
+\caption{\textbf{Three-dimensional view of the computed field.} Color encodes temperature on the bottom plane $z=0$ and the two vertical planes $y=0$ and $x=0$. The axes $x$, $y$, and $z$ are all spatial coordinates; temperature is represented by color, not geometric height. The cyan cross marks the center of the Robin coefficient. These are \emph{three intersecting slices} through the same 3D field, with a single common color scale. Top: fixed; bottom: moving. Left to right: increasing time.}\label{fig:simulation-3d}\end{figure}
+
+\section{Snapshots: fixed versus moving amplification}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/simulation_snapshots.pdf}
+\caption{\textbf{Reading the simulation.} Each panel shows $u(x,y,0,t)$, the temperature on the bottom boundary. The cyan cross is the center of the regularized boundary potential. Top: $a(t)=0$; bottom: $a(t)=1.5t$. Left to right: $t=0$, $0.14$, $0.28$. All panels have a common color scale. The center moves to the right only in the bottom row; heat itself diffuses in all three spatial dimensions.}\label{fig:simulation-snapshots}\end{figure}
+
+The moving coefficient does \emph{not} transport heat as a material object. Rather, it changes \emph{where} the Robin boundary condition amplifies the solution. The spatial lag between the cyan cross and the warmer region is therefore a consequence of diffusion and the history of boundary amplification, not an imposed advection term. In particular, the PDE contains no $a'(t)u_x$ term in laboratory coordinates.
+
+\section{Diagnostics and limitations}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/simulation_diagnostics.pdf}
+\caption{Two different summaries of the same numerical runs. \textbf{Left:} the discrete volume integral $\sum u_{ijk}\Delta x\Delta y\Delta z$, a diagnostic affected by both boundary amplification and losses through the outer Dirichlet faces. \textbf{Right:} the largest bottom-boundary grid value at each time. Neither quantity is the Kato constant or a proof of blow-up.}\label{fig:simulation-diagnostics}\end{figure}
+
+These pictures cannot establish existence or nonexistence at the singular threshold. The finite box has artificial boundaries, $\varepsilon>0$ removes the singularity, the time horizon is short, and the original visualization uses one grid resolution and one parameter set. In particular, the bounded numerical values do not imply existence for the unregularized supercritical problem. A rigorous numerical convergence study would require systematic refinement of $\Delta x$, $\Delta t$, domain size, and $\varepsilon$, together with estimates uniform in the relevant limits.
+
+\section{Reproduction}
+The project includes \texttt{simulation.py}, a standalone Python/NumPy/Matplotlib script that generates Figures~\ref{fig:simulation-snapshots} and~\ref{fig:simulation-diagnostics}. Run \texttt{python simulation.py} from the project root. No random data are used. The code updates the 3D temperature field, evaluates the moving Robin coefficient at each time step, stores full-volume snapshots, and generates boundary maps, vertical sections, three-dimensional slice views, and two diagnostics. The script writes four PDF figures into the figures directory. This is a reproducible visualization of the \emph{regularized} problem, not a validated numerical solver for the original singular PDE.
+\section{Sensitivity to coupling and regularization}
+To separate coupling strength from motion, we hold the trajectory $a(t)=1.5t$, initial bump, box and mesh fixed and vary $\lambda/\lambda_3\in\{1/2,1,2\}$ and $\varepsilon\in\{0.1,0.2\}$. The resulting six runs are computed with the same explicit stencil. The observable is the maximum temperature on the bottom boundary, not the value at a prescribed moving point.
+
+
+\begin{figure}[H]
+\centering\includegraphics[width=.9\textwidth]{figures/sensitivity.pdf}
+\caption{Computed coupling and regularization sensitivity at fixed mesh spacing. Ratios refer to the sharp constant of the unregularized half-space problem.}
+\end{figure}
+For a fixed regularization the coefficient increases with coupling; for fixed coupling it increases as the regularization length decreases. The positive update coefficients of this particular stencil explain the corresponding ordering of the numerical solutions. This ordering is not a test of singular nonexistence. In particular the smallest regularization length equals the mesh spacing, so the near-center structure is not well resolved. The following section investigates mesh and time-step sensitivity at fixed regularization. The additional runs can be reproduced using \texttt{sensitivity.py}.
+
+\section{Trajectory sensitivity and discretization checks}\label{sec:refinement}
+We now ask two distinct questions: how much does the trajectory affect three global observables at fixed regularization, and how much do those observables change when the discretization is refined? On $[-2,2]^2\times[0,2]$ use the same initial Gaussian as in the coupling study, $\lambda=\lambda_3$, $\varepsilon=0.2$ and final time $T=0.28$. Compare the fixed center with $a(t)=0.42(t/T)^p$ for $p=1,0.75,0.5,0.3$. These paths share the same endpoint and differ in their local regularity at zero; they do not represent arbitrary trajectories of those classes. The finite-difference update is the one described above. The refinement mass and squared norm use half weight on the bottom plane, and the other faces have zero values. Here the peak is taken over the entire grid. The earlier simulation diagnostics instead use a full-weight grid sum and the bottom-boundary peak. The squared $L^2$ norm measures the energy observable of Chapter~\ref{sec:moving}, while the mass and peak distinguish total temperature from localized heating.
+
+
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figures/refinement.pdf}\caption{Computed trajectories (top) and mesh/time-step sensitivity for the linear trajectory (bottom). All runs use fixed positive regularization.}\label{fig:refinement}\end{figure}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrr}\hline
+Case & $h$ & $\Delta t$ & Mass & $\|u\|_2^2$ & Peak\\\hline
+fixed & 0.1 & 0.0007 & 0.468101 & 0.0209676 & 0.144957\\
+linear & 0.1 & 0.0007 & 0.46839 & 0.0209961 & 0.142853\\
+holder 0.75 & 0.1 & 0.0007 & 0.468365 & 0.0209886 & 0.142812\\
+holder 0.5 & 0.1 & 0.0007 & 0.468228 & 0.0209661 & 0.142678\\
+holder 0.3 & 0.1 & 0.0007 & 0.467896 & 0.0209204 & 0.142417\\
+coarse & 0.2 & 0.0007 & 0.46222 & 0.0207327 & 0.140511\\
+half time step & 0.1 & 0.00035 & 0.468311 & 0.021006 & 0.142981\\
+fine & 0.05 & 0.000175 & 0.469848 & 0.0210793 & 0.143429\\
+\hline\end{tabular}\caption{Computed terminal diagnostics at $T=0.28$.}\end{table}
+The five trajectory runs have similar terminal mass and peak at this regularization. This observation does not imply that the singular solution is insensitive to trajectory regularity. Halving the time step on the reference grid changes terminal mass by about $0.017\%$, whereas simultaneous spatial and temporal refinement changes it by about $0.31\%$. The coarse-grid result differs more. These are observable sensitivity checks, not error bounds: no exact solution, domain-size limit or convergence rate has been established. In particular, the refinement fixes $\varepsilon$ and cannot establish convergence uniformly as $\varepsilon\downarrow0$. The runnable script \texttt{refinement.py} and its terminal data \texttt{refinement.csv} accompany this chapter.

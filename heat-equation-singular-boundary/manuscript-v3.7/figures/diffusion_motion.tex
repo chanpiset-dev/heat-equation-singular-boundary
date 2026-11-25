@@ -1,0 +1,22 @@
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=.94,>=Latex]
+\draw[thick] (-3.7,0)--(3.7,0) node[right] {$\partial\mathbb R^N_+$};
+\fill[SoftBlue!9] (-3.6,0) rectangle (3.6,2.45);
+\draw[thick] (-3.7,0)--(3.7,0);
+\fill[DeepPurple] (-.85,0) circle (.095);
+\fill[DeepPurple] (-.47,0) circle (.095);
+\draw[DeepPurple,thick,<->] (-.85,-.38)--(-.47,-.38);
+\node[DeepPurple,below,align=center] at (-.65,-.43) {$|\xi(t+h)-\xi(t)|\le Lh^\gamma$};
+\draw[SoftBlue,very thick,dashed] (-.47,0) arc[start angle=0,end angle=180,x radius=1.5,y radius=1.5];
+\draw[SoftBlue,very thick,<->] (-.47,.10)--(1.03,.10);
+\node[SoftBlue,above] at (1.15,.38) {diffusion scale $\sqrt h$};
+\node[DeepPurple,anchor=south] at (-1.25,.12) {$\xi(t)$};
+\node[DeepPurple,anchor=south] at (-.4,.12) {$\xi(t+h)$};
+\node[anchor=west] at (-3.5,2.15) {$h\downarrow0:\quad h^{\gamma}/\sqrt h=h^{\gamma-1/2}\to0$};
+\end{tikzpicture}
+\caption{Motion versus diffusion over a short interval $h$. When $\gamma>1/2$, the singularity moves a smaller distance than the natural heat-kernel width. The illustration is schematic and not to scale.}
+\label{fig:diffusion-motion}
+\end{figure}
