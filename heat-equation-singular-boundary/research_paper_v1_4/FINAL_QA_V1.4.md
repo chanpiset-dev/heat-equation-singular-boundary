@@ -1,0 +1,8 @@
+# V1.4 final quality assurance
+
+- Inspected all 21 pages at layout scale, and the abstract, theorem statements, boundary integrals, Moser calculations and Fourier and spectral formulas at enlarged scale. The document retains Computer Modern and AMS theorem typography. Appendix A opens on p. 18 with its motivation and definitions.
+- Checked the full LaTeX source and extracted PDF text for malformed commands, ungrouped boundary subscripts, obsolete dimension notation and development language. The four theorem numbers and the three figure numbers are preserved. Only the title of Theorem 1.3 changed among the main theorem statements.
+- Verified 109 internal annotation destinations and 32 bookmarks. The four proof links in the introduction and the additional proof link in Appendix B land on the corresponding proof headings. Citation destinations match their printed bibliography entries. The single external URL is the NIST link. The PDF contains no raster figures.
+- The stabilized and clean archive builds with latexmk and pdfLaTeX reported no errors, warnings, undefined references, undefined citations, missing characters, duplicate destinations or bad boxes. Regenerating the figure data from the archive reproduced it exactly. The rebuilt PDF matched every rendered page, the text, and the bookmarks.
+- The V1.3 committed baseline and preceding local work were preserved. V1.4 was prepared on review/research-paper-v1.4 without a commit, push, merge, tag or publication.
+- The brief mentions screenshots. No screenshots accompanied this request, so the visual check used the rendered pages and the specific issues described in the brief.

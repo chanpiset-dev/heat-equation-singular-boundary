@@ -1,0 +1,230 @@
+\section{Weighted solvability and upper estimates}\label{ch:extensions}
+\subsection{Harmonic profiles and characteristic roots}\label{sec:profiles}
+Let $0<\alpha<N-2$, and set $\mu=\mathcal C_N(\alpha)$. The normalized Poisson kernel is
+\[
+ \mathcal P_y(z)=\frac{\Gamma(N/2)}{\pi^{N/2}}
+ \frac{y}{(|z|^2+y^2)^{N/2}}.
+\]
+Its convolution with $|z|^{-\alpha}$ is
+\begin{equation}\label{eq:harmonicprofile}
+H_\alpha(x',x_N)=\int_{\R^{N-1}}\mathcal{P}_{x_N}(x'-z)|z|^{-\alpha}\,\mathrm dz,
+\qquad x_N>0.
+\end{equation}
+By the positivity and normalization of the Poisson kernel, $H_\alpha>0$ and
+$\Delta H_\alpha=0$ in $\Hp$. It extends smoothly to
+$\overline{\Hp}\setminus\{0\}$, has trace $H_\alpha(z,0)=|z|^{-\alpha}$,
+and satisfies
+\begin{equation}\label{eq:hrobin}
+\partial_\nu H_\alpha(z,0)=\mu |z|^{-1}H_\alpha(z,0),\qquad z\ne0.
+\end{equation}
+\Cref{lem:poisson} gives this pointwise normal trace for $0<\alpha<N-2$ and gives the boundary value of the Poisson integral. Homogeneity gives $H_\alpha(rx)=r^{-\alpha}H_\alpha(x)$; hence
+\begin{equation}\label{eq:hbound}
+0<H_\alpha(x)\le A|x|^{-\alpha},\qquad x\in\overline{\Hp}\setminus\{0\},
+\end{equation}
+for a finite $A$, by compactness of the closed unit half-sphere.
+Homogeneity and positivity on the compact unit half-sphere give $H_\alpha(x)\ge a|x|^{-\alpha}$ for some $a>0$. There is also a positive lower bound for $H_\alpha$ on each compact subset
+of $\overline{\Hp}\setminus\{0\}$.
+
+\begin{lemma}[Harmonic heat identity]\label{lem:hidentity}
+For $0<\alpha<N-2$, $\mu=\mathcal C_N(\alpha)$, $t>0$ and $x\in\overline{\Hp}\setminus\{0\}$,
+\begin{equation}\label{eq:hidentity}
+H_\alpha(x)=\int_{\Hp} G(x,y,t)H_\alpha(y)\,\mathrm dy+
+\mu\int_0^t\int_{\bd} G(x,y,t-s)\frac{H_\alpha(y)}{|y|}\,\mathrm d\sigma(y)\,\mathrm ds.
+\end{equation}
+Both integrals are finite at these points.
+\end{lemma}
+\begin{proof}
+\argumentheading{Spatial truncation and time cutoff.}
+Apply Green's identity to the harmonic function $H_\alpha$ and the
+Neumann heat kernel in a half-ball of radius $R$ with a half-ball
+of radius $\varepsilon$ removed, initially integrating over
+$0<s<t-\eta$. The planar boundary term is
+$\partial_\nu H_\alpha=\mu H_\alpha/|y|$, while $\partial_\nu G=0$ there.
+For fixed $x\ne0$ and positive $t$, the inner spherical boundary
+terms are $O(\varepsilon^{N-\alpha-2})$ times bounded Gaussian
+factors (use $H_\alpha=O(\varepsilon^{-\alpha})$ and
+$\nabla H_\alpha=O(\varepsilon^{-\alpha-1})$).
+They vanish as $\varepsilon\downarrow0$ since $N-\alpha-2>0$.
+The outer boundary terms vanish as $R\to\infty$ by Gaussian decay,
+using $H_\alpha=O(R^{-\alpha})$ and
+$\nabla H_\alpha=O(R^{-\alpha-1})$.
+\argumentheading{Removal of the cutoff and boundary traces.}
+For $x$ on the boundary, first take $x_N>0$ and pass to $x_N=0$
+away from the origin. Finally let $\eta\downarrow0$;
+the terminal heat-kernel convolution tends to $H_\alpha(x)$ by local
+smoothness. These passages are justified by dominated convergence:
+$H_\alpha(y)/|y|=|y|^{-\alpha-1}$ on the planar boundary, and
+\[
+\int_{\{y\in\bd:|y|<1\}}|y|^{-\alpha-1}\,\mathrm d\sigma(y)
+=|\mathbb S^{N-2}|\int_0^1r^{N-\alpha-3}\,\mathrm dr<\infty
+\]
+because $\alpha<N-2$. At spatial points away from $0$, the
+short-time boundary convolution is locally $O((t-s)^{-1/2})$,
+which is integrable in time; near $y=0$ its short-time contribution
+has Gaussian off-diagonal decay. This also proves finiteness.
+\end{proof}
+
+For $m=N-2$ and $F(a)=\log\Gamma((a+1)/2)-\log\Gamma(a/2)$,
+\[
+ \log\mathcal C_N(a)=\log 2+F(a)+F(m-a),\qquad 0<a<m.
+\]
+The trigamma series $\psi'(x)=\sum_{j\ge0}(x+j)^{-2}$, where
+$\psi=(\log\Gamma)'$, is strictly decreasing \cite[Section 5.15]{NIST}.
+Consequently
+\[
+ F''(a)=\tfrac14\bigl[\psi'((a+1)/2)-\psi'(a/2)\bigr]<0.
+\]
+Strict concavity and symmetry give strict increase on $(0,m/2)$ and
+strict decrease on $(m/2,m)$. The pole of $\Gamma$ at zero gives
+zero endpoint limits, and substitution of $m/2$ gives the maximum
+$\lambda_N$. For every $0<\lambda<\lambda_N$ there are therefore exactly two
+roots, with $\alpha_-+\alpha_+=m$. \Cref{fig:coefficient} illustrates these
+properties for $N=3$.
+\input{figures/coefficient}
+
+\subsection{Weighted contraction}\label{sec:contraction}
+Let $0<\lambda<\lambda_N$, assume \eqref{modulus}, and fix
+$\alpha\in(\alpha_-(\lambda),\alpha_*)$. Then
+$\mu=\mathcal C_N(\alpha)>\lambda$. Write $c=c_+$ and $D=D_+$ for the
+upper comparison constants in \Cref{lem:gauss}. By choosing $\delta$
+small and then the time-subinterval length sufficiently short, we obtain
+$c\lambda/D<\mu$ uniformly over starting times.
+
+For a closed subinterval $I=[a,b]\subset[0,T]$, set
+\[
+ \mathcal D_0(I)=(\overline \Hp\setminus\{0\})\times I,\qquad
+ X_\alpha(I)=\{U:\mathcal D_0(I)\to\R: U\text{ Borel},\ \|U\|_{X_\alpha(I)}<\infty\},
+\]
+where
+\[
+ \|U\|_{X_\alpha(I)}=
+ \sup_{(x,t)\in\mathcal D_0(I)}\frac{|U(x,t)|}{H_\alpha(x)}.
+\]
+Division by $H_\alpha>0$ gives an isometric bijection onto bounded Borel functions with the supremum norm. Uniform limits of Borel functions are Borel, so $X_\alpha(I)$ is complete. Define the moving boundary operator by
+\[
+ (AU)(x,t)=\lambda\int_a^t\int_{\bd}K_\xi(x,y;t,s)|y|^{-1}U(y,s)
+ \,\mathrm d\sigma(y)\,\mathrm ds .
+\]
+Its integrand can be assigned zero at the singular point. The upper
+Gaussian bound, the substitution $r=D(s-a)$ and \Cref{lem:hidentity} give
+\[
+ AH_\alpha\le\frac{c\lambda}{D\mu}
+ \bigl(H_\alpha-P_{D(t-a)}H_\alpha\bigr)
+ \le qH_\alpha,\qquad q=\frac{c\lambda}{D\mu}<1.
+\]
+For a subinterval starting at $a$ with datum $g$ in the original coordinates, set $f_a(y)=g(y+\xi(a))$. If $0\le f_a\le MH_\alpha$, the moving free term $\int_{\Hp} K_\xi(x,y;t,a)f_a(y)\,\mathrm dy$ is at most $cMH_\alpha$, by $P_{D(t-a)}H_\alpha\le H_\alpha$. Therefore the geometric series of positive iterates is bounded by $cMH_\alpha/(1-q)$.
+
+At $t=a$ the boundary term vanishes and the free term equals $f_a$. For signed $U\in X_\alpha(I)$, absolute integrability and the operator bound follow from
+\[
+ |AU|\le A|U|\le\|U\|_{X_\alpha(I)}AH_\alpha,\qquad
+ \|AU\|_{X_\alpha(I)}\le q\|U\|_{X_\alpha(I)}.
+\]
+Thus the affine map with the free term is a contraction in $X_\alpha(I)$. For continuous weighted data, \Cref{sec:weightedcontinuity} gives continuity of the free term and of the boundary potential even for Borel input. The fixed point therefore has continuous values at all nonsingular boundary and terminal points. Another integral solution in $X_\alpha(I)$ also satisfies the subinterval identity at those points by the same continuity estimate.
+
+If $U_1$ and $U_2$ are fixed points in the weighted class, positivity of $A$ gives $|U_1-U_2|\le A|U_1-U_2|$. Consequently,
+\[
+ \|U_1-U_2\|_{X_\alpha(I)}\le q\|U_1-U_2\|_{X_\alpha(I)}.
+\]
+Since $q<1$, the fixed points coincide. The positive geometric series is the convergent inverse of $I-A$ there, since the remainder after $k$ iterations has norm bounded by $q^k$ times the original norm.
+
+\subsection{Continuity of weighted potentials}\label{sec:weightedcontinuity}
+Let $\xi$ be continuous and $0<\alpha<N-2$. If the measurable
+boundary density $F$ satisfies
+$|F(z,s)|\le C|z|^{-\alpha-1}$ in moving coordinates, then its heat
+potential is continuous on the nonsingular moving-coordinate domain,
+including its initial time.
+
+Fix a compact observation set $K$ at distance $4r>0$ from zero. Uniform continuity of $\xi$ gives $\eta_0>0$ such that $|\xi(t)-\xi(s)|<r$ for $h=t-s<\eta_0$. For $|z|<r$ the distance from the shifted observation to the source is at least $2r$. The boundary kernel is therefore bounded by $C_N h^{-N/2}e^{-r^2/h}$ there. Integrating the density on this region costs only a finite constant, because $\int_0^r v^{N-3-\alpha}\,\mathrm dv<\infty$. On $|z|\ge r$ the density is bounded. Integrating the translated boundary kernel over the whole plane gives at most $(\pi h)^{-1/2}$, independently of the tangential shift. Thus the recent-time part is bounded uniformly on $K$ by
+\[
+ C\int_0^\eta \bigl(h^{-N/2}e^{-r^2/h}+h^{-1/2}\bigr)\,\mathrm dh
+ \longrightarrow0\qquad(\eta\downarrow0).
+\]
+
+For $h\ge\eta>0$, put $R_*=\sup_{x\in K}|x|+2\sup_{0\le s\le T}|\xi(s)|$. An integrable spatial majorant is
+\[
+ C_\eta |z|^{-\alpha-1}\exp\!\left(-\frac{(|z|-R_*)_+^2}{4T}\right).
+\]
+Continuity of the kernel and dominated convergence, with the time indicator, give joint continuity of the time-separated term. Combining the two time regions proves the claim.
+For the free term fix $a\in[0,T)$ and suppose
+\[
+ f_a\in C(\overline\Hp\setminus\{0\}),\qquad
+ |f_a(y)|\le M H_\alpha(y).
+\]
+For $t-a\ge\eta>0$, the integrand in
+\[
+ F_a(x,t)=\int_{\Hp} K_\xi(x,y;t,a)f_a(y)\,\mathrm dy
+\]
+is dominated on $K$ by $C_\eta |y|^{-\alpha}
+\exp(-(|y|-R_*)_+^2/(4T))$. This function belongs to $L^1(\Hp)$, so
+$F_a$ is continuous at positive elapsed times. For $h=t-a\downarrow0$,
+the contribution from $|y|<r$ is bounded by
+\[
+ C h^{-N/2}e^{-c/h}\int_{\Hp\cap B_r(0)}|y|^{-\alpha}\,\mathrm dy
+ \longrightarrow 0.
+\]
+On $|y|\ge r$ the datum is bounded, and it is uniformly continuous near
+$K$. Since $K_\xi$ has volume mass one and concentrates uniformly at
+$x\in K$ as $\xi(t)-\xi(a)\to0$, it follows that
+$\sup_{x\in K}|F_a(x,t)-f_a(x)|\to0$.
+\subsection{Global continuation}\label{sec:continuation}
+\theoremproof{thm:unique}
+By \Cref{sec:contraction}, the subinterval length can be chosen uniformly
+in the starting time. The continuity established in
+\Cref{sec:weightedcontinuity} applies at both endpoints.
+
+On a prescribed compact interval divide the time axis into finitely many subintervals of uniformly admissible length. At each new subinterval use the terminal value in the original coordinates as datum $g$. Its translated value $f_a$ is continuous off zero and bounded by a multiple of $H_\alpha$. The bound grows at most by the factor $c/(1-q)$ on each subinterval. The continuity result gives the incoming initial trace at each restart, equal to the previous terminal value.
+
+Define the full-interval operator in the original coordinates by
+\[
+(A_\xi v)(x,t)=\int_0^t\int_{\bd}G(x,y,t-s)
+ \frac{\lambda v(y,s)}{|y-\xi(s)|}\,\mathrm d\sigma(y)\,\mathrm ds .
+\]
+Suppose the full identity holds at a partition point $a$, and set
+$g=u(a)$. For $t>a$, Tonelli's theorem and \Cref{lem:neumanncomposition}
+with planar source points give
+\begin{align*}
+ P_{t-a}g(x)
+ &=P_tu_0(x)
+   +\lambda\int_0^a\int_{\bd}G(x,y,t-s)
+      \frac{u(y,s)}{|y-\xi(s)|}\,\mathrm d\sigma(y)\,\mathrm ds .
+\end{align*}
+The boundary term on the new subinterval adds the integral from $a$ to
+$t$. Induction gives the full identity, including at the partition points.
+
+Let $S=\sum_{k\ge0}A_\xi^k(P_\cdot u_0)$. Positivity bounds this series
+by the constructed solution, and monotone convergence gives
+$S=P_\cdot u_0+A_\xi S$. In particular $S$ has the same finite weight bound.
+Its identity splits at each partition point by the composition formula
+above. On the first subinterval local contraction identifies $S$ with
+the constructed solution. Equality at each successive partition point
+supplies the same datum for the next contraction.
+
+For any other solution in the weighted class, the continuity estimate
+in \Cref{sec:weightedcontinuity}, applied in moving coordinates, extends
+the interior identity to nonsingular boundary and terminal observations.
+The same restart and contraction therefore give uniqueness in this class.
+For any nonnegative integral solution with datum $u_0$,
+\Cref{lem:endpoint} gives the supersolution inequality. Positive
+iteration bounds that solution below by $S$, proving minimality.
+\end{proof}
+
+\subsection{Upper singularity bound}\label{sec:upperproof}
+\theoremproof{thm:upper}
+
+Return to compact continuous nonnegative data, with $0<\lambda<\lambda_N$ and $\omega(h)\to0$. The initial translate is dominated by each $H_\alpha$ used below, by its positive lower bound on the support and its growth near zero. For $\varepsilon>0$, choose
+\[
+ \alpha_-(\lambda)<\alpha<\min\{\alpha_*,\alpha_-(\lambda)+\varepsilon\}.
+\]
+The weighted solution of \Cref{thm:unique} agrees with the solution of
+\Cref{thm:exist}, since both are minimal for the same datum.
+The global weight bound and \eqref{eq:hbound} yield
+\[
+ U(x,t)\le C H_\alpha(x)
+ \le C'|x|^{-\alpha}
+ \le C'|x|^{-\alpha_-(\lambda)-\varepsilon},
+ \qquad 0<|x|\le1,\quad 0\le t\le T.
+\]
+Returning to the original coordinates proves the stated bound on
+$\mathcal D_\xi$. The constants depend on the profile and the finite
+continuation bounds, hence on $N,\lambda,T,\xi,u_0,\varepsilon$.
+\end{proof}

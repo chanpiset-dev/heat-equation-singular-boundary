@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\fill[gray!14] (0,0) rectangle (3.1,2.25);
+\fill[pattern=north east lines,pattern color=gray] (3.1,1.125) rectangle (6.6,2.25);
+\draw (0,0) rectangle (6.6,2.25);
+\draw[dashed] (0,1.125)--(6.6,1.125);
+\draw[very thick] (3.1,0)--(3.1,2.25);
+\draw[->] (6.6,0)--(7,0) node[right] {$\lambda$};
+\node at (1.55,1.69) {Existence};
+\node at (1.55,.56) {Existence};
+\node[fill=white,inner sep=3pt] at (4.85,1.69) {Nonexistence};
+\node at (4.85,.56) {Unclassified here};
+\node[left] at (0,1.69) {$\omega(h)\to0$};
+\node[left,align=right] at (0,.56) {Other continuous\\trajectories};
+\node[below] at (0,0) {$0$};
+\node[below,align=center] at (3.1,0) {$\lambda_N$\\(existence)};
+\end{tikzpicture}
+\caption{Solvability for nonzero nonnegative compact continuous data
+(\Cref{thm:exist,thm:non}). The solid line marks critical existence.
+\Cref{sec:trajectorymodulus} gives additional sufficient criteria within the
+half-H\"older class.}
+\label{fig:regimes}
+\end{figure}
