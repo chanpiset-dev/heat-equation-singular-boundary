@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\begingroup
+\input{figures/characteristic-data}
+\begin{tikzpicture}[x=8cm,y=12cm,font=\small,>=Stealth]
+\fill[gray!17] (\PlotLower,0) rectangle (\PlotMidpoint,\PlotCoupling);
+\draw[->] (0,0)--(1.09,0) node[right] {$\alpha$};
+\draw[->] (0,0)--(0,.272) node[above] {$\mathcal C(2,\alpha)$};
+\draw[gray,dashed] (0,\PlotPeak)--(\PlotMidpoint,\PlotPeak)--(\PlotMidpoint,0);
+\draw[dashed] (0,\PlotCoupling)--(\PlotUpper,\PlotCoupling);
+\foreach \x in {\PlotLower,\PlotUpper} {
+ \draw[dotted] (\x,0)--(\x,\PlotCoupling);
+ \fill (\x,\PlotCoupling) circle (1.55pt);
+}
+\draw[thick] plot coordinates {\PlotCurve};
+\fill (\PlotMidpoint,\PlotPeak) circle (1.55pt);
+\node[left] at (0,\PlotPeak) {$\lambda_3$};
+\node[left] at (0,\PlotCoupling) {$\lambda$};
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (\PlotLower,0) {$\alpha_-$};
+\node[below] at (\PlotUpper,0) {$\alpha_+$};
+\node[below] at (\PlotMidpoint,0) {$\alpha_*$};
+\end{tikzpicture}
+\endgroup
+\caption{Characteristic coefficient for $N=3$ on $0<\alpha<1$. The curve
+is symmetric about $\alpha_*=\tfrac12$ and reaches $\lambda_3$ there.
+At $\lambda=0.7\lambda_3$, the two intersections give $\alpha_\pm$.
+Shading marks the weight range $\alpha_-<\alpha<\alpha_*$ of \Cref{thm:unique}.}
+\label{fig:coefficient}
+\end{figure}

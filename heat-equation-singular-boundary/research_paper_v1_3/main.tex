@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=34mm]{geometry}
+\usepackage{aliascnt,enumitem}
+\usepackage{amsmath,amssymb,mathtools,graphicx,tikz,hyperref,microtype,needspace}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\usetikzlibrary{arrows.meta,patterns}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\creflabelformat{equation}{#2\textup{(#1)}#3}
+\renewcommand{\eqref}[1]{\labelcref{#1}}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hp}{\mathcal{H}}
+\newcommand{\bd}{\partial\Hp}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}[section]
+\numberwithin{equation}{section}
+\title[Heat equation with a dynamical singular potential]{Heat Equation with a Dynamical Singular Potential on the Boundary}
+\author{Um Chanpiset}
+\subjclass[2020]{35K05, 35K20, 35A01, 35A02}
+\keywords{Heat equation, singular Robin boundary condition, Kato inequality, moving singularity, critical coupling}
+\pdfstringdefDisableCommands{\def\Hp{H}}
+\hypersetup{pdftitle={Heat Equation with a Dynamical Singular Potential on the Boundary},pdfauthor={Um Chanpiset}}
+\newcommand{\theoremproof}[1]{%
+  \Needspace{4\baselineskip}%
+  \begin{proof}[Proof of \Cref{#1}]%
+  \hypertarget{proof:#1}{}\ignorespaces}
+\newcommand{\prooflink}[1]{\hyperlink{proof:#1}{Proof of \Cref*{#1}}}
+\newcommand{\argumentheading}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\begin{document}
+\begin{abstract}
+We study the heat equation in a half-space of dimension $N\ge3$ with a moving singular Robin boundary condition. The sharp boundary Kato constant is $\lambda_N=2\Gamma(N/4)^2/\Gamma((N-2)/4)^2$. For every continuous boundary trajectory and nonnegative, nonzero compactly supported continuous datum, we construct a global minimal integral solution for coupling at or below $\lambda_N$. A translated energy estimate controls the spatial $L^2$ norm at critical coupling. Local boundary estimates give continuity off the singular graph and a finite kernel identity through the terminal time. Above $\lambda_N$, a lower Gaussian comparison transfers stationary divergence when the normalized parabolic displacement vanishes uniformly at short time scales. In the strictly subcritical regime, under the same displacement condition, harmonic profiles give existence and uniqueness for data in a specified weighted class and a one-sided upper singularity estimate for compact continuous data.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{preliminaries}
+\input{existence}
+\input{nonexistence}
+\input{weighted}
+\input{consequences}
+\appendix
+\input{powers}
+\input{spectral}
+\Needspace{13\baselineskip}
+\input{bibliography}
+\end{document}
