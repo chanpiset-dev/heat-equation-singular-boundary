@@ -1,0 +1,220 @@
+
+\chapter{Subcritical existence}\label{sec:subcritical}
+
+\section{Energy and pointwise control}
+The boundary coefficient is large near $\xi(t)$, but the singularity moves. Even though the sharp Kato inequality holds at each fixed time, an energy estimate does not immediately guarantee that the boundary integral in the solution formula is finite. Our objective is to construct a positive integral solution and bound it by a \emph{single stationary} comparison solution.
+
+\begin{insightbox}{Proof strategy}
+First move the singularity to the origin by translating the integral equation. Next show that, over a sufficiently short interval, the translated heat kernel is bounded by a slightly faster stationary heat kernel. Finally use a stationary subcritical solution as a supersolution and construct the moving solution by monotone iteration. We construct the supersolution explicitly from a harmonic boundary power, so no stationary parabolic existence theorem is required.
+\end{insightbox}
+
+\section{Moving-frame integral equation}
+Fix $N\ge3$, $u_0\in C_c(\overline{\Hp})$, $u_0\ge0$, $u_0\not\equiv0$, and
+$|\xi(t)-\xi(s)|\le L|t-s|^\gamma$ with $\gamma>1/2$.
+Put $f(x)=u_0(x+\xi(0))$. Tangential translations preserve $\Hp$ and its boundary. Define
+\[
+K_\xi(x,y;t,s)=G(x+\xi(t),y+\xi(s),t-s),\qquad 0\le s<t.
+\]
+A moving-frame solution $U(x,t)=u(x+\xi(t),t)$ should satisfy
+\begin{align}\label{eq:movingmild}
+U(x,t)={}&\int_{\Hp}K_\xi(x,y;t,0)f(y)\,dy\\
+&+\int_0^t\int_{\bd}K_\xi(x,y;t,s)
+\frac{\lambda U(y,s)}{|y|}\,d\sigma(y)\,ds.
+\notag
+\end{align}
+This is a change of variables in the integral equation; it does not differentiate $\xi$, which is important when the trajectory is only H\"older continuous.
+
+The two length scales are illustrated in Figure~\ref{fig:diffusion-motion}.
+\input{figures/diffusion_motion}
+\section{Upper Gaussian comparison}
+\begin{boxedlemma}{Upper Gaussian comparison}{lem:uppergauss}
+Let $0<\delta<1$ and $0<\tau\le T$. Assume $|\xi(t)-\xi(s)|\le L|t-s|^\gamma$ on $[0,\tau]$, where $\gamma>1/2$. For $0\le s<t\le\tau$ and $x,y\in\overline{\Hp}$,
+\begin{equation}\label{eq:kernelcomparison}
+K_\xi(x,y;t,s)\le c_{\delta,\tau}
+G\left(x,y,\frac{t-s}{1-\delta}\right),
+\end{equation}
+where
+\begin{equation}\label{eq:comparisonconstant}
+c_{\delta,\tau}=(1-\delta)^{-N/2}
+\exp\left(\frac{(1-\delta)L^2}{4\delta}\tau^{2\gamma-1}\right).
+\end{equation}
+\end{boxedlemma}
+\begin{proof}
+Write $h=t-s$ and $a=\xi(t)-\xi(s)$, so $|a|\le Lh^\gamma$. The elementary inequality
+\[
+|z+a|^2\ge(1-\delta)|z|^2
+-\frac{1-\delta}{\delta}|a|^2
+\]
+follows by expanding the square and applying Young's inequality. Consequently,
+\[
+\exp\left(-\frac{|z+a|^2}{4h}\right)
+\le \exp\left(\frac{(1-\delta)L^2}{4\delta}
+h^{2\gamma-1}\right)
+\exp\left(-\frac{(1-\delta)|z|^2}{4h}\right).
+\]
+Since $2\gamma-1>0$, the first factor is at most its value at $h=\tau$. Comparing the Gaussian normalizations introduces $(1-\delta)^{-N/2}$. Apply this bound to the direct and reflected Gaussian terms in the Neumann kernel; tangential translations commute with reflection. Summing proves \eqref{eq:kernelcomparison}.
+\end{proof}
+\begin{insightbox}{Short-time Gaussian correction}
+The motion contributes an exponential correction of size $\exp(Ch^{2\gamma-1})$. For a positive correction constant this tends to $1$ when $\gamma>1/2$. The estimate alone does not establish what happens for rougher paths; it identifies the mechanism used here.
+\end{insightbox}
+
+The shift and change of Gaussian width are illustrated in Figure~\ref{fig:gaussian-comparison}.
+\input{figures/gaussian_comparison}
+\section{Effective subcritical coupling}
+Fix $0<\lambda<\lambda_N$. Because
+\[
+\lim_{\delta\downarrow0}\lim_{\tau\downarrow0}c_{\delta,\tau}=1,
+\]
+we can choose $\delta\in(0,1)$ and then $\tau>0$ so that
+\begin{equation}\label{eq:strictmargin}
+\mu:=c_{\delta,\tau}\lambda/D<\lambda_N,\qquad D=(1-\delta)^{-1}.
+\end{equation}
+The factor $D^{-1}$ comes from changing the time variable in the stationary boundary integral.
+
+
+\section{Harmonic supersolution}
+For $0<\alpha<N-2$, the outward normal derivative of the Poisson
+extension of $|z|^{-\alpha}$ is
+$\mathcal C_N(\alpha)|z|^{-\alpha-1}$ by \eqref{eq:fractionalpower}
+and \eqref{eq:Cformula}. Write $z\in\R^{N-1}$.
+
+The function $\mathcal C_N(\alpha)$ is continuous on $[0,\alpha_*]$ after setting
+$\mathcal C_N(0)=0$, and $\mathcal C_N(\alpha_*)=\lambda_N$, where
+$\alpha_*=(N-2)/2$. Since $\mu<\lambda_N$, the intermediate-value theorem
+provides $\alpha\in(0,\alpha_*)$ such that $\mathcal C_N(\alpha)=\mu$.
+The characteristic roots are studied in Chapter~\ref{ch:extensions}.
+
+Define the Poisson extension
+\begin{equation}\label{eq:harmonicprofile}
+H_\alpha(x',x_N)=\int_{\R^{N-1}}\mathsf{P}_{x_N}(x'-z)|z|^{-\alpha}\,dz,
+\qquad x_N>0.
+\end{equation}
+By the positivity and normalization of the Poisson kernel, $H_\alpha>0$ and
+$\Delta H_\alpha=0$ in $\Hp$. It extends smoothly to
+$\overline{\Hp}\setminus\{0\}$, has trace $H_\alpha(z,0)=|z|^{-\alpha}$,
+and satisfies
+\begin{equation}\label{eq:hrobin}
+\partial_\nu H_\alpha(z,0)=\mu |z|^{-1}H_\alpha(z,0),\qquad z\ne0.
+\end{equation}
+Section~\ref{sec:powerpoisson} proves this pointwise normal trace for $0<\alpha<N-2$ and gives the boundary value of the Poisson integral. Homogeneity gives $H_\alpha(rx)=r^{-\alpha}H_\alpha(x)$; hence
+\begin{equation}\label{eq:hbound}
+0<H_\alpha(x)\le A|x|^{-\alpha},\qquad x\in\overline{\Hp}\setminus\{0\},
+\end{equation}
+for a finite $A$, by compactness of the closed unit half-sphere.
+Homogeneity and positivity on the compact unit half-sphere give $H_\alpha(x)\ge a|x|^{-\alpha}$ for some $a>0$. There is also a positive lower bound for $H_\alpha$ on each compact subset
+of $\overline{\Hp}\setminus\{0\}$.
+
+\begin{boxedlemma}{Neumann heat representation of the harmonic profile}{lem:hidentity}
+Let $0<\alpha<N-2$ and $\mu=\mathcal C_N(\alpha)$. For $t>0$
+and $x\in\overline{\Hp}\setminus\{0\}$,
+\begin{equation}\label{eq:hidentity}
+H_\alpha(x)=\int_{\Hp} G(x,y,t)H_\alpha(y)\,dy+
+\mu\int_0^t\int_{\bd} G(x,y,t-s)\frac{H_\alpha(y)}{|y|}\,d\sigma(y)\,ds.
+\end{equation}
+Both integrals are finite at these points.
+\end{boxedlemma}
+\begin{proof}
+\argumentheading{Spatial truncation and time cutoff.}
+Apply Green's identity to the harmonic function $H_\alpha$ and the
+Neumann heat kernel in a half-ball of radius $R$ with a half-ball
+of radius $\varepsilon$ removed, initially integrating over
+$0<s<t-\eta$. The planar boundary term is
+$\partial_\nu H_\alpha=\mu H_\alpha/|y|$, while $\partial_\nu G=0$ there.
+For fixed $x\ne0$ and positive $t$, the inner spherical boundary
+terms are $O(\varepsilon^{N-\alpha-2})$ times bounded Gaussian
+factors (use $H_\alpha=O(\varepsilon^{-\alpha})$ and
+$\nabla H_\alpha=O(\varepsilon^{-\alpha-1})$).
+They vanish because $\alpha<N-2$.
+The outer boundary terms vanish as $R\to\infty$ by Gaussian decay,
+using $H_\alpha=O(R^{-\alpha})$ and
+$\nabla H_\alpha=O(R^{-\alpha-1})$.
+\argumentheading{Removal of the cutoff and boundary traces.}
+For $x$ on the boundary, first take $x_N>0$ and pass to $x_N=0$
+away from the origin. Finally let $\eta\downarrow0$;
+the terminal heat-kernel convolution tends to $H_\alpha(x)$ by local
+smoothness. These passages are justified by dominated convergence:
+$H_\alpha(y)/|y|=|y|^{-\alpha-1}$ on the planar boundary, and
+\[
+\int_{|y|<1}|y|^{-\alpha-1}\,dy
+=|\mathbb S^{N-2}|\int_0^1r^{N-\alpha-3}\,dr<\infty
+\]
+because $\alpha<N-2$. At spatial points away from $0$, the
+short-time boundary convolution is locally $O((t-s)^{-1/2})$,
+which is integrable in time; near $y=0$ its short-time contribution
+has Gaussian off-diagonal decay. This also proves finiteness.
+\end{proof}
+
+\section{Monotone construction}
+Since $f\in C_c(\overline{\Hp})$ and $H_\alpha$ is strictly positive on
+compact subsets away from the origin, there is a constant $M>0$
+such that $0\le f\le MH_\alpha$ on $\Hp$ (the inequality at the
+singular point is understood almost everywhere). Set
+\[
+B=c_{\delta,\tau}M,\qquad W(x,t)=BH_\alpha(x),\qquad 0\le t\le\tau.
+\]
+The supersolution is time-independent. The representation from Section~\ref{sec:representation} is the model for the harmonic identity, while the power formula \eqref{eq:fractionalpower} allows the Robin coefficient to be tuned to the comparison parameter. By the kernel comparison,
+\eqref{eq:hidentity} at time $Dt$, and $c_{\delta,\tau}\lambda=D\mu$,
+\begin{align*}
+(\mathcal T W)(x,t)
+&\le c_{\delta,\tau}M\int_{\Hp} G(x,y,Dt)H_\alpha(y)\,dy\\
+&\quad+c_{\delta,\tau}\lambda B\int_0^t\int_{\bd}
+G(x,y,D(t-s))\frac{H_\alpha(y)}{|y|}\,d\sigma\,ds\\
+&=B\left[\int_{\Hp} G(x,y,Dt)H_\alpha(y)\,dy
++D\mu\int_0^t\int_{\bd} G(x,y,D(t-s))\frac{H_\alpha(y)}{|y|}\,d\sigma\,ds\right]\\
+&= B H_\alpha(x)=W(x,t).
+\end{align*}
+The final equality follows from \eqref{eq:hidentity} at time $Dt$ after the substitution $r=Ds$.
+This argument does not invoke the stationary heat-equation existence theorem.
+
+By Lemma~\ref{lem:iteration}, the verified inequality $\mathcal TW\le W$ supplies a finite integral fixed point. Define $U_0=\mathcal T0$ and $U_{k+1}=\mathcal T U_k$, with
+$\mathcal T$ as defined above. Positivity gives
+$0\le U_0\le U_1\le\cdots\le W$.
+The pointwise limit $U=\sup_kU_k$ is finite at every
+$(x,t)$ with $x\ne0$, and monotone convergence yields
+$U=\mathcal T U$. The original-frame function
+$u(X,t)=U(X-\xi(t),t)$ therefore satisfies the required
+moving-boundary integral identity.
+
+\section{Continuity and boundary traces}
+The bound $U\le B H_\alpha$ gives a boundary density bounded by
+$\lambda B|y|^{-\alpha-1}$. Let
+$K\Subset\overline\Hp\setminus\{0\}$ and
+$4r=\min_{x\in K}|x|$. For $h=t-s$ sufficiently small,
+$|\xi(t)-\xi(s)|<r$. If $|y|<r$, the Gaussian displacement has
+length at least $2r$, and $|y|^{-\alpha-1}$ is integrable on this
+boundary ball. For $|y|\ge r$, the density is bounded and the
+boundary kernel has mass at most $(\pi h)^{-1/2}$. Thus the
+contribution from $h<\eta$ is bounded uniformly on $K$ by
+\[
+ C\int_0^\eta
+ \left(h^{-N/2}e^{-r^2/h}+h^{-1/2}\right)\dd h
+ \longrightarrow0 .
+\]
+For $h\ge\eta$, a time indicator and an integrable Gaussian tail
+bound give joint continuity by dominated convergence. Near the
+origin the spatial majorant uses $\alpha+1<N-1$. This proves
+continuity of the potential through $t=\tau$ and its locally
+uniform vanishing at zero. The free convolution tends locally
+uniformly to $f$ by Gaussian concentration and
+$\xi(t)-\xi(0)\to0$. Hence $U$ attains its continuous boundary
+and initial values away from the origin.
+
+\begin{boxedproposition}{Subcritical existence by the harmonic barrier}{prop:barrier}
+Suppose $N\ge3$, $u_0\in C_c(\overline{\Hp})$ is nonnegative
+and nonzero, $\xi$ is tangentially $C^\gamma$ with
+$\gamma>1/2$, and $0<\lambda<\lambda_N$.
+Then on a sufficiently short interval there exists a finite,
+nonnegative solution of the Neumann-kernel integral equation,
+continuous on the closed half-space away from the moving singular
+boundary point. The proof uses the explicit harmonic supersolution
+\eqref{eq:harmonicprofile} and does not assume the stationary
+parabolic existence theorem.
+\end{boxedproposition}
+
+\begin{insightbox}{Scope of the integral solution}
+The theorem above is proved for compactly supported continuous data.
+Extension to weighted initial data is proved in Chapter~\ref{ch:extensions};
+classical differentiability and classical Robin traces lie beyond
+the integral-solution statement.
+Chapter~\ref{ch:energy} supplies critical existence by localization. The strict comparison gap ensures domination of every iterate by the harmonic barrier. Chapter~\ref{sec:supercritical} uses positivity with the reverse Gaussian bound.
+\end{insightbox}

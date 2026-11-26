@@ -1,0 +1,11 @@
+# Manuscript V3.9 revision report
+
+- **Baseline and reference.** V3.8.4 at 2f4e90d is the newest complete committed monograph. The local V3.8–V3.8.3 folders are earlier work and were preserved. Commit 16322bf already contains the unchanged V3.8.4 baseline and Research Paper V1.6, so the new branch required no merge or transplant.
+- **Formal writing.** Chapter 1 defines the geometry before the PDE, states the four principal results in their existing numbering and links each to its proof. Chapter 2 separates the kernel definition, Green identity, solution definition and comparison of solution concepts.
+- **Notation and typography.** \(\mathcal G_\xi\) and \(\mathcal C_N\) align with V1.6. The symbols page, worked roots and plot label use the same notation. The theorem boxes, cover and Computer Modern typography are preserved. The introductory assumptions and enumerated conclusions have independent displays or indented items.
+- **Proof organization.** Chapter 4 presents the Volterra operator series and moves the scalar beta time substitution to Appendix B. It retains the full weak identification and localization. Chapter 8 gives the partition and recurrence and retains the kernel composition argument. Order and approximation are enumerated, and time-dependent coupling becomes a proposition.
+- **Proof clarifications.** Endpoint comparison records the datum hypotheses and Gaussian majorant. The harmonic heat identity states its exponent range, and the near-time potential calculation separates the singular source and bounded tail. Appendix B includes the explicit normalized Fourier multiplier argument; Appendix D references the existing Robin construction.
+- **Pedagogy and scope.** The concentration example, worked examples, diagrams, numerical experiments, stochastic appendix and open problems remain. The four principal results are equivalent to V1.6. The cited research provenance and bibliography were retained.
+- **Unresolved issues.** The publication metadata and open mathematical questions are listed in the verification report. Numerical reproduction agreed at displayed precision, with two floating-point differences documented in QA.
+
+V3.9 is local and uncommitted on review/manuscript-v3.9. No merge, push or tag was performed.
